@@ -1,0 +1,48 @@
+# Ignore build output folders
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Configuration files with sensitive data
+*.config
+*.env
+
+# Logs
+*.log
+
+# IDE specific files (e.g., Visual Studio, Rider)
+.vscode/
+.idea/
+*.code-workspace
+*.vs/
+
+# Dependencies
+packages/
+*.nupkg
+*.snupkg
+
+# NuGet files
+project.lock.json
+project.fragment.lock.json
+
+# Entity Framework
+*.edmx.diagram
+*.edmx.sql
+*.edmx.table
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+
+# Publish output
+# wwwroot/

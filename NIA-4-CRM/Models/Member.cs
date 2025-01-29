@@ -1,0 +1,57 @@
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations;
+using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.BlazorIdentity.Pages;
+
+namespace NIA_4_CRM.Models
+{
+    public class Member
+    {
+        public int ID { get; set; }
+
+        [Display(Name = "Member Name")]
+        [Required(ErrorMessage = "You cannot leave the member name blank.")]
+        [MaxLength(100, ErrorMessage = "Member name cannot be more than 100 characters long.")]
+        public string MemberName { get; set; }
+
+        [Display(Name = "Join Date")]
+        [Required(ErrorMessage = "Join date is required.")]
+        public DateTime MemberJoinDate { get; set; }
+
+        [Display(Name = "Member Size")]
+        [Required(ErrorMessage = "Member size is required.")]
+        public int MemberSize { get; set; }
+
+        [Display(Name = "Member Logo")]
+        public string? MemberLogo { get; set; }
+
+        [Display(Name = "Website")]
+        public string? MemberWebsite { get; set; }
+
+        [Display(Name = "City")]
+        [Required(ErrorMessage = "City is required.")]
+        public string MemberCity { get; set; }
+
+        [Display(Name = "Street")]
+        [Required(ErrorMessage = "Street is required.")]
+        public string MemberStreet { get; set; }
+
+        [Display(Name = "Postal Code")]
+        [Required(ErrorMessage = "Postal code is required.")]
+        public string MemberPostalCode { get; set; }
+
+        [Display(Name = "Notes")]
+        public string? MemberNote { get; set; }
+
+        [Display(Name = "Mem. Type")]
+        [Required(ErrorMessage = "You must select the membership type.")]
+        public int MembershipID { get; set; }
+        public Membership? Membership { get; set; }
+
+        public ICollection<MemberContact> MemberContacts { get; set; } = new HashSet<MemberContact>();
+
+        //display name for member Naics
+        [Display(Name = "Industry name")]
+        public ICollection<MemberNAICSCode> MemberNAICSCodes { get; set; } = new HashSet<MemberNAICSCode>();
+        public ICollection<CancelledMember> CancelledMembers { get; set; } = new HashSet<CancelledMember>();
+    }
+}

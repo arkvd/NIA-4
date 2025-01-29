@@ -1,0 +1,3 @@
+﻿<Project>
+  <Import Project="..\build\NIA-4-CRM.props" />
+</Project>

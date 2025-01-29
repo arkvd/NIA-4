@@ -1,0 +1,76 @@
+﻿@model NIA_4_CRM.Models.Member
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Member</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ID" />
+            <div class="form-group">
+                <label asp-for="MemberName" class="control-label"></label>
+                <input asp-for="MemberName" class="form-control" />
+                <span asp-validation-for="MemberName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MemberJoinDate" class="control-label"></label>
+                <input asp-for="MemberJoinDate" class="form-control" />
+                <span asp-validation-for="MemberJoinDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MemberSize" class="control-label"></label>
+                <input asp-for="MemberSize" class="form-control" />
+                <span asp-validation-for="MemberSize" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MemberLogo" class="control-label"></label>
+                <input asp-for="MemberLogo" class="form-control" />
+                <span asp-validation-for="MemberLogo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MemberWebsite" class="control-label"></label>
+                <input asp-for="MemberWebsite" class="form-control" />
+                <span asp-validation-for="MemberWebsite" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MemberCity" class="control-label"></label>
+                <input asp-for="MemberCity" class="form-control" />
+                <span asp-validation-for="MemberCity" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MemberStreet" class="control-label"></label>
+                <input asp-for="MemberStreet" class="form-control" />
+                <span asp-validation-for="MemberStreet" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MemberPostalCode" class="control-label"></label>
+                <input asp-for="MemberPostalCode" class="form-control" />
+                <span asp-validation-for="MemberPostalCode" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MemberNote" class="control-label"></label>
+                <input asp-for="MemberNote" class="form-control" />
+                <span asp-validation-for="MemberNote" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="MembershipID" class="control-label"></label>
+                <select asp-for="MembershipID" class="form-control" asp-items="ViewBag.MembershipID"></select>
+                <span asp-validation-for="MembershipID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+

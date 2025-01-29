@@ -1,0 +1,37 @@
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using System.ComponentModel.DataAnnotations;
+
+namespace NIA_4_CRM.Models
+{
+    public class Contact
+    {
+        public int ID { get; set; }
+
+        [Display(Name = "First Name")]
+        [Required(ErrorMessage = "First name is required.")]
+        [MaxLength(100, ErrorMessage = "First name cannot be more than 100 characters long.")]
+        public string ContactFirstName { get; set; }
+
+        [Display(Name = "Last Name")]
+        [Required(ErrorMessage = "Last name is required.")]
+        [MaxLength(100, ErrorMessage = "Last name cannot be more than 100 characters long.")]
+        public string ContactLastName { get; set; }
+
+        [Display(Name = "Phone Number")]
+        [Required(ErrorMessage = "Phone number is required.")]
+        public string ContactPhone { get; set; }
+
+        [Display(Name = "Email Address")]
+        [Required(ErrorMessage = "Email address is required.")]
+        public string ContactEmail { get; set; }
+
+        [Display(Name = "Department")]
+        public string? ContactDepartment { get; set; }
+
+        [ForeignKey("ContactEmailType")]
+        public int ContactEmailTypeID { get; set; }
+        public ContactEmailType? ContactEmailType { get; set; }
+
+        public ICollection<CancelledMember> Workouts { get; set; } = new HashSet<CancelledMember>();
+    }
+}
