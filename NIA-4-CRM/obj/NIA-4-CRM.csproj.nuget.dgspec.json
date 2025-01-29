@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\GS66\\Downloads\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM.csproj": {}
+    "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM.csproj": {}
   },
   "projects": {
-    "C:\\Users\\GS66\\Downloads\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM.csproj": {
+    "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\GS66\\Downloads\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM.csproj",
+        "projectUniqueName": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM.csproj",
         "projectName": "NIA-4-CRM",
-        "projectPath": "C:\\Users\\GS66\\Downloads\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM.csproj",
+        "projectPath": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM.csproj",
         "packagesPath": "C:\\Users\\GS66\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\GS66\\Downloads\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM\\obj\\",
+        "outputPath": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
