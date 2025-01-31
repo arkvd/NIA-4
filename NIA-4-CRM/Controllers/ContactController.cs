@@ -20,10 +20,35 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Contact
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? SearchString, string? ContactDepartment, int? ContactEmailTypeID)
         {
-            var crmContext = _context.Contacts.Include(c => c.ContactEmailType);
-            return View(await crmContext.ToListAsync());
+            //Filter is created by Sandip Acharya
+            // Data for Department and Email Type Filter DropDown Lists
+            PopulateDropDownLists();
+
+            // Start with Includes but make sure your expression returns an
+            // IQueryable<Contact> so we can add filter and sort options later.
+            var contacts = from c in _context.Contacts
+                           .Include(c => c.ContactEmailType)
+                           .AsNoTracking()
+                           select c;
+
+            // Add as many filters as needed
+            if (!string.IsNullOrEmpty(ContactDepartment))
+            {
+                contacts = contacts.Where(c => c.ContactDepartment == ContactDepartment);
+            }
+            if (ContactEmailTypeID.HasValue)
+            {
+                contacts = contacts.Where(c => c.ContactEmailTypeID == ContactEmailTypeID);
+            }
+            if (!string.IsNullOrEmpty(SearchString))
+            {
+                contacts = contacts.Where(c => c.ContactLastName.ToUpper().Contains(SearchString.ToUpper())
+                                            || c.ContactFirstName.ToUpper().Contains(SearchString.ToUpper()));
+            }
+
+            return View(await contacts.ToListAsync());
         }
 
         // GET: Contact/Details/5
@@ -156,6 +181,23 @@ namespace NIA_4_CRM.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        //PopulateDropDownLists  is Created By Sandip Acharya
+        private void PopulateDropDownLists()
+        {
+            var departments = _context.Contacts
+                .Select(c => c.ContactDepartment)
+                .Distinct()
+                .OrderBy(d => d)
+                .ToList();
+
+            ViewBag.ContactDepartment = new SelectList(departments);
+
+            var emailTypes = _context.ContactEmailTypes
+                .OrderBy(e => e.ContactEmailTypeName)
+                .ToList();
+
+            ViewBag.ContactEmailTypeID = new SelectList(emailTypes, "ID", "ContactEmailTypeName");
+        }
         private bool ContactExists(int id)
         {
             return _context.Contacts.Any(e => e.ID == id);

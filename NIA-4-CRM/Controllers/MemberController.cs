@@ -20,10 +20,30 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Member
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? MemberCity, int? MembershipID)
         {
-            var crmContext = _context.Members.Include(m => m.Membership);
-            return View(await crmContext.ToListAsync());
+            //Filter is Created by Sandip Acharya
+            // Data for City and Membership Filter Dropdown List
+            PopulateDropDownLists();
+
+            // Start with Includes but make sure your expression returns an
+            // IQueryable<Member> so we can add filter and sort options later.
+            var members = from m in _context.Members
+                          .Include(m => m.Membership)
+                          .AsNoTracking()
+                          select m;
+
+            // Add filters as needed
+            if (!string.IsNullOrEmpty(MemberCity))
+            {
+                members = members.Where(m => m.MemberCity == MemberCity);
+            }
+            if (MembershipID.HasValue)
+            {
+                members = members.Where(m => m.MembershipID == MembershipID);
+            }
+
+            return View(await members.ToListAsync());
         }
 
         // GET: Member/Details/5
@@ -161,6 +181,23 @@ namespace NIA_4_CRM.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        //PopulateDropDownLists is created by Sandip
+        private void PopulateDropDownLists(string? selectedCity = null, int? selectedMembershipID = null)
+        {
+            var cities = _context.Members
+                .Select(m => m.MemberCity)
+                .Distinct()
+                .OrderBy(c => c)
+                .ToList();
+
+            ViewBag.MemberCity = new SelectList(cities, selectedCity);
+
+            var memberships = _context.Memberships
+                .OrderBy(m => m.MembershipType)
+                .ToList();
+
+            ViewBag.MembershipID = new SelectList(memberships, "ID", "MembershipType", selectedMembershipID);
+        }
         private bool MemberExists(int id)
         {
             return _context.Members.Any(e => e.ID == id);
