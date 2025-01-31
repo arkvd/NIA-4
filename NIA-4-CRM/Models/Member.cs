@@ -8,6 +8,12 @@ namespace NIA_4_CRM.Models
     {
         public int ID { get; set; }
 
+        #region Summary Properties
+
+
+
+        #endregion
+
         [Display(Name = "Member Name")]
         [Required(ErrorMessage = "You cannot leave the member name blank.")]
         [MaxLength(100, ErrorMessage = "Member name cannot be more than 100 characters long.")]
@@ -15,6 +21,7 @@ namespace NIA_4_CRM.Models
 
         [Display(Name = "Join Date")]
         [Required(ErrorMessage = "Join date is required.")]
+        [DisplayFormat(DataFormatString = "{0:MMMM, dd yyyy}", ApplyFormatInEditMode = true)]
         public DateTime MemberJoinDate { get; set; }
 
         [Display(Name = "Member Size")]

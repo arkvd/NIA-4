@@ -1,5 +1,5 @@
 html {
-    font-size: 14px;
+    font-size: 16px;
 }
 
 @media (min-width: 768px) {
@@ -8,20 +8,134 @@ html {
     }
 }
 
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
 
 html {
     position: relative;
     min-height: 100%;
 }
 
-body {
-    margin-bottom: 60px;
+.custom-btn-color {
+    background-color: #E15555;
+    border-color: #E15555;
+    color: #ffffff
 }
 
-/*Added by David S*/
 .form-group {
     margin-bottom: 1rem;
 }
+
+body {
+    font-family: SF Pro Text, Arial, sans-serif;
+}
+/*Custom Card design*/
+.custom-card {
+    border-radius: 20px;
+    background: #ffffff;
+}
+
+.custom-card-img {
+    border-radius: 50%;
+    width: 150px;
+    height: 150px;
+}
+
+/* Button Styles */
+.btn-danger {
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 50px;
+    background-color: #AD1414;
+    color: white;
+    transition: all 0.3s ease-in-out;
+}
+
+.back-btn {
+    background-color: #728398;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.back-btn:hover {
+    background-color: #5d6b7a; /* Darker shade for hover effect */
+}
+
+/* Nav tabs for members details*/
+.nav-tabs .nav-link {
+    color: gray !important; /* Inactive tab text color */
+}
+
+.nav-tabs .nav-link.active {
+    color: #E15555 !important; /* Active tab text color */
+}
+
+/* Recent Interactions Styles */
+.list-group-item {
+    font-size: 14px;
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+}
+
+
+    .list-group-item:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+
+    .list-group-item:nth-child(odd) {
+        background-color: #ffffff;
+    }
+
+* {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Cards Hover*/
+.custom-card:hover {
+    transform: scale(1.05);
+}
+
+/* Button Hover*/
+.btn-danger:hover {
+    background-color: #F07575;
+    color: black;
+    box-shadow: 0 4px 10px rgba(173, 20, 20, 0.4);
+}
+
+/* interaction-hover */
+.list-group-item:hover {
+    background-color: #f0f0f0;
+    border-color: #ccc;
+    cursor: pointer;
+}
+
+.navbar .nav-link {
+    color: #343a40;
+    position: relative;
+    transition: all 0.3s ease-in-out; /* Smooth transition */
+}
+
+
+    .navbar .nav-link:hover {
+        color: #AD1414; /* Change text color to dark red */
+    }
+
+    .navbar .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -5px;
+        height: 2px; /* Thickness of underline */
+        background-color: #AD1414; /* Underline color */
+        transform: scaleX(0); /* Start hidden */
+        transition: transform 0.3s ease-in-out; /* Smooth scaling */
+    }
+
+    /* On Hover, Show Underline */
+    .navbar .nav-link:hover::after {
+        transform: scaleX(1); /* Full underline */
+    }

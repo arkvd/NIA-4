@@ -7,6 +7,23 @@ namespace NIA_4_CRM.Models
     {
         public int ID { get; set; }
 
+        #region Summary Properties
+
+        [Display(Name = "Full Name")]
+        public string FullFormalName
+        {
+            get
+            {
+                return ContactLastName + " " + ContactFirstName;
+            }
+        }
+
+        [Display(Name = "Phone")]
+        public string PhoneFormatted => "(" + ContactPhone.Substring(0, 3) + ") "
+         + ContactPhone.Substring(3, 3) + "-" + ContactPhone[6..];
+
+        #endregion
+
         [Display(Name = "First Name")]
         [Required(ErrorMessage = "First name is required.")]
         [MaxLength(100, ErrorMessage = "First name cannot be more than 100 characters long.")]

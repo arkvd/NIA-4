@@ -61,11 +61,10 @@ namespace NIA_4_CRM.Data
                     if (!context.Memberships.Any())
                     {
                         context.Memberships.AddRange(
-                            new Membership { MembershipType = "Basic" },
-                            new Membership { MembershipType = "Premium" },
-                            new Membership { MembershipType = "Enterprise" },
-                            new Membership { MembershipType = "Non-Profit" },
-                            new Membership { MembershipType = "Government" }
+                            new Membership { MembershipType = "Industrial" },
+                            new Membership { MembershipType = "Associate" },
+                            new Membership { MembershipType = "Non-local Industrial" }
+
                         );
                         context.SaveChanges();
                     }
@@ -74,12 +73,21 @@ namespace NIA_4_CRM.Data
                     if (!context.Members.Any())
                     {
                         context.Members.AddRange(
-                            new Member { MemberName = "ABC Corp", MemberJoinDate = DateTime.Now.AddYears(-2), MemberSize = 50, MemberCity = "New York", MemberStreet = "123 Main St", MemberPostalCode = "10001", MembershipID = 1, MemberWebsite = "http://abc.com", MemberNote = "Key client, high priority" },
-                            new Member { MemberName = "XYZ Ltd", MemberJoinDate = DateTime.Now.AddYears(-1), MemberSize = 200, MemberCity = "Los Angeles", MemberStreet = "456 Market St", MemberPostalCode = "90001", MembershipID = 2, MemberWebsite = "http://xyz.com", MemberNote = "Needs follow-up" },
-                            new Member { MemberName = "LMN Inc", MemberJoinDate = DateTime.Now.AddMonths(-8), MemberSize = 75, MemberCity = "Chicago", MemberStreet = "789 Broadway", MemberPostalCode = "60601", MembershipID = 3, MemberWebsite = "http://lmn.com", MemberNote = "Onboarding in progress" },
-                            new Member { MemberName = "PQR Group", MemberJoinDate = DateTime.Now.AddMonths(-6), MemberSize = 150, MemberCity = "Houston", MemberStreet = "101 Park Ave", MemberPostalCode = "77001", MembershipID = 4, MemberWebsite = "http://pqr.com", MemberNote = "Slightly dissatisfied" },
-                            new Member { MemberName = "DEF Enterprises", MemberJoinDate = DateTime.Now.AddMonths(-3), MemberSize = 25, MemberCity = "San Francisco", MemberStreet = "202 Elm St", MemberPostalCode = "94101", MembershipID = 5, MemberWebsite = "http://def.com", MemberNote = "Promising lead" }
-                        );
+                            new Member { MemberName = "Abatement Technologies", MemberJoinDate = DateTime.Now.AddYears(-2), MemberSize = 50, MemberCity = "St. Catharines", MemberStreet = "123 Main St", MemberPostalCode = "10001", MembershipID = 1, MemberWebsite = "http://abc.com", MemberNote = "Key client, high priority" },
+                            new Member { MemberName = "Accelerated Payments", MemberJoinDate = DateTime.Now.AddYears(-1), MemberSize = 200, MemberCity = "Fort Erie", MemberStreet = "456 Market St", MemberPostalCode = "90001", MembershipID = 2, MemberWebsite = "http://xyz.com", MemberNote = "Needs follow-up" },
+                            new Member { MemberName = "Radar Technologies", MemberJoinDate = DateTime.Now.AddMonths(-8), MemberSize = 75, MemberCity = "Lincoln", MemberStreet = "789 Broadway", MemberPostalCode = "60601", MembershipID = 3, MemberWebsite = "http://lmn.com", MemberNote = "Onboarding in progress" },
+                            new Member { MemberName = "Advance Security", MemberJoinDate = DateTime.Now.AddMonths(-6), MemberSize = 150, MemberCity = "Grimsby", MemberStreet = "101 Park Ave", MemberPostalCode = "77001", MembershipID = 1, MemberWebsite = "http://pqr.com", MemberNote = "Slightly dissatisfied" },
+                            new Member { MemberName = "Air Solutions", MemberJoinDate = DateTime.Now.AddMonths(-3), MemberSize = 25, MemberCity = "Pelham", MemberStreet = "202 Elm St", MemberPostalCode = "94101", MembershipID = 1, MemberWebsite = "http://def.com", MemberNote = "Promising lead" },
+							new Member { MemberName = "Skyline Digital", MemberJoinDate = DateTime.Now.AddMonths(-5), MemberSize = 350, MemberCity = "Pelham", MemberStreet = "1111 Oakdale Rd", MemberPostalCode = "92001", MembershipID = 1, MemberWebsite = "http://skyline.com", MemberNote = "Digital marketing specialists" },
+							new Member { MemberName = "CyberTech Systems", MemberJoinDate = DateTime.Now.AddMonths(-10), MemberSize = 300, MemberCity = "Grimsby", MemberStreet = "404 Queen St", MemberPostalCode = "55001", MembershipID = 3, MemberWebsite = "http://cybertech.com", MemberNote = "High potential for growth" },
+		                    new Member { MemberName = "NextGen Robotics", MemberJoinDate = DateTime.Now.AddMonths(-4), MemberSize = 100, MemberCity = "Niagara Falls", MemberStreet = "505 Yonge St", MemberPostalCode = "51001", MembershipID = 1, MemberWebsite = "http://nextgen.com", MemberNote = "Looking for new partnerships" },
+		                    new Member { MemberName = "Green Power Solutions", MemberJoinDate = DateTime.Now.AddMonths(-2), MemberSize = 40, MemberCity = "Pelham", MemberStreet = "606 Oak St", MemberPostalCode = "82001", MembershipID = 2, MemberWebsite = "http://greenpower.com", MemberNote = "Eco-friendly initiatives" },
+		                    new Member { MemberName = "TechnoWorks", MemberJoinDate = DateTime.Now.AddYears(-1), MemberSize = 200, MemberCity = "Pelham", MemberStreet = "707 Maple St", MemberPostalCode = "62001", MembershipID = 3, MemberWebsite = "http://techno.com", MemberNote = "Innovative startup" },
+		                    new Member { MemberName = "Quantum Industries", MemberJoinDate = DateTime.Now.AddMonths(-7), MemberSize = 250, MemberCity = "St. Catharines", MemberStreet = "808 Birch St", MemberPostalCode = "85001", MembershipID = 1, MemberWebsite = "http://quantum.com", MemberNote = "Tech-savvy and expanding" },
+		                    new Member { MemberName = "EcoPro Engineering", MemberJoinDate = DateTime.Now.AddMonths(-9), MemberSize = 90, MemberCity = "St. Catharines", MemberStreet = "909 Pine St", MemberPostalCode = "93001", MembershipID = 2, MemberWebsite = "http://ecopro.com", MemberNote = "Sustainable growth" },
+		                    new Member { MemberName = "Blue Sky Technologies", MemberJoinDate = DateTime.Now.AddYears(-3), MemberSize = 60, MemberCity = "Grimsby", MemberStreet = "1010 Cedar St", MemberPostalCode = "87001", MembershipID = 3, MemberWebsite = "http://bluesky.com", MemberNote = "Stable and reliable" }
+
+						);
                         context.SaveChanges();
                     }
 
@@ -89,9 +97,7 @@ namespace NIA_4_CRM.Data
                         context.ContactEmailTypes.AddRange(
                             new ContactEmailType { ID = 1, ContactEmailTypeName = "VIP" },
                             new ContactEmailType { ID = 2, ContactEmailTypeName = "Personal" },
-                            new ContactEmailType { ID = 3, ContactEmailTypeName = "Other" },
-                            new ContactEmailType { ID = 4, ContactEmailTypeName = "School" },
-                            new ContactEmailType { ID = 5, ContactEmailTypeName = "Business" }
+                            new ContactEmailType { ID = 3, ContactEmailTypeName = "Other" }
                         );
                         context.SaveChanges();
                     }
@@ -103,9 +109,14 @@ namespace NIA_4_CRM.Data
                             new Contact { ID = 1, ContactFirstName = "John", ContactLastName = "Doe", ContactPhone = "1234567890", ContactEmail = "john@example.com", ContactDepartment = "Sales", ContactEmailTypeID = 1 },
                             new Contact { ID = 2, ContactFirstName = "Jane", ContactLastName = "Smith", ContactPhone = "9876543210", ContactEmail = "jane@example.com", ContactDepartment = "Marketing", ContactEmailTypeID = 2 },
                             new Contact { ID = 3, ContactFirstName = "Alice", ContactLastName = "Brown", ContactPhone = "5551234567", ContactEmail = "alice@example.com", ContactDepartment = "IT", ContactEmailTypeID = 3 },
-                            new Contact { ID = 4, ContactFirstName = "Bob", ContactLastName = "White", ContactPhone = "7778889999", ContactEmail = "bob@example.com", ContactDepartment = "HR", ContactEmailTypeID = 4 },
-                            new Contact { ID = 5, ContactFirstName = "Eve", ContactLastName = "Davis", ContactPhone = "2223334444", ContactEmail = "eve@example.com", ContactDepartment = "Finance", ContactEmailTypeID = 5 }
-                        );
+                            new Contact { ID = 4, ContactFirstName = "Bob", ContactLastName = "White", ContactPhone = "7778889999", ContactEmail = "bob@example.com", ContactDepartment = "HR", ContactEmailTypeID = 2 },
+                            new Contact { ID = 5, ContactFirstName = "Eve", ContactLastName = "Davis", ContactPhone = "2223334444", ContactEmail = "eve@example.com", ContactDepartment = "Finance", ContactEmailTypeID = 3 },
+							new Contact { ID = 6, ContactFirstName = "Emma", ContactLastName = "Garcia", ContactPhone = "5556667777", ContactEmail = "emma.garcia@example.com", ContactDepartment = "HR", ContactEmailTypeID = 2 },
+		                    new Contact { ID = 7, ContactFirstName = "Lucas", ContactLastName = "Martinez", ContactPhone = "8887776666", ContactEmail = "lucas.martinez@example.com", ContactDepartment = "Operations", ContactEmailTypeID = 3 },
+		                    new Contact { ID = 8, ContactFirstName = "Sophia", ContactLastName = "Rodriguez", ContactPhone = "4445556666", ContactEmail = "sophia.rodriguez@example.com", ContactDepartment = "Finance", ContactEmailTypeID = 1 },
+		                    new Contact { ID = 9, ContactFirstName = "David", ContactLastName = "Hernandez", ContactPhone = "7776665555", ContactEmail = "david.hernandez@example.com", ContactDepartment = "IT", ContactEmailTypeID = 2 },
+		                    new Contact { ID = 10, ContactFirstName = "Mia", ContactLastName = "Lopez", ContactPhone = "9998887777", ContactEmail = "mia.lopez@example.com", ContactDepartment = "Customer Support", ContactEmailTypeID = 3 }
+						);
                         context.SaveChanges();
                     }
 
@@ -115,8 +126,20 @@ namespace NIA_4_CRM.Data
                         context.MemberContacts.AddRange(
                             new MemberContact { MemberID = 1, ContactID = 1},
                             new MemberContact { MemberID = 1, ContactID = 2 },
-                            new MemberContact { MemberID = 1, ContactID = 3 }
-                        );
+                            new MemberContact { MemberID = 1, ContactID = 3 },
+                            new MemberContact { MemberID = 2, ContactID = 4 },
+		                    new MemberContact { MemberID = 2, ContactID = 5 },
+		                    new MemberContact { MemberID = 3, ContactID = 6 },
+		                    new MemberContact { MemberID = 3, ContactID = 7 },
+		                    new MemberContact { MemberID = 4, ContactID = 8 },
+		                    new MemberContact { MemberID = 4, ContactID = 9 },
+		                    new MemberContact { MemberID = 5, ContactID = 10 },
+		                    new MemberContact { MemberID = 5, ContactID = 1 },
+		                    new MemberContact { MemberID = 6, ContactID = 2 },
+		                    new MemberContact { MemberID = 6, ContactID = 3 },
+		                    new MemberContact { MemberID = 7, ContactID = 4 },
+		                    new MemberContact { MemberID = 7, ContactID = 5 }
+						);
                         context.SaveChanges();
                     }
 
@@ -137,12 +160,27 @@ namespace NIA_4_CRM.Data
                     if (!context.NAICSCodes.Any())
                     {
                         context.NAICSCodes.AddRange(
-                            new NAICSCode { NAICSCodeName = "Information Technology", NAICSIndustry = "Software Development" },
-                            new NAICSCode { NAICSCodeName = "Healthcare", NAICSIndustry = "Medical Services" },
-                            new NAICSCode { NAICSCodeName = "Manufacturing", NAICSIndustry = "Electronics" },
-                            new NAICSCode { NAICSCodeName = "Finance", NAICSIndustry = "Banking and Investments" },
-                            new NAICSCode { NAICSCodeName = "Retail", NAICSIndustry = "Consumer Goods" }
-                        );
+                            new NAICSCode { NAICSCodeName = "100001", NAICSIndustry = "Software Development" },
+                            new NAICSCode { NAICSCodeName = "100002", NAICSIndustry = "Medical Services" },
+                            new NAICSCode { NAICSCodeName = "100003", NAICSIndustry = "Electronics" },
+                            new NAICSCode { NAICSCodeName = "100004", NAICSIndustry = "Banking and Investments" },
+                            new NAICSCode { NAICSCodeName = "100005", NAICSIndustry = "Consumer Goods" },
+							new NAICSCode { NAICSCodeName = "100006", NAICSIndustry = "Telecommunications" },
+	                        new NAICSCode { NAICSCodeName = "100007", NAICSIndustry = "Real Estate" },
+	                        new NAICSCode { NAICSCodeName = "100008", NAICSIndustry = "Education Services" },
+	                        new NAICSCode { NAICSCodeName = "100009", NAICSIndustry = "Retail" },
+	                        new NAICSCode { NAICSCodeName = "100010", NAICSIndustry = "Transportation and Logistics" },
+	                        new NAICSCode { NAICSCodeName = "100011", NAICSIndustry = "Construction" },
+	                        new NAICSCode { NAICSCodeName = "100012", NAICSIndustry = "Hospitality and Leisure" },
+	                        new NAICSCode { NAICSCodeName = "100013", NAICSIndustry = "Manufacturing" },
+	                        new NAICSCode { NAICSCodeName = "100014", NAICSIndustry = "Energy and Utilities" },
+	                        new NAICSCode { NAICSCodeName = "100015", NAICSIndustry = "Agriculture and Forestry" },
+	                        new NAICSCode { NAICSCodeName = "100016", NAICSIndustry = "Mining and Extraction" },
+	                        new NAICSCode { NAICSCodeName = "100017", NAICSIndustry = "Media and Entertainment" },
+	                        new NAICSCode { NAICSCodeName = "100018", NAICSIndustry = "Insurance" },
+	                        new NAICSCode { NAICSCodeName = "100019", NAICSIndustry = "Legal Services" },
+	                        new NAICSCode { NAICSCodeName = "100020", NAICSIndustry = "Public Administration" }
+						);
 						context.SaveChanges();
 					}
 
@@ -152,8 +190,26 @@ namespace NIA_4_CRM.Data
                         context.MemberNAICSCodes.AddRange(
                             new MemberNAICSCode { MemberID = 1, NAICScodeID = 1 },
                             new MemberNAICSCode { MemberID = 1, NAICScodeID = 2 },
-                            new MemberNAICSCode { MemberID = 1, NAICScodeID = 3 }
-                        );
+                            new MemberNAICSCode { MemberID = 1, NAICScodeID = 3 },
+							new MemberNAICSCode { MemberID = 2, NAICScodeID = 4 },
+		                    new MemberNAICSCode { MemberID = 2, NAICScodeID = 5 },
+		                    new MemberNAICSCode { MemberID = 3, NAICScodeID = 6 },
+		                    new MemberNAICSCode { MemberID = 3, NAICScodeID = 7 },
+		                    new MemberNAICSCode { MemberID = 4, NAICScodeID = 8 },
+		                    new MemberNAICSCode { MemberID = 4, NAICScodeID = 9 },
+		                    new MemberNAICSCode { MemberID = 5, NAICScodeID = 10 },
+		                    new MemberNAICSCode { MemberID = 5, NAICScodeID = 11 },
+		                    new MemberNAICSCode { MemberID = 6, NAICScodeID = 12 },
+		                    new MemberNAICSCode { MemberID = 6, NAICScodeID = 13 },
+		                    new MemberNAICSCode { MemberID = 7, NAICScodeID = 14 },
+		                    new MemberNAICSCode { MemberID = 7, NAICScodeID = 15 },
+		                    new MemberNAICSCode { MemberID = 8, NAICScodeID = 1 },
+		                    new MemberNAICSCode { MemberID = 8, NAICScodeID = 6 },
+		                    new MemberNAICSCode { MemberID = 9, NAICScodeID = 8 },
+		                    new MemberNAICSCode { MemberID = 9, NAICScodeID = 10 },
+		                    new MemberNAICSCode { MemberID = 10, NAICScodeID = 3 },
+		                    new MemberNAICSCode { MemberID = 10, NAICScodeID = 9 }
+						);
                         context.SaveChanges();
                     }
 

@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - NIA_4_CRM</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Add Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/NIA_4_CRM.styles.css" asp-append-version="true" />
 </head>
@@ -12,7 +14,7 @@
     <header>
 
         <!-- Top Header Bar -->
-        <div class="bg-light py-2 border-bottom">
+        <div class="bg-light py-2 border-bottom ">
             <div class="container d-flex justify-content-between align-items-center">
          
                 <div>
@@ -47,10 +49,11 @@
                                                                                    
                         </ul>
               
-                    <partial name="_LoginPartial" />
+                    @* <partial name="_LoginPartial" /> *@
                 </div>
             </div>
         </nav>
+        </div>
     </header>
     <div class="container">
         <main role="main" class="pb-3">

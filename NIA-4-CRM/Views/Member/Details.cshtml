@@ -4,119 +4,93 @@
 	ViewData["Title"] = "Details";
 }
 
-<h1>Details</h1>
+<h3 class="my-5">Member Information</h3>
 
-<div>
-	<h4>Member</h4>
-	<hr />
-	<dl class="row">
-		<dt class="col-sm-2">
-			@Html.DisplayNameFor(model => model.MemberName)
-		</dt>
-		<dd class="col-sm-10">
-			@Html.DisplayFor(model => model.MemberName)
-		</dd>
-		<dt class="col-sm-2">
-			@Html.DisplayNameFor(model => model.MemberJoinDate)
-		</dt>
-		<dd class="col-sm-10">
-			@Html.DisplayFor(model => model.MemberJoinDate)
-		</dd>
-		<dt class="col-sm-2">
-			@Html.DisplayNameFor(model => model.MemberSize)
-		</dt>
-		<dd class="col-sm-10">
-			@Html.DisplayFor(model => model.MemberSize)
-		</dd>
-		<dt class="col-sm-2">
-			@Html.DisplayNameFor(model => model.MemberLogo)
-		</dt>
-		<dd class="col-sm-10">
-			@Html.DisplayFor(model => model.MemberLogo)
-		</dd>
-		<dt class="col-sm-2">
-			@Html.DisplayNameFor(model => model.MemberWebsite)
-		</dt>
-		<dd class="col-sm-10">
-			@Html.DisplayFor(model => model.MemberWebsite)
-		</dd>
-		<dt class="col-sm-2">
-			@Html.DisplayNameFor(model => model.MemberCity)
-		</dt>
-		<dd class="col-sm-10">
-			@Html.DisplayFor(model => model.MemberCity)
-		</dd>
-		<dt class="col-sm-2">
-			@Html.DisplayNameFor(model => model.MemberStreet)
-		</dt>
-		<dd class="col-sm-10">
-			@Html.DisplayFor(model => model.MemberStreet)
-		</dd>
-		<dt class="col-sm-2">
-			@Html.DisplayNameFor(model => model.MemberPostalCode)
-		</dt>
-		<dd class="col-sm-10">
-			@Html.DisplayFor(model => model.MemberPostalCode)
-		</dd>
-		<dt class="col-sm-2">
-			@Html.DisplayNameFor(model => model.MemberNote)
-		</dt>
-		<dd class="col-sm-10">
-			@Html.DisplayFor(model => model.MemberNote)
-		</dd>
-		<dt class="col-sm-2">
-			@Html.DisplayNameFor(model => model.Membership)
-		</dt>
-		<dd class="col-sm-10">
-			@Html.DisplayFor(model => model.Membership.MembershipType)
-		</dd>
-		<dd class="col-sm-10">
-			@Html.DisplayFor(model => model.Membership.MembershipType)
-		</dd>
+<div class="container my-5">
+	<!-- First Grid (Organization and Membership Information) -->
+	<div class="row mb-4" style="background-color: #F6F7F9; padding: 20px;">
+		<div class="col-md-6">
+			<dl class="row">
+				<!-- Organization Information -->
+				<dt class="col-sm-4">@Html.DisplayNameFor(model => model.MemberName)</dt>
+				<dd class="col-sm-8">@Html.DisplayFor(model => model.MemberName)</dd>
+
+				<dt class="col-sm-4">@Html.DisplayNameFor(model => model.MemberJoinDate)</dt>
+				<dd class="col-sm-8">@Html.DisplayFor(model => model.MemberJoinDate)</dd>
+
+				<dt class="col-sm-4">@Html.DisplayNameFor(model => model.MemberSize)</dt>
+				<dd class="col-sm-8">@Html.DisplayFor(model => model.MemberSize)</dd>
+
+				<dt class="col-sm-4">@Html.DisplayNameFor(model => model.MemberWebsite)</dt>
+				<dd class="col-sm-8">@Html.DisplayFor(model => model.MemberWebsite)</dd>
+
+				<dt class="col-sm-4">@Html.DisplayNameFor(model => model.Membership)</dt>
+				<dd class="col-sm-8">@Html.DisplayFor(model => model.Membership.MembershipType)</dd>
+			</dl>
+		</div>
+		<div class="col-md-6">
+			<dl class="row">
+				<!-- Membership Information -->
+				<dt class="col-sm-4">@Html.DisplayNameFor(model => model.MemberCity)</dt>
+				<dd class="col-sm-8">@Html.DisplayFor(model => model.MemberCity)</dd>
+
+				<dt class="col-sm-4">@Html.DisplayNameFor(model => model.MemberStreet)</dt>
+				<dd class="col-sm-8">@Html.DisplayFor(model => model.MemberStreet)</dd>
+
+				<dt class="col-sm-4">@Html.DisplayNameFor(model => model.MemberPostalCode)</dt>
+				<dd class="col-sm-8">@Html.DisplayFor(model => model.MemberPostalCode)</dd>
+
+				<dt class="col-sm-4">@Html.DisplayNameFor(model => model.MemberNote)</dt>
+				<dd class="col-sm-8">@Html.DisplayFor(model => model.MemberNote)</dd>
 
 
+			</dl>
+		</div>
+	</div>
 
-		<div class="tab-pane fade show active" id="pills-contact" role="tabpanel"
-			 aria-labelledby="pills-contact-tab" tabindex="0">
-			<div class="table-responsive gray-background rounded-5">
-				<table class="table table-borderless contact-table">
-					<thead>
+	<!-- Nav Tabs for Contacts and NAICS -->
+	<ul class="nav nav-tabs mb-4">
+		<li class="nav-item">
+			<a class="nav-link active" data-bs-toggle="tab" href="#contactsTab">Contacts</a>
+		</li>
+		<li class="nav-item">
+			<a class="nav-link" data-bs-toggle="tab" href="#naicsTab">NAICS</a>
+		</li>
+	</ul>
+
+	<!-- Tab Content -->
+	<div class="tab-content">
+		<!-- Contacts Tab Pane -->
+		<div class="tab-pane fade show active" id="contactsTab" role="tabpanel">
+			<div class="table-responsive gray-background rounded-5 table-responsive">
+				<table class="table table-striped table-hover contact-table">
+					<thead class="">
 						<tr>
-							@* <th scope="col"><input type="checkbox" /></th> *@
 							<th scope="col">Person</th>
-							<th scope="col">Role</th>
+							<th scope="col">Email Type</th>
 							<th scope="col">Email</th>
 							<th scope="col">Phone</th>
 						</tr>
 					</thead>
 					<tbody>
 						@{
-
 							int contactsCount = Model.MemberContacts.Count;
 							if (contactsCount > 0)
 							{
-								if (contactsCount > 0)
+								foreach (var mc in Model.MemberContacts)
 								{
-									@foreach (var mc in Model.MemberContacts)
-									{
-										<tr>
-											@* <td><input type="checkbox" /></td> *@
-											<td>@mc.Contact.ContactFirstName</td>
-											<td>@mc.Contact.ContactEmailType.ContactEmailTypeName</td>
-											<td>@mc.Contact.ContactEmail</td>
-											<td>@mc.Contact.ContactPhone</td>
-
-										</tr>
-
-
-									}
-
+									<tr>
+										<td>@mc.Contact.FullFormalName</td>
+										<td>@mc.Contact.ContactEmailType.ContactEmailTypeName</td>
+										<td>@mc.Contact.ContactEmail</td>
+										<td>@mc.Contact.PhoneFormatted</td>
+									</tr>
 								}
 							}
 							else
 							{
 								<tr class="text-center">
-									<td colspan="5">
+									<td colspan="4">
 										<button class="btn btn-primary btn-sm mt-3">
 											<i class="bi bi-plus-circle"></i> Add Contact
 										</button>
@@ -129,41 +103,35 @@
 			</div>
 		</div>
 
-		<div class="tab-pane fade show active" id="pills-contact" role="tabpanel"
-			 aria-labelledby="pills-contact-tab" tabindex="0">
+		<!-- NAICS Tab Pane -->
+		<div class="tab-pane fade" id="naicsTab" role="tabpanel">
 			<div class="table-responsive gray-background rounded-5">
-				<table class="table table-borderless contact-table">
+				<table class="table table-striped table-hover contact-table">
 					<thead>
 						<tr>
-							@* <th scope="col"><input type="checkbox" /></th> *@
 							<th scope="col">NAIC CODE</th>
 							<th scope="col">Industry</th>
-
 						</tr>
 					</thead>
 					<tbody>
 						@{
-
 							int NAICSCount = Model.MemberNAICSCodes.Count;
 							if (NAICSCount > 0)
 							{
-								if (NAICSCount > 0)
+								foreach (var mn in Model.MemberNAICSCodes)
 								{
-									@foreach (var mn in Model.MemberNAICSCodes)
-									{
-										<tr>
-											<td>@mn.NAICSCode.NAICSCodeName</td>
-											<td>@mn.NAICSCode.NAICSIndustry</td>
-										</tr>
-									}
+									<tr>
+										<td>@mn.NAICSCode.NAICSCodeName</td>
+										<td>@mn.NAICSCode.NAICSIndustry</td>
+									</tr>
 								}
 							}
 							else
 							{
 								<tr class="text-center">
-									<td colspan="5">
+									<td colspan="2">
 										<button class="btn btn-primary btn-sm mt-3">
-											<i class="bi bi-plus-circle"></i> Add Contact
+											<i class="bi bi-plus-circle"></i> Add NAICS Code
 										</button>
 									</td>
 								</tr>
@@ -173,9 +141,19 @@
 				</table>
 			</div>
 		</div>
-	</dl>
+	</div>
+
+
 </div>
+
+
+
+
+
 <div>
-	<a asp-action="Edit" asp-route-id="@Model?.ID">Edit</a> |
-	<a asp-action="Index">Back to List</a>
+	@* <a asp-action="Edit" asp-route-id="@Model?.ID">Edit</a> | *@
+	<a asp-action="Index" class="my-2 btn back-btn">
+		<i class="bi bi-arrow-left"></i> Back to Member List
+	</a>
 </div>
+

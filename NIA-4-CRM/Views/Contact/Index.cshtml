@@ -4,12 +4,52 @@
     ViewData["Title"] = "Index";
 }
 
-<h1>Index</h1>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
-<table class="table">
+<div class="container mt-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <h2 class="mb-3 mb-md-0">Contact List</h2> <!-- Adjusts margin for smaller screens -->
+@*         <a asp-action="Create" class="btn p-2 custom-btn-color d-flex align-items-center">
+            <i class="bi bi-plus fs-4"></i><span class="ms-2">Craete New Contact</span>
+        </a> *@
+    </div>
+
+    <!-- Responsive table wrapper -->
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>@Html.DisplayNameFor(model => model.First().ContactFirstName)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().ContactLastName)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().ContactPhone)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().ContactEmail)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().ContactDepartment)</th>
+                    <th>@Html.DisplayNameFor(model => model.First().ContactEmailType.ContactEmailTypeName)</th>
+                    @* <th>Actions</th> *@
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@Html.DisplayFor(modelItem => item.ContactFirstName)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ContactLastName)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ContactPhone)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ContactEmail)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ContactDepartment)</td>
+                        <td>@Html.DisplayFor(modelItem => item.ContactEmailType.ContactEmailTypeName)</td>
+@*                         <td>
+                            <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
+                            <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                            <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+                        </td> *@
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>
+@* <table class="table">
     <thead>
         <tr>
             <th>
@@ -62,4 +102,4 @@
         </tr>
 }
     </tbody>
-</table>
+</table> *@
