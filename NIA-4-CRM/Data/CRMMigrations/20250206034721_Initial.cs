@@ -123,11 +123,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     ID = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
                     OpportunityName = table.Column<string>(type: "TEXT", nullable: false),
-                    OpportunityPriority = table.Column<string>(type: "TEXT", nullable: true),
-                    OpportunityNextSteps = table.Column<string>(type: "TEXT", nullable: true),
-                    OpportunityLastContact = table.Column<DateTime>(type: "TEXT", nullable: true),
                     OpportunityEmail = table.Column<string>(type: "TEXT", nullable: true),
                     OpportunityPhone = table.Column<string>(type: "TEXT", nullable: true),
+                    OpportunityNote = table.Column<string>(type: "TEXT", nullable: true),
                     OpportunityStatusID = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>

@@ -247,20 +247,14 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     b.Property<string>("OpportunityEmail")
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTime?>("OpportunityLastContact")
-                        .HasColumnType("TEXT");
-
                     b.Property<string>("OpportunityName")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("OpportunityNextSteps")
+                    b.Property<string>("OpportunityNote")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("OpportunityPhone")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("OpportunityPriority")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("OpportunityStatusID")

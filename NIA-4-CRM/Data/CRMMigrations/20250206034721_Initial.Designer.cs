@@ -11,7 +11,7 @@ using NIA_4_CRM.Data;
 namespace NIA_4_CRM.Data.CRMMigrations
 {
     [DbContext(typeof(CrmContext))]
-    [Migration("20250129213356_Initial")]
+    [Migration("20250206034721_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -250,20 +250,14 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     b.Property<string>("OpportunityEmail")
                         .HasColumnType("TEXT");
 
-                    b.Property<DateTime?>("OpportunityLastContact")
-                        .HasColumnType("TEXT");
-
                     b.Property<string>("OpportunityName")
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("OpportunityNextSteps")
+                    b.Property<string>("OpportunityNote")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("OpportunityPhone")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("OpportunityPriority")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("OpportunityStatusID")
