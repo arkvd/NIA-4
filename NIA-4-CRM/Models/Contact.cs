@@ -49,6 +49,9 @@ namespace NIA_4_CRM.Models
         public int ContactEmailTypeID { get; set; }
         public ContactEmailType? ContactEmailType { get; set; }
 
+        [Display(Name = "Archived")]
+        public bool IsArchived { get; set; } = false;
+
         public ICollection<CancelledMember> Workouts { get; set; } = new HashSet<CancelledMember>();
     }
 }

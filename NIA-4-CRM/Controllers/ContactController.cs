@@ -29,6 +29,7 @@ namespace NIA_4_CRM.Controllers
             // Start with Includes but make sure your expression returns an
             // IQueryable<Contact> so we can add filter and sort options later.
             var contacts = from c in _context.Contacts
+                           .Where(c => !c.IsArchived) // added by sandip to remove archived contacts from list
                            .Include(c => c.ContactEmailType)
                            .AsNoTracking()
                            select c;
@@ -147,6 +148,8 @@ namespace NIA_4_CRM.Controllers
             return View(contact);
         }
 
+        //Created by Sandip Acharya
+        //converted to archived
         // GET: Contact/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
@@ -166,6 +169,8 @@ namespace NIA_4_CRM.Controllers
             return View(contact);
         }
 
+        //Created by Sandip Acharya
+        //converted to Archived
         // POST: Contact/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
@@ -174,14 +179,71 @@ namespace NIA_4_CRM.Controllers
             var contact = await _context.Contacts.FindAsync(id);
             if (contact != null)
             {
-                _context.Contacts.Remove(contact);
+                contact.IsArchived = true;  // changges made by sandip from remove to archive
+                _context.Contacts.Update(contact);
             }
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        //PopulateDropDownLists  is Created By Sandip Acharya
+
+
+        //Created by Sandip Acharya
+        // GET: Contact/Archived
+        public async Task<IActionResult> Archived()
+        {
+            var archivedContacts = await _context.Contacts
+                .Where(c => c.IsArchived)
+                .Include(c => c.ContactEmailType)
+                .ToListAsync();
+            return View(archivedContacts);
+        }
+        //Created by Sandip Acharya
+        //Recover
+        // GET: Contact/Recover/5
+        public async Task<IActionResult> Recover(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var contact = await _context.Contacts
+                .Include(c => c.ContactEmailType)
+                .FirstOrDefaultAsync(m => m.ID == id);
+            if (contact == null)
+            {
+                return NotFound();
+            }
+
+            return View(contact);
+        }
+
+        //Created by Sandip Acharya
+        //Recover Contacts
+        // POST: Contact/Recover/5 
+        [HttpPost, ActionName("Recover")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RecoverConfirmed(int id)
+        {
+            var contact = await _context.Contacts.FindAsync(id);
+            if (contact == null)
+            {
+                return NotFound();
+            }
+
+            contact.IsArchived = false;
+            _context.Contacts.Update(contact);
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Contact successfully recovered.";
+            return RedirectToAction(nameof(Index));
+        }
+
+
+        //Created by Sandip Acharya
+        //PopulateDropDownLists  
         private void PopulateDropDownLists()
         {
             var departments = _context.Contacts

@@ -1,0 +1,65 @@
+﻿
+@* Created by Sandip Acharya*@
+@model IEnumerable<NIA_4_CRM.Models.Contact>
+
+@{
+    ViewData["Title"] = "Archived Contacts";
+}
+
+<h2>Archived Contacts</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.First().ContactFirstName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.First().ContactLastName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.First().ContactPhone)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.First().ContactEmail)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.First().ContactDepartment)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.First().ContactEmailType.ContactEmailTypeName)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ContactFirstName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ContactLastName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ContactPhone)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ContactEmail)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ContactDepartment)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ContactEmailType.ContactEmailTypeName)
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                    <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
+                    <a asp-action="Recover" asp-route-id="@item.ID">Recover</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

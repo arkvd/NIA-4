@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM.csproj": {}
+    "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\NIA-4-CRM.csproj": {}
   },
   "projects": {
-    "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM.csproj": {
+    "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\NIA-4-CRM.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM.csproj",
+        "projectUniqueName": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\NIA-4-CRM.csproj",
         "projectName": "NIA-4-CRM",
-        "projectPath": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\NIA-4-CRM.csproj",
-        "packagesPath": "C:\\Users\\GS66\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\obj\\",
+        "projectPath": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\NIA-4-CRM.csproj",
+        "packagesPath": "C:\\Users\\Sandip Acharya\\.nuget\\packages\\",
+        "outputPath": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\GS66\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Sandip Acharya\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -44,7 +44,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "9.0.100"
       },
       "frameworks": {
         "net8.0": {
@@ -98,7 +99,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.400/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.102/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
