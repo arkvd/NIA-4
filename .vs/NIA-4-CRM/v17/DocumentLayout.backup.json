@@ -3,28 +3,8 @@
   "WorkspaceRootPath": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\gs66\\downloads\\project\\nia-4-crm\\nia-4-crm\\data\\textfile.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\data\\textfile.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Data\\CRMMigrations\\20250206034721_Initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:NIA-4-CRM\\Data\\CRMMigrations\\20250206034721_Initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Data\\CRMMigrations\\20250206034504_opportunityChange.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:NIA-4-CRM\\Data\\CRMMigrations\\20250206034504_opportunityChange.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\gs66\\downloads\\project\\nia-4-crm\\nia-4-crm\\models\\opportunity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\models\\opportunity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\gs66\\downloads\\project\\nia-4-crm\\nia-4-crm\\views\\contact\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\contact\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\gs66\\downloads\\project\\nia-4-crm\\nia-4-crm\\views\\member\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\member\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\gs66\\downloads\\project\\nia-4-crm\\nia-4-crm\\data\\crmcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\data\\crmcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,7 +14,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Bookmark",
@@ -62,80 +42,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "20250206034721_Initial.cs",
-              "DocumentMoniker": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Data\\CRMMigrations\\20250206034721_Initial.cs",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Data\\CRMMigrations\\20250206034721_Initial.cs",
-              "ToolTip": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Data\\CRMMigrations\\20250206034721_Initial.cs",
-              "RelativeToolTip": "NIA-4-CRM\\Data\\CRMMigrations\\20250206034721_Initial.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-06T03:47:22.176Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "20250206034504_opportunityChange.cs",
-              "DocumentMoniker": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Data\\CRMMigrations\\20250206034504_opportunityChange.cs",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Data\\CRMMigrations\\20250206034504_opportunityChange.cs",
-              "ToolTip": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Data\\CRMMigrations\\20250206034504_opportunityChange.cs",
-              "RelativeToolTip": "NIA-4-CRM\\Data\\CRMMigrations\\20250206034504_opportunityChange.cs",
-              "ViewState": "AgIAAA0AAAAAAAAAAAAQwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-06T03:45:04.921Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "TextFile.txt",
-              "DocumentMoniker": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Data\\TextFile.txt",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Data\\TextFile.txt",
-              "ToolTip": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Data\\TextFile.txt",
-              "RelativeToolTip": "NIA-4-CRM\\Data\\TextFile.txt",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
-              "WhenOpened": "2025-02-06T03:42:31.474Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "Opportunity.cs",
-              "DocumentMoniker": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Models\\Opportunity.cs",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Models\\Opportunity.cs",
-              "ToolTip": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Models\\Opportunity.cs",
-              "RelativeToolTip": "NIA-4-CRM\\Models\\Opportunity.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAIAAAAAAAAAA==",
+              "Title": "CrmContext.cs",
+              "DocumentMoniker": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Data\\CrmContext.cs",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Data\\CrmContext.cs",
+              "ToolTip": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Data\\CrmContext.cs*",
+              "RelativeToolTip": "NIA-4-CRM\\Data\\CrmContext.cs*",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAzwBYAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-06T03:37:15.381Z",
+              "WhenOpened": "2025-02-07T03:22:39.489Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Views\\Contact\\Index.cshtml",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Contact\\Index.cshtml",
-              "ToolTip": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Views\\Contact\\Index.cshtml",
-              "RelativeToolTip": "NIA-4-CRM\\Views\\Contact\\Index.cshtml",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAAAEkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-01-31T20:56:21.158Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Views\\Member\\Index.cshtml",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Member\\Index.cshtml",
-              "ToolTip": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\Views\\Member\\Index.cshtml",
-              "RelativeToolTip": "NIA-4-CRM\\Views\\Member\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-01-31T20:41:21.374Z"
             }
           ]
         }

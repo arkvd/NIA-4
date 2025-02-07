@@ -20,7 +20,7 @@ namespace NIA_4_CRM.Data
         public DbSet<CancelledMember> CancelledMembers { get; set; }
         public DbSet<MemberNAICSCode> MemberNAICSCodes { get; set; }
         public DbSet<NAICSCode> NAICSCodes { get; set; }
-        public DbSet<Interactions> Interactions { get; set; }
+        
         public DbSet<Opportunity> Opportunities { get; set; }
         public DbSet<OpportunityStatus> OpportunityStatuses { get; set; }
 
