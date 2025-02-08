@@ -29,6 +29,7 @@ namespace NIA_4_CRM.Controllers
             // Start with Includes but make sure your expression returns an
             // IQueryable<Member> so we can add filter and sort options later.
             var members = from m in _context.Members
+                          .Where(c => !c.IsArchived) // added by sandip to remove archived members from list
                           .Include(m => m.Membership)
                           .AsNoTracking()
                           select m;
@@ -166,6 +167,8 @@ namespace NIA_4_CRM.Controllers
             return View(member);
         }
 
+        //Added by Sandip Acharya
+        //Converted to Archived
         // POST: Member/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
@@ -174,10 +177,62 @@ namespace NIA_4_CRM.Controllers
             var member = await _context.Members.FindAsync(id);
             if (member != null)
             {
-                _context.Members.Remove(member);
+                member.IsArchived = true;  // Change to remove to archive 
+                _context.Members.Update(member);
             }
 
             await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
+        //Added by Sandip Acharya
+        // GET: Member/Archived
+        public async Task<IActionResult> Archived()
+        {
+            var archivedMembers = await _context.Members
+                .Where(m => m.IsArchived)
+                .Include(m => m.Membership)
+                .ToListAsync();
+            return View(archivedMembers);
+        }
+
+        //Added by Sandip Acharya
+        // GET: Member/Recover/5
+        public async Task<IActionResult> Recover(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var member = await _context.Members
+                .Include(m => m.Membership)
+                .FirstOrDefaultAsync(m => m.ID == id);
+            if (member == null)
+            {
+                return NotFound();
+            }
+
+            return View(member);
+        }
+
+        //Added by Sandip Acharya
+        // POST: Member/Recover/5
+        [HttpPost, ActionName("Recover")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RecoverConfirmed(int id)
+        {
+            var member = await _context.Members.FindAsync(id);
+            if (member == null)
+            {
+                return NotFound();
+            }
+
+            member.IsArchived = false;
+            _context.Members.Update(member);
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Member successfully recovered.";
             return RedirectToAction(nameof(Index));
         }
 

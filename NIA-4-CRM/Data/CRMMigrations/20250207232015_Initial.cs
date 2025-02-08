@@ -104,7 +104,8 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     MemberStreet = table.Column<string>(type: "TEXT", nullable: false),
                     MemberPostalCode = table.Column<string>(type: "TEXT", nullable: false),
                     MemberNote = table.Column<string>(type: "TEXT", nullable: true),
-                    MembershipID = table.Column<int>(type: "INTEGER", nullable: false)
+                    MembershipID = table.Column<int>(type: "INTEGER", nullable: false),
+                    IsArchived = table.Column<bool>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
