@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "/MK4X1F2v2U=",
+  "dgSpecHash": "8RKdVpD/lcw=",
   "success": true,
-  "projectFilePath": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\NIA-4-CRM.csproj",
+  "projectFilePath": "C:\\Users\\Sandip Acharya\\Downloads\\Prototype 2\\NIA-4-CRM\\NIA-4-CRM.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Sandip Acharya\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\Sandip Acharya\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",
