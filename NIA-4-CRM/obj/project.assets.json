@@ -8358,23 +8358,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Sandip Acharya\\.nuget\\packages\\": {},
+    "C:\\Users\\user\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\NIA-4-CRM.csproj",
+      "projectUniqueName": "C:\\Users\\user\\OneDrive\\Desktop\\Prototype 2\\NIA-4-CRM\\NIA-4-CRM.csproj",
       "projectName": "NIA-4-CRM",
-      "projectPath": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\NIA-4-CRM.csproj",
-      "packagesPath": "C:\\Users\\Sandip Acharya\\.nuget\\packages\\",
-      "outputPath": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\obj\\",
+      "projectPath": "C:\\Users\\user\\OneDrive\\Desktop\\Prototype 2\\NIA-4-CRM\\NIA-4-CRM.csproj",
+      "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\user\\OneDrive\\Desktop\\Prototype 2\\NIA-4-CRM\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\Sandip Acharya\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],

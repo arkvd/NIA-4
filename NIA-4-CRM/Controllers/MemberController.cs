@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using NIA_4_CRM.Data;
 using NIA_4_CRM.Models;
+using NIA_4_CRM.Utilities;
 
 namespace NIA_4_CRM.Controllers
 {
@@ -20,8 +21,17 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Member
-        public async Task<IActionResult> Index(string? MemberCity, int? MembershipID)
+        public async Task<IActionResult> Index(string? MemberCity, int? MembershipID, int? page,
+            string? actionButton, string sortDirection = "asc", string sortField = "Member Name")
         {
+            //List of sort options.
+            //NOTE: make sure this array has matching values to the column headings
+            string[] sortOptions = new[] { "Member Name", "Join Date", "City" };
+
+            //Count the number of filters applied - start by assuming no filters
+            ViewData["Filtering"] = "btn-outline-secondary";
+            int numberFilters = 0;
+            //Then in each "test" for filtering, add to the count of Filters applied
             //Filter is Created by Sandip Acharya
             // Data for City and Membership Filter Dropdown List
             PopulateDropDownLists();
@@ -43,8 +53,76 @@ namespace NIA_4_CRM.Controllers
             {
                 members = members.Where(m => m.MembershipID == MembershipID);
             }
+            //Before we sort, see if we have called for a change of filtering or sorting
+            if (!String.IsNullOrEmpty(actionButton)) //Form Submitted!
+            { 
+                page =1;// Reset the page back to start
+                if (sortOptions.Contains(actionButton))//Change of sort is requested
+                {
+                    if (actionButton == sortField) //Reverse order on same field
+                    {
+                        sortDirection = sortDirection == "asc" ? "desc" : "asc";
+                    }
+                    sortField = actionButton;//Sort by the button clicked
+                }
+            }
+           
+            //Now we know which field and direction to sort by
+            if (sortField == "Join Date")
+            {
+                if (sortDirection == "asc")
+                {
+                     members=members
+                    .OrderByDescending(p => p.MemberJoinDate);
+                }
+                else
+                {
+                         members= members
+                        .OrderBy(p => p.MemberJoinDate);
+                }
+            }
+            else if (sortField == "City")
+            {
+                if (sortDirection == "asc")
+                {
+                        members = members
+                        .OrderBy(p => p.MemberCity)
+                        .ThenBy(p => p.MemberName)
+                        .ThenBy(p => p.MemberJoinDate);
+                }
+                else
+                {
+                    members = members
+                         .OrderByDescending(p => p.MemberCity)
+                        .ThenBy(p => p.MemberName)
+                        .ThenBy(p => p.MemberJoinDate);
+                }
+            }
+            
+            else //Sorting by Patient Name
+            {
+                if (sortDirection == "asc")
+                {
+                    members = members
+                       .OrderBy(p => p.MemberName);
+                        
+                }
+                else
+                {
+                    members = members
+                       .OrderByDescending(p => p.MemberName);
+                       
+                }
+            }
+            //Set sort for next time
+            ViewData["sortField"] = sortField;
+            ViewData["sortDirection"] = sortDirection;
 
-            return View(await members.ToListAsync());
+            //Handle Paging
+            int pageSize = 10;//Change as required
+            var pagedData = await PaginatedList<Member>.CreateAsync(members.AsNoTracking(), page ?? 1, pageSize);
+
+            return View(pagedData);
         }
 
         // GET: Member/Details/5
