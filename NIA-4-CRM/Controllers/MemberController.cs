@@ -5,13 +5,14 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using NIA_4_CRM.CustomControllers;
 using NIA_4_CRM.Data;
 using NIA_4_CRM.Models;
 using NIA_4_CRM.Utilities;
 
 namespace NIA_4_CRM.Controllers
 {
-    public class MemberController : Controller
+    public class MemberController : CognizantController
     {
         private readonly CrmContext _context;
 
@@ -21,7 +22,7 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Member
-        public async Task<IActionResult> Index(string? MemberCity, int? MembershipID, int? page,
+        public async Task<IActionResult> Index(string? MemberCity, int? MembershipID, int? page, int? pageSizeID,
             string? actionButton, string sortDirection = "asc", string sortField = "Member Name")
         {
             //List of sort options.
@@ -112,7 +113,8 @@ namespace NIA_4_CRM.Controllers
             ViewData["sortField"] = sortField;
             ViewData["sortDirection"] = sortDirection;
             //Handle Paging
-            int pageSize = 10;//Change as required
+            int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID,ControllerName());
+            ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
             var pagedData = await PaginatedList<Member>.CreateAsync(members.AsNoTracking(), page ?? 1, pageSize);
 
             return View(pagedData);

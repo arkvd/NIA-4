@@ -5,13 +5,14 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using NIA_4_CRM.CustomControllers;
 using NIA_4_CRM.Data;
 using NIA_4_CRM.Models;
 using NIA_4_CRM.Utilities;
 
 namespace NIA_4_CRM.Controllers
 {
-    public class ContactController : Controller
+    public class ContactController : CognizantController
     {
         private readonly CrmContext _context;
 
@@ -21,7 +22,7 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Contact
-        public async Task<IActionResult> Index(string? SearchString, string? ContactDepartment, int? ContactEmailTypeID, int? page,
+        public async Task<IActionResult> Index(string? SearchString, string? ContactDepartment, int? ContactEmailTypeID, int? page, int? pageSizeID,
            string? actionButton, string sortDirection = "asc", string sortField = "First Name")
         {
             //List of sort options.
@@ -118,7 +119,8 @@ namespace NIA_4_CRM.Controllers
             ViewData["sortDirection"] = sortDirection;
 
             //Handle Paging
-            int pageSize = 10;//Change as required
+            int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID,ControllerName());
+            ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
             var pagedData = await PaginatedList<Contact>.CreateAsync(contacts.AsNoTracking(), page ?? 1, pageSize);
 
             return View(pagedData);
