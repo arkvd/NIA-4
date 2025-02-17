@@ -139,3 +139,7 @@ body {
     .navbar .nav-link:hover::after {
         transform: scaleX(1); /* Full underline */
     }
+
+/*    .table-responsive td{
+        padding: 10px; 
+    }*/

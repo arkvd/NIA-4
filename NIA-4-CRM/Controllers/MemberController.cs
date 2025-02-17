@@ -361,8 +361,9 @@ namespace NIA_4_CRM.Controllers
         {
             var archivedMembers = await _context.Members
                 .Where(m => m.IsArchived)
-                .Include(m => m.Membership)
-                .ToListAsync();
+				.Include(mn => mn.MemberMemberships)
+					.ThenInclude(mn => mn.Membership)
+				.ToListAsync();
             return View(archivedMembers);
         }
 
@@ -376,8 +377,9 @@ namespace NIA_4_CRM.Controllers
             }
 
             var member = await _context.Members
-                .Include(m => m.Membership)
-                .FirstOrDefaultAsync(m => m.ID == id);
+				.Include(mn => mn.MemberMemberships)
+					.ThenInclude(mn => mn.Membership)
+				.FirstOrDefaultAsync(m => m.ID == id);
             if (member == null)
             {
                 return NotFound();

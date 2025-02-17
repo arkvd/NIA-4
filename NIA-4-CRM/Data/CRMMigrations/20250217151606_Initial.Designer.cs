@@ -11,8 +11,8 @@ using NIA_4_CRM.Data;
 namespace NIA_4_CRM.Data.CRMMigrations
 {
     [DbContext(typeof(CrmContext))]
-    [Migration("20250211174803_membership")]
-    partial class membership
+    [Migration("20250217151606_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -78,6 +78,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("ID");
 
                     b.HasIndex("ContactEmail")
@@ -107,6 +110,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsArchived")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("MemberCity")

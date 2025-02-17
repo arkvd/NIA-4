@@ -25,6 +25,28 @@ namespace NIA_4_CRM.Data.CRMMigrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Members",
+                columns: table => new
+                {
+                    ID = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    MemberName = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+                    MemberJoinDate = table.Column<DateTime>(type: "TEXT", nullable: false),
+                    MemberSize = table.Column<int>(type: "INTEGER", nullable: false),
+                    MemberLogo = table.Column<string>(type: "TEXT", nullable: true),
+                    MemberWebsite = table.Column<string>(type: "TEXT", nullable: true),
+                    MemberCity = table.Column<string>(type: "TEXT", nullable: false),
+                    MemberStreet = table.Column<string>(type: "TEXT", nullable: false),
+                    MemberPostalCode = table.Column<string>(type: "TEXT", nullable: false),
+                    MemberNote = table.Column<string>(type: "TEXT", nullable: true),
+                    IsArchived = table.Column<bool>(type: "INTEGER", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Members", x => x.ID);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Memberships",
                 columns: table => new
                 {
@@ -90,30 +112,49 @@ namespace NIA_4_CRM.Data.CRMMigrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Members",
+                name: "MemberMemberships",
                 columns: table => new
                 {
-                    ID = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    MemberName = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
-                    MemberJoinDate = table.Column<DateTime>(type: "TEXT", nullable: false),
-                    MemberSize = table.Column<int>(type: "INTEGER", nullable: false),
-                    MemberLogo = table.Column<string>(type: "TEXT", nullable: true),
-                    MemberWebsite = table.Column<string>(type: "TEXT", nullable: true),
-                    MemberCity = table.Column<string>(type: "TEXT", nullable: false),
-                    MemberStreet = table.Column<string>(type: "TEXT", nullable: false),
-                    MemberPostalCode = table.Column<string>(type: "TEXT", nullable: false),
-                    MemberNote = table.Column<string>(type: "TEXT", nullable: true),
-                    MembershipID = table.Column<int>(type: "INTEGER", nullable: false),
-                    IsArchived = table.Column<bool>(type: "INTEGER", nullable: false)
+                    MemberID = table.Column<int>(type: "INTEGER", nullable: false),
+                    MembershipID = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Members", x => x.ID);
+                    table.PrimaryKey("PK_MemberMemberships", x => new { x.MemberID, x.MembershipID });
                     table.ForeignKey(
-                        name: "FK_Members_Memberships_MembershipID",
+                        name: "FK_MemberMemberships_Members_MemberID",
+                        column: x => x.MemberID,
+                        principalTable: "Members",
+                        principalColumn: "ID",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_MemberMemberships_Memberships_MembershipID",
                         column: x => x.MembershipID,
                         principalTable: "Memberships",
+                        principalColumn: "ID",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "MemberNAICSCodes",
+                columns: table => new
+                {
+                    MemberID = table.Column<int>(type: "INTEGER", nullable: false),
+                    NAICScodeID = table.Column<int>(type: "INTEGER", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_MemberNAICSCodes", x => new { x.MemberID, x.NAICScodeID });
+                    table.ForeignKey(
+                        name: "FK_MemberNAICSCodes_Members_MemberID",
+                        column: x => x.MemberID,
+                        principalTable: "Members",
+                        principalColumn: "ID",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_MemberNAICSCodes_NAICSCodes_NAICScodeID",
+                        column: x => x.NAICScodeID,
+                        principalTable: "NAICSCodes",
                         principalColumn: "ID",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -192,30 +233,6 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
-            migrationBuilder.CreateTable(
-                name: "MemberNAICSCodes",
-                columns: table => new
-                {
-                    MemberID = table.Column<int>(type: "INTEGER", nullable: false),
-                    NAICScodeID = table.Column<int>(type: "INTEGER", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_MemberNAICSCodes", x => new { x.MemberID, x.NAICScodeID });
-                    table.ForeignKey(
-                        name: "FK_MemberNAICSCodes_Members_MemberID",
-                        column: x => x.MemberID,
-                        principalTable: "Members",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_MemberNAICSCodes_NAICSCodes_NAICScodeID",
-                        column: x => x.NAICScodeID,
-                        principalTable: "NAICSCodes",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
             migrationBuilder.CreateIndex(
                 name: "IX_CancelledMembers_ContactID",
                 table: "CancelledMembers",
@@ -243,6 +260,11 @@ namespace NIA_4_CRM.Data.CRMMigrations
                 column: "ContactID");
 
             migrationBuilder.CreateIndex(
+                name: "IX_MemberMemberships_MembershipID",
+                table: "MemberMemberships",
+                column: "MembershipID");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_MemberNAICSCodes_NAICScodeID",
                 table: "MemberNAICSCodes",
                 column: "NAICScodeID");
@@ -252,11 +274,6 @@ namespace NIA_4_CRM.Data.CRMMigrations
                 table: "Members",
                 column: "MemberPostalCode",
                 unique: true);
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Members_MembershipID",
-                table: "Members",
-                column: "MembershipID");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Opportunities_OpportunityStatusID",
@@ -274,6 +291,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
                 name: "MemberContacts");
 
             migrationBuilder.DropTable(
+                name: "MemberMemberships");
+
+            migrationBuilder.DropTable(
                 name: "MemberNAICSCodes");
 
             migrationBuilder.DropTable(
@@ -281,6 +301,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
 
             migrationBuilder.DropTable(
                 name: "Contacts");
+
+            migrationBuilder.DropTable(
+                name: "Memberships");
 
             migrationBuilder.DropTable(
                 name: "Members");
@@ -293,9 +316,6 @@ namespace NIA_4_CRM.Data.CRMMigrations
 
             migrationBuilder.DropTable(
                 name: "ContactEmailTypes");
-
-            migrationBuilder.DropTable(
-                name: "Memberships");
         }
     }
 }

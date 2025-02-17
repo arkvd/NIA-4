@@ -29,7 +29,7 @@
                 @Html.DisplayNameFor(model => model.First().MemberStreet)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.First().Membership.MembershipType)
+                Membership Type
             </th>
             <th></th>
         </tr>
@@ -54,7 +54,33 @@
                     @Html.DisplayFor(modelItem => item.MemberStreet)
                 </td>
                 <td>
-                    @Html.DisplayFor(modelItem => item.Membership.MembershipType)
+                    @{
+                        int specCount = item.MemberMemberships.Count;
+                        if (specCount > 0)
+                        {
+                            string firstSpec = item.MemberMemberships.FirstOrDefault().Membership.MembershipType;
+                            if (specCount > 1)
+                            {
+                                string specList = "";//Html string of specialty names separated by <br /> tags
+                                var s = item.MemberMemberships.ToList();
+                                for (int i = 1; i < specCount; i++)//Skip the first because we have it already
+                                {
+                                    specList += s[i].Membership.MembershipType + " <br />";
+                                }
+                                <a class="" role="button" data-bs-toggle="collapse" href="#collapseSpecalty@(item.ID)"
+                                   aria-expanded="false" aria-controls="collapseSpecalty@(item.ID)">
+                                    @firstSpec <span class="badge bg-info">@specCount</span>
+                                </a>
+                                <div class="collapse" id="collapseSpecalty@(item.ID)">
+                                    @Html.Raw(specList)
+                                </div>
+                            }
+                            else
+                            {
+                                @firstSpec
+                            }
+                        }
+                    }
                 </td>
                 <td>
                     <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
