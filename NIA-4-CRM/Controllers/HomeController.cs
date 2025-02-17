@@ -1,9 +1,7 @@
-using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using NIA_4_CRM.Models;
-using System.Linq;
-using Microsoft.EntityFrameworkCore;
 using NIA_4_CRM.Data;
+using NIA_4_CRM.Models;
+using System.Diagnostics;
 
 namespace NIA_4_CRM.Controllers
 {
@@ -20,6 +18,15 @@ namespace NIA_4_CRM.Controllers
 
         public IActionResult Index()
         {
+            var opportunities = _context.Opportunities.ToList();
+            ViewBag.OpportunitiesCount = opportunities.Count;
+
+            var activeBusinesses = _context.Members.ToList();
+            ViewBag.BusinessCount = activeBusinesses.Count;
+
+            var cancellations = _context.CancelledMembers.ToList();
+            ViewBag.CancellationsCount = cancellations.Count;
+
             return View();
         }
 
@@ -34,6 +41,6 @@ namespace NIA_4_CRM.Controllers
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
 
-        
+
     }
 }

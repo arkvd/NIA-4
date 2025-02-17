@@ -57,8 +57,12 @@
                     <tr>
                         <td>@Html.DisplayFor(modelItem => item.ContactFirstName)</td>
                         <td>@Html.DisplayFor(modelItem => item.ContactLastName)</td>
-                        <td>@Html.DisplayFor(modelItem => item.PhoneFormatted)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ContactEmail)</td>
+                        <td>
+                            <a href="tel:@item.PhoneFormatted">@item.PhoneFormatted</a>
+                        </td>
+                        <td>
+                            <a href="mailto:@item.ContactEmail">@item.ContactEmail</a>
+                        </td>
                         <td>@Html.DisplayFor(modelItem => item.ContactDepartment)</td>
                         <td>@Html.DisplayFor(modelItem => item.ContactEmailType.ContactEmailTypeName)</td>
                         <td>
