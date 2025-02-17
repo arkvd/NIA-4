@@ -1,7 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using NIA_4_CRM.Data;
 using NIA_4_CRM.Models;
-using System;
 using System.Diagnostics;
 
 namespace NIA_4_CRM.Data
@@ -37,7 +35,7 @@ namespace NIA_4_CRM.Data
                         {
                             context.Database.EnsureCreated(); //Create and update the database as per the Model
                         }
-                        
+
                     }
                     else //The database is already created
                     {
@@ -88,7 +86,7 @@ namespace NIA_4_CRM.Data
 		                    new Member { MemberName = "EcoPro Engineering", MemberJoinDate = DateTime.Now.AddMonths(-9), MemberSize = 90, MemberCity = "St. Catharines", MemberStreet = "909 Pine St", MemberPostalCode = "93001",MemberWebsite = "http://ecopro.com", MemberNote = "Sustainable growth" },
 		                    new Member { MemberName = "Blue Sky Technologies", MemberJoinDate = DateTime.Now.AddYears(-3), MemberSize = 60, MemberCity = "Grimsby", MemberStreet = "1010 Cedar St", MemberPostalCode = "87001",MemberWebsite = "http://bluesky.com", MemberNote = "Stable and reliable" }
 
-						);
+                        );
                         context.SaveChanges();
                     }
 
@@ -103,6 +101,144 @@ namespace NIA_4_CRM.Data
                         context.SaveChanges();
                     }
 
+                    if (!context.OpportunityStatuses.Any())
+                    {
+                        context.OpportunityStatuses.AddRange(
+                            new OpportunityStatus { ID = 1, Status = "New" },
+                            new OpportunityStatus { ID = 2, Status = "In Progress" },
+                            new OpportunityStatus { ID = 3, Status = "Closed" }
+                        );
+                        context.SaveChanges();
+                    }
+
+                    if (!context.Opportunities.Any())
+                    {
+                        context.Opportunities.AddRange(
+                            new Opportunity
+                            {
+                                OpportunityName = "TechNova Solutions",
+                                OpportunityEmail = "contact@technova.com",
+                                OpportunityPhone = "123-456-7890",
+                                OpportunityNote = "Potential client for software services",
+                                OpportunityStatusID = 1
+                            },
+                            new Opportunity
+                            {
+                                OpportunityName = "Greenfield Enterprises",
+                                OpportunityEmail = "info@greenfield.com",
+                                OpportunityPhone = "987-654-3210",
+                                OpportunityNote = "Interested in partnership opportunities",
+                                OpportunityStatusID = 2
+                            },
+                            new Opportunity
+                            {
+                                OpportunityName = "Skyline Builders",
+                                OpportunityEmail = "support@skylinebuilders.com",
+                                OpportunityPhone = "555-789-1234",
+                                OpportunityNote = "Looking for construction management software",
+                                OpportunityStatusID = 3
+                            },
+                            new Opportunity
+                            {
+                                OpportunityName = "BrightPath Consulting",
+                                OpportunityEmail = "hello@brightpath.com",
+                                OpportunityPhone = "444-333-2222",
+                                OpportunityNote = "Consulting services inquiry",
+                                OpportunityStatusID = 1
+                            },
+                            new Opportunity
+                            {
+                                OpportunityName = "OceanWave Logistics",
+                                OpportunityEmail = "sales@oceanwave.com",
+                                OpportunityPhone = "321-123-4567",
+                                OpportunityNote = "Shipping management software demo",
+                                OpportunityStatusID = 2
+                            },
+                            new Opportunity
+                            {
+                                OpportunityName = "Sunrise Tech Hub",
+                                OpportunityEmail = "contact@sunrisetech.com",
+                                OpportunityPhone = "123-789-4560",
+                                OpportunityNote = "Exploring AI services",
+                                OpportunityStatusID = 3
+                            },
+                            new Opportunity
+                            {
+                                OpportunityName = "NextGen Energy",
+                                OpportunityEmail = "info@nextgenenergy.com",
+                                OpportunityPhone = "789-456-1230",
+                                OpportunityNote = "Renewable energy solutions inquiry",
+                                OpportunityStatusID = 1
+                            },
+                            new Opportunity
+                            {
+                                OpportunityName = "ClearView Analytics",
+                                OpportunityEmail = "support@clearview.com",
+                                OpportunityPhone = "456-789-1230",
+                                OpportunityNote = "Data analytics platform trial",
+                                OpportunityStatusID = 2
+                            },
+                            new Opportunity
+                            {
+                                OpportunityName = "NovaCare Health",
+                                OpportunityEmail = "contact@novacare.com",
+                                OpportunityPhone = "333-444-5555",
+                                OpportunityNote = "Healthcare software demo",
+                                OpportunityStatusID = 3
+                            },
+                            new Opportunity
+                            {
+                                OpportunityName = "PrimeFoods Inc.",
+                                OpportunityEmail = "sales@primefoods.com",
+                                OpportunityPhone = "222-333-4444",
+                                OpportunityNote = "Interested in supply chain solutions",
+                                OpportunityStatusID = 1
+                            },
+                            new Opportunity
+                            {
+                                OpportunityName = "BlueSky Airlines",
+                                OpportunityEmail = "info@bluesky.com",
+                                OpportunityPhone = "111-222-3333",
+                                OpportunityNote = "CRM system inquiry",
+                                OpportunityStatusID = 2
+                            },
+                            new Opportunity
+                            {
+                                OpportunityName = "EcoLife Products",
+                                OpportunityEmail = "hello@ecolife.com",
+                                OpportunityPhone = "789-123-4567",
+                                OpportunityNote = "Sustainability solutions proposal",
+                                OpportunityStatusID = 3
+                            },
+                            new Opportunity
+                            {
+                                OpportunityName = "FusionTech Ltd.",
+                                OpportunityEmail = "support@fusiontech.com",
+                                OpportunityPhone = "555-666-7777",
+                                OpportunityNote = "Cloud services trial request",
+                                OpportunityStatusID = 1
+                            },
+                            new Opportunity
+                            {
+                                OpportunityName = "Urban Trends",
+                                OpportunityEmail = "contact@urbantrends.com",
+                                OpportunityPhone = "999-888-7777",
+                                OpportunityNote = "E-commerce platform inquiry",
+                                OpportunityStatusID = 2
+                            },
+                            new Opportunity
+                            {
+                                OpportunityName = "Vista Finance Group",
+                                OpportunityEmail = "info@vistafinance.com",
+                                OpportunityPhone = "666-777-8888",
+                                OpportunityNote = "Financial software demo",
+                                OpportunityStatusID = 3
+                            }
+                        );
+                        context.SaveChanges();
+                    }
+
+
                     // Seed Contacts
                     if (!context.Contacts.Any())
                     {
@@ -112,12 +248,12 @@ namespace NIA_4_CRM.Data
                             new Contact { ID = 3, ContactFirstName = "Alice", ContactLastName = "Brown", ContactPhone = "5551234567", ContactEmail = "alice@example.com", ContactDepartment = "IT", ContactEmailTypeID = 3 },
                             new Contact { ID = 4, ContactFirstName = "Bob", ContactLastName = "White", ContactPhone = "7778889999", ContactEmail = "bob@example.com", ContactDepartment = "HR", ContactEmailTypeID = 2 },
                             new Contact { ID = 5, ContactFirstName = "Eve", ContactLastName = "Davis", ContactPhone = "2223334444", ContactEmail = "eve@example.com", ContactDepartment = "Finance", ContactEmailTypeID = 3 },
-							new Contact { ID = 6, ContactFirstName = "Emma", ContactLastName = "Garcia", ContactPhone = "5556667777", ContactEmail = "emma.garcia@example.com", ContactDepartment = "HR", ContactEmailTypeID = 2 },
-		                    new Contact { ID = 7, ContactFirstName = "Lucas", ContactLastName = "Martinez", ContactPhone = "8887776666", ContactEmail = "lucas.martinez@example.com", ContactDepartment = "Operations", ContactEmailTypeID = 3 },
-		                    new Contact { ID = 8, ContactFirstName = "Sophia", ContactLastName = "Rodriguez", ContactPhone = "4445556666", ContactEmail = "sophia.rodriguez@example.com", ContactDepartment = "Finance", ContactEmailTypeID = 1 },
-		                    new Contact { ID = 9, ContactFirstName = "David", ContactLastName = "Hernandez", ContactPhone = "7776665555", ContactEmail = "david.hernandez@example.com", ContactDepartment = "IT", ContactEmailTypeID = 2 },
-		                    new Contact { ID = 10, ContactFirstName = "Mia", ContactLastName = "Lopez", ContactPhone = "9998887777", ContactEmail = "mia.lopez@example.com", ContactDepartment = "Customer Support", ContactEmailTypeID = 3 }
-						);
+                            new Contact { ID = 6, ContactFirstName = "Emma", ContactLastName = "Garcia", ContactPhone = "5556667777", ContactEmail = "emma.garcia@example.com", ContactDepartment = "HR", ContactEmailTypeID = 2 },
+                            new Contact { ID = 7, ContactFirstName = "Lucas", ContactLastName = "Martinez", ContactPhone = "8887776666", ContactEmail = "lucas.martinez@example.com", ContactDepartment = "Operations", ContactEmailTypeID = 3 },
+                            new Contact { ID = 8, ContactFirstName = "Sophia", ContactLastName = "Rodriguez", ContactPhone = "4445556666", ContactEmail = "sophia.rodriguez@example.com", ContactDepartment = "Finance", ContactEmailTypeID = 1 },
+                            new Contact { ID = 9, ContactFirstName = "David", ContactLastName = "Hernandez", ContactPhone = "7776665555", ContactEmail = "david.hernandez@example.com", ContactDepartment = "IT", ContactEmailTypeID = 2 },
+                            new Contact { ID = 10, ContactFirstName = "Mia", ContactLastName = "Lopez", ContactPhone = "9998887777", ContactEmail = "mia.lopez@example.com", ContactDepartment = "Customer Support", ContactEmailTypeID = 3 }
+                        );
                         context.SaveChanges();
                     }
 
@@ -125,26 +261,26 @@ namespace NIA_4_CRM.Data
                     if (!context.MemberContacts.Any())
                     {
                         context.MemberContacts.AddRange(
-                            new MemberContact { MemberID = 1, ContactID = 1},
+                            new MemberContact { MemberID = 1, ContactID = 1 },
                             new MemberContact { MemberID = 1, ContactID = 2 },
                             new MemberContact { MemberID = 1, ContactID = 3 },
                             new MemberContact { MemberID = 2, ContactID = 4 },
-		                    new MemberContact { MemberID = 2, ContactID = 5 },
-		                    new MemberContact { MemberID = 3, ContactID = 6 },
-		                    new MemberContact { MemberID = 3, ContactID = 7 },
-		                    new MemberContact { MemberID = 4, ContactID = 8 },
-		                    new MemberContact { MemberID = 4, ContactID = 9 },
-		                    new MemberContact { MemberID = 5, ContactID = 10 },
-		                    new MemberContact { MemberID = 5, ContactID = 1 },
-		                    new MemberContact { MemberID = 6, ContactID = 2 },
-		                    new MemberContact { MemberID = 6, ContactID = 3 },
-		                    new MemberContact { MemberID = 7, ContactID = 4 },
-		                    new MemberContact { MemberID = 7, ContactID = 5 }
-						);
+                            new MemberContact { MemberID = 2, ContactID = 5 },
+                            new MemberContact { MemberID = 3, ContactID = 6 },
+                            new MemberContact { MemberID = 3, ContactID = 7 },
+                            new MemberContact { MemberID = 4, ContactID = 8 },
+                            new MemberContact { MemberID = 4, ContactID = 9 },
+                            new MemberContact { MemberID = 5, ContactID = 10 },
+                            new MemberContact { MemberID = 5, ContactID = 1 },
+                            new MemberContact { MemberID = 6, ContactID = 2 },
+                            new MemberContact { MemberID = 6, ContactID = 3 },
+                            new MemberContact { MemberID = 7, ContactID = 4 },
+                            new MemberContact { MemberID = 7, ContactID = 5 }
+                        );
                         context.SaveChanges();
                     }
 
-                        // Seed Cancelled Members
+                    // Seed Cancelled Members
                     if (!context.CancelledMembers.Any())
                     {
                         context.CancelledMembers.AddRange(
@@ -166,24 +302,24 @@ namespace NIA_4_CRM.Data
                             new NAICSCode { NAICSCodeName = "100003", NAICSIndustry = "Electronics" },
                             new NAICSCode { NAICSCodeName = "100004", NAICSIndustry = "Banking and Investments" },
                             new NAICSCode { NAICSCodeName = "100005", NAICSIndustry = "Consumer Goods" },
-							new NAICSCode { NAICSCodeName = "100006", NAICSIndustry = "Telecommunications" },
-	                        new NAICSCode { NAICSCodeName = "100007", NAICSIndustry = "Real Estate" },
-	                        new NAICSCode { NAICSCodeName = "100008", NAICSIndustry = "Education Services" },
-	                        new NAICSCode { NAICSCodeName = "100009", NAICSIndustry = "Retail" },
-	                        new NAICSCode { NAICSCodeName = "100010", NAICSIndustry = "Transportation and Logistics" },
-	                        new NAICSCode { NAICSCodeName = "100011", NAICSIndustry = "Construction" },
-	                        new NAICSCode { NAICSCodeName = "100012", NAICSIndustry = "Hospitality and Leisure" },
-	                        new NAICSCode { NAICSCodeName = "100013", NAICSIndustry = "Manufacturing" },
-	                        new NAICSCode { NAICSCodeName = "100014", NAICSIndustry = "Energy and Utilities" },
-	                        new NAICSCode { NAICSCodeName = "100015", NAICSIndustry = "Agriculture and Forestry" },
-	                        new NAICSCode { NAICSCodeName = "100016", NAICSIndustry = "Mining and Extraction" },
-	                        new NAICSCode { NAICSCodeName = "100017", NAICSIndustry = "Media and Entertainment" },
-	                        new NAICSCode { NAICSCodeName = "100018", NAICSIndustry = "Insurance" },
-	                        new NAICSCode { NAICSCodeName = "100019", NAICSIndustry = "Legal Services" },
-	                        new NAICSCode { NAICSCodeName = "100020", NAICSIndustry = "Public Administration" }
-						);
-						context.SaveChanges();
-					}
+                            new NAICSCode { NAICSCodeName = "100006", NAICSIndustry = "Telecommunications" },
+                            new NAICSCode { NAICSCodeName = "100007", NAICSIndustry = "Real Estate" },
+                            new NAICSCode { NAICSCodeName = "100008", NAICSIndustry = "Education Services" },
+                            new NAICSCode { NAICSCodeName = "100009", NAICSIndustry = "Retail" },
+                            new NAICSCode { NAICSCodeName = "100010", NAICSIndustry = "Transportation and Logistics" },
+                            new NAICSCode { NAICSCodeName = "100011", NAICSIndustry = "Construction" },
+                            new NAICSCode { NAICSCodeName = "100012", NAICSIndustry = "Hospitality and Leisure" },
+                            new NAICSCode { NAICSCodeName = "100013", NAICSIndustry = "Manufacturing" },
+                            new NAICSCode { NAICSCodeName = "100014", NAICSIndustry = "Energy and Utilities" },
+                            new NAICSCode { NAICSCodeName = "100015", NAICSIndustry = "Agriculture and Forestry" },
+                            new NAICSCode { NAICSCodeName = "100016", NAICSIndustry = "Mining and Extraction" },
+                            new NAICSCode { NAICSCodeName = "100017", NAICSIndustry = "Media and Entertainment" },
+                            new NAICSCode { NAICSCodeName = "100018", NAICSIndustry = "Insurance" },
+                            new NAICSCode { NAICSCodeName = "100019", NAICSIndustry = "Legal Services" },
+                            new NAICSCode { NAICSCodeName = "100020", NAICSIndustry = "Public Administration" }
+                        );
+                        context.SaveChanges();
+                    }
 
                     //Seed MemberNaicsCode
                     if (!context.MemberNAICSCodes.Any())
@@ -192,25 +328,25 @@ namespace NIA_4_CRM.Data
                             new MemberNAICSCode { MemberID = 1, NAICScodeID = 1 },
                             new MemberNAICSCode { MemberID = 1, NAICScodeID = 2 },
                             new MemberNAICSCode { MemberID = 1, NAICScodeID = 3 },
-							new MemberNAICSCode { MemberID = 2, NAICScodeID = 4 },
-		                    new MemberNAICSCode { MemberID = 2, NAICScodeID = 5 },
-		                    new MemberNAICSCode { MemberID = 3, NAICScodeID = 6 },
-		                    new MemberNAICSCode { MemberID = 3, NAICScodeID = 7 },
-		                    new MemberNAICSCode { MemberID = 4, NAICScodeID = 8 },
-		                    new MemberNAICSCode { MemberID = 4, NAICScodeID = 9 },
-		                    new MemberNAICSCode { MemberID = 5, NAICScodeID = 10 },
-		                    new MemberNAICSCode { MemberID = 5, NAICScodeID = 11 },
-		                    new MemberNAICSCode { MemberID = 6, NAICScodeID = 12 },
-		                    new MemberNAICSCode { MemberID = 6, NAICScodeID = 13 },
-		                    new MemberNAICSCode { MemberID = 7, NAICScodeID = 14 },
-		                    new MemberNAICSCode { MemberID = 7, NAICScodeID = 15 },
-		                    new MemberNAICSCode { MemberID = 8, NAICScodeID = 1 },
-		                    new MemberNAICSCode { MemberID = 8, NAICScodeID = 6 },
-		                    new MemberNAICSCode { MemberID = 9, NAICScodeID = 8 },
-		                    new MemberNAICSCode { MemberID = 9, NAICScodeID = 10 },
-		                    new MemberNAICSCode { MemberID = 10, NAICScodeID = 3 },
-		                    new MemberNAICSCode { MemberID = 10, NAICScodeID = 9 }
-						);
+                            new MemberNAICSCode { MemberID = 2, NAICScodeID = 4 },
+                            new MemberNAICSCode { MemberID = 2, NAICScodeID = 5 },
+                            new MemberNAICSCode { MemberID = 3, NAICScodeID = 6 },
+                            new MemberNAICSCode { MemberID = 3, NAICScodeID = 7 },
+                            new MemberNAICSCode { MemberID = 4, NAICScodeID = 8 },
+                            new MemberNAICSCode { MemberID = 4, NAICScodeID = 9 },
+                            new MemberNAICSCode { MemberID = 5, NAICScodeID = 10 },
+                            new MemberNAICSCode { MemberID = 5, NAICScodeID = 11 },
+                            new MemberNAICSCode { MemberID = 6, NAICScodeID = 12 },
+                            new MemberNAICSCode { MemberID = 6, NAICScodeID = 13 },
+                            new MemberNAICSCode { MemberID = 7, NAICScodeID = 14 },
+                            new MemberNAICSCode { MemberID = 7, NAICScodeID = 15 },
+                            new MemberNAICSCode { MemberID = 8, NAICScodeID = 1 },
+                            new MemberNAICSCode { MemberID = 8, NAICScodeID = 6 },
+                            new MemberNAICSCode { MemberID = 9, NAICScodeID = 8 },
+                            new MemberNAICSCode { MemberID = 9, NAICScodeID = 10 },
+                            new MemberNAICSCode { MemberID = 10, NAICScodeID = 3 },
+                            new MemberNAICSCode { MemberID = 10, NAICScodeID = 9 }
+                        );
                         context.SaveChanges();
                     }
 

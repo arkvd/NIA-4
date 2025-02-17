@@ -45,6 +45,15 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark fw-semibold" asp-controller="Contact" asp-action="Index">Contact</a>
                         </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark fw-semibold" asp-controller="Opportunities" asp-action="Index">Opportunity</a>
+                            </li>
+                        <li class="nav-item">
+                                <a class="nav-link text-dark fw-semibold" asp-controller="Contact" asp-action="Archived">Archived Contacts</a>
+                        </li>
+                        <li class="nav-item">
+                               <a class="nav-link text-dark fw-semibold" asp-controller="Member" asp-action="Archived">Archived Members</a>
+                        </li>
                        
                                                                                    
                         </ul>
@@ -61,11 +70,11 @@
         </main>
     </div>
 
-    <footer class="border-top footer text-muted">
+   @*  <footer class="border-top footer text-muted">
         <div class="container">
             &copy; 2025 - NIA_4_CRM - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
         </div>
-    </footer>
+    </footer> *@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

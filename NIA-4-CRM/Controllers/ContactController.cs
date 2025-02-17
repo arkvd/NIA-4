@@ -5,12 +5,14 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using NIA_4_CRM.CustomControllers;
 using NIA_4_CRM.Data;
 using NIA_4_CRM.Models;
+using NIA_4_CRM.Utilities;
 
 namespace NIA_4_CRM.Controllers
 {
-    public class ContactController : Controller
+    public class ContactController : CognizantController
     {
         private readonly CrmContext _context;
 
@@ -20,8 +22,12 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Contact
-        public async Task<IActionResult> Index(string? SearchString, string? ContactDepartment, int? ContactEmailTypeID)
+        public async Task<IActionResult> Index(string? SearchString, string? ContactDepartment, int? ContactEmailTypeID, int? page, int? pageSizeID,
+           string? actionButton, string sortDirection = "asc", string sortField = "First Name")
         {
+            //List of sort options.
+            //NOTE: make sure this array has matching values to the column headings
+            string[] sortOptions = new[] { "First Name", "Last Name", "Department" };
             //Filter is created by Sandip Acharya
             // Data for Department and Email Type Filter DropDown Lists
             PopulateDropDownLists();
@@ -29,6 +35,7 @@ namespace NIA_4_CRM.Controllers
             // Start with Includes but make sure your expression returns an
             // IQueryable<Contact> so we can add filter and sort options later.
             var contacts = from c in _context.Contacts
+                           .Where(c => !c.IsArchived) // added by sandip to remove archived contacts from list
                            .Include(c => c.ContactEmailType)
                         .Include(c => c.MemberContacts)
                             .ThenInclude(c => c.Member)
@@ -49,10 +56,78 @@ namespace NIA_4_CRM.Controllers
                 contacts = contacts.Where(c => c.ContactLastName.ToUpper().Contains(SearchString.ToUpper())
                                             || c.ContactFirstName.ToUpper().Contains(SearchString.ToUpper()));
             }
+            //Before we sort, see if we have called for a change of filtering or sorting
+            if (!String.IsNullOrEmpty(actionButton)) //Form Submitted!
+            {
+                page = 1;//Reset page to start
+                if (sortOptions.Contains(actionButton))//Change of sort is requested
+                {
+                    if (actionButton == sortField) //Reverse order on same field
+                    {
+                        sortDirection = sortDirection == "asc" ? "desc" : "asc";
+                    }
+                    sortField = actionButton;//Sort by the button clicked
+                }
+            }
+            //Now we know which field and direction to sort by
+            if (sortField == "Department")
+            {
+                if (sortDirection == "asc")
+                {
+                    contacts=contacts
+                   .OrderByDescending(p => p.ContactDepartment);
+                }
+                else
+                {
+                          contacts = contacts
+                         .OrderBy(p => p.ContactDepartment);
+                }
+            }
+            else if (sortField == "Last Name")
+            {
+                if (sortDirection == "asc")
+                {
+                        contacts = contacts
+                        .OrderBy(p => p.ContactLastName)
+                        .ThenBy(p => p.ContactFirstName)
+                        .ThenBy(p => p.ContactDepartment);
+                }
+                else
+                {
+                         contacts = contacts
+                        .OrderByDescending(p => p.ContactLastName)
+                        .ThenBy(p => p.ContactFirstName)
+                        .ThenBy(p => p.ContactDepartment);
+                }
+            }
 
-            return View(await contacts.ToListAsync());
+            else //Sorting by Patient Name
+            {
+                if (sortDirection == "asc")
+                {
+                    contacts = contacts
+                        .OrderBy(p => p.ContactFirstName);
+                        
+                }
+                else
+                {
+                    contacts = contacts
+                        .OrderByDescending(p => p.ContactFirstName);
+                        
+                }
+            }
+            //Set sort for next time
+            ViewData["sortField"] = sortField;
+            ViewData["sortDirection"] = sortDirection;
+
+            //Handle Paging
+            int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID,ControllerName());
+            ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
+            var pagedData = await PaginatedList<Contact>.CreateAsync(contacts.AsNoTracking(), page ?? 1, pageSize);
+
+            return View(pagedData);
         }
-
+         
         // GET: Contact/Details/5
         public async Task<IActionResult> Details(int? id)
         {
@@ -183,6 +258,8 @@ namespace NIA_4_CRM.Controllers
             return View(contactToUpdate);
         }
 
+        //Created by Sandip Acharya
+        //converted to archived
         // GET: Contact/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
@@ -202,6 +279,8 @@ namespace NIA_4_CRM.Controllers
             return View(contact);
         }
 
+        //Created by Sandip Acharya
+        //converted to Archived
         // POST: Contact/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
@@ -210,14 +289,71 @@ namespace NIA_4_CRM.Controllers
             var contact = await _context.Contacts.FindAsync(id);
             if (contact != null)
             {
-                _context.Contacts.Remove(contact);
+                contact.IsArchived = true;  // changges made by sandip from remove to archive
+                _context.Contacts.Update(contact);
             }
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
-        //PopulateDropDownLists  is Created By Sandip Acharya
+
+
+        //Created by Sandip Acharya
+        // GET: Contact/Archived
+        public async Task<IActionResult> Archived()
+        {
+            var archivedContacts = await _context.Contacts
+                .Where(c => c.IsArchived)
+                .Include(c => c.ContactEmailType)
+                .ToListAsync();
+            return View(archivedContacts);
+        }
+        //Created by Sandip Acharya
+        //Recover
+        // GET: Contact/Recover/5
+        public async Task<IActionResult> Recover(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var contact = await _context.Contacts
+                .Include(c => c.ContactEmailType)
+                .FirstOrDefaultAsync(m => m.ID == id);
+            if (contact == null)
+            {
+                return NotFound();
+            }
+
+            return View(contact);
+        }
+
+        //Created by Sandip Acharya
+        //Recover Contacts
+        // POST: Contact/Recover/5 
+        [HttpPost, ActionName("Recover")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RecoverConfirmed(int id)
+        {
+            var contact = await _context.Contacts.FindAsync(id);
+            if (contact == null)
+            {
+                return NotFound();
+            }
+
+            contact.IsArchived = false;
+            _context.Contacts.Update(contact);
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Contact successfully recovered.";
+            return RedirectToAction(nameof(Index));
+        }
+
+
+        //Created by Sandip Acharya
+        //PopulateDropDownLists  
         private void PopulateDropDownLists()
         {
             var departments = _context.Contacts

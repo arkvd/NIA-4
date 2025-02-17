@@ -1,0 +1,67 @@
+﻿@* 
+ - Created by Sandip Acharya 
+ - No restriction for desiging and chnaging fields
+*@
+@model IEnumerable<NIA_4_CRM.Models.Member>
+
+@{
+    ViewData["Title"] = "Archived Members";
+}
+
+<h2>Archived Members</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.First().MemberName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.First().MemberJoinDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.First().MemberSize)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.First().MemberCity)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.First().MemberStreet)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.First().Membership.MembershipType)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MemberName)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MemberJoinDate)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MemberSize)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MemberCity)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.MemberStreet)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Membership.MembershipType)
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                    <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
+                    <a asp-action="Recover" asp-route-id="@item.ID">Recover</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

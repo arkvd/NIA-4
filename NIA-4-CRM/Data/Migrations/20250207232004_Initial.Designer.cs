@@ -11,7 +11,7 @@ using NIA_4_CRM.Data;
 namespace NIA_4_CRM.Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20250126214414_Initial")]
+    [Migration("20250207232004_Initial")]
     partial class Initial
     {
         /// <inheritdoc />

@@ -58,6 +58,9 @@ namespace NIA_4_CRM.Models
 
 		[Display(Name = "Contacts")]
 		public ICollection<MemberContact> MemberContacts { get; set; } = new HashSet<MemberContact>();
+        [Display(Name = "Archived")]
+        public bool IsArchived { get; set; } = false;
+
 
         //display name for member Naics
         [Display(Name = "NAICS Code")]

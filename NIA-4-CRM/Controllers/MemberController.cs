@@ -10,10 +10,12 @@ using Microsoft.EntityFrameworkCore.Storage;
 using NIA_4_CRM.Data;
 using NIA_4_CRM.Models;
 using NIA_4_CRM.ViewModels;
+using NIA_4_CRM.CustomControllers;
+using NIA_4_CRM.Utilities;
 
 namespace NIA_4_CRM.Controllers
 {
-    public class MemberController : Controller
+    public class MemberController : CognizantController
     {
         private readonly CrmContext _context;
 
@@ -23,18 +25,23 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Member
-        public async Task<IActionResult> Index(string? MemberCity, int? MembershipID)
+        public async Task<IActionResult> Index(string? MemberCity, int? MembershipID, int? page, int? pageSizeID,
+            string? actionButton, string sortDirection = "asc", string sortField = "Member Name")
         {
+            //List of sort options.
+            //NOTE: make sure this array has matching values to the column headings
+            string[] sortOptions = new[] { "Member Name", "Join Date", "City"};
             //Filter is Created by Sandip Acharya
             // Data for City and Membership Filter Dropdown List
             PopulateDropDownLists();
-
+             
             // Start with Includes but make sure your expression returns an
             // IQueryable<Member> so we can add filter and sort options later.
             var members = from m in _context.Members
 				    .Include(mn => mn.MemberMemberships)
 					    .ThenInclude(mn => mn.Membership)
-					.AsNoTracking()
+                          .Where(c => !c.IsArchived) // added by sandip to remove archived members from list
+                          .AsNoTracking()
                           select m;
 
             // Add filters as needed
@@ -42,12 +49,79 @@ namespace NIA_4_CRM.Controllers
             {
                 members = members.Where(m => m.MemberCity == MemberCity);
             }
-			if (MembershipID.HasValue)
-			{
-				members = members.Where(m => m.MemberMemberships.Any(mm => mm.MembershipID == MembershipID));
-			}
+            if (MembershipID.HasValue)
+            {
+                members = members.Where(m => m.MemberMemberships.Any(mm => mm.MembershipID == MembershipID));
+            }
+            //Before we sort, see if we have called for a change of filtering or sorting
+            if (!String.IsNullOrEmpty(actionButton)) //Form Submitted!
+            {
+                page = 1;//Reset page to start
+                if (sortOptions.Contains(actionButton))//Change of sort is requested
+                {
+                    if (actionButton == sortField) //Reverse order on same field
+                    {
+                        sortDirection = sortDirection == "asc" ? "desc" : "asc";
+                    }
+                    sortField = actionButton;//Sort by the button clicked
+                }
+            }
+            //Now we know which field and direction to sort by
+            if (sortField == "Join Date")
+            {
+                if (sortDirection == "asc")
+                {
+                         members=members
+                        .OrderByDescending(p => p.MemberJoinDate);
+                }
+                else
+                {
+                    members = members
+                        .OrderBy(p => p.MemberJoinDate);
+                }
+            }
+            else if (sortField == "City")
+            {
+                if (sortDirection == "asc")
+                {
+                    members = members
+                       .OrderBy(p => p.MemberCity)
+                        .ThenBy(p => p.MemberName)
+                        .ThenBy(p => p.MemberJoinDate);
+                }
+                else
+                {
+                    members = members
+                       .OrderByDescending(p => p.MemberCity)
+                        .ThenBy(p => p.MemberName)
+                        .ThenBy(p => p.MemberJoinDate);
+                }
+            }
+          
+            else 
+            {
+                if (sortDirection == "asc")
+                {
+                    members = members
+                       .OrderBy(p => p.MemberName);
+                        
+                }
+                else
+                {
+                    members = members
+                        .OrderByDescending(p => p.MemberName);
+                      
+                }
+            }
+            //Set sort for next time
+            ViewData["sortField"] = sortField;
+            ViewData["sortDirection"] = sortDirection;
+            //Handle Paging
+            int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID,ControllerName());
+            ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
+            var pagedData = await PaginatedList<Member>.CreateAsync(members.AsNoTracking(), page ?? 1, pageSize);
 
-			return View(await members.ToListAsync());
+            return View(pagedData);
         }
 
         // GET: Member/Details/5
@@ -263,6 +337,8 @@ namespace NIA_4_CRM.Controllers
             return View(member);
         }
 
+        //Added by Sandip Acharya
+        //Converted to Archived
         // POST: Member/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
@@ -271,10 +347,62 @@ namespace NIA_4_CRM.Controllers
             var member = await _context.Members.FindAsync(id);
             if (member != null)
             {
-                _context.Members.Remove(member);
+                member.IsArchived = true;  // Change to remove to archive 
+                _context.Members.Update(member);
             }
 
             await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
+        //Added by Sandip Acharya
+        // GET: Member/Archived
+        public async Task<IActionResult> Archived()
+        {
+            var archivedMembers = await _context.Members
+                .Where(m => m.IsArchived)
+                .Include(m => m.Membership)
+                .ToListAsync();
+            return View(archivedMembers);
+        }
+
+        //Added by Sandip Acharya
+        // GET: Member/Recover/5
+        public async Task<IActionResult> Recover(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var member = await _context.Members
+                .Include(m => m.Membership)
+                .FirstOrDefaultAsync(m => m.ID == id);
+            if (member == null)
+            {
+                return NotFound();
+            }
+
+            return View(member);
+        }
+
+        //Added by Sandip Acharya
+        // POST: Member/Recover/5
+        [HttpPost, ActionName("Recover")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RecoverConfirmed(int id)
+        {
+            var member = await _context.Members.FindAsync(id);
+            if (member == null)
+            {
+                return NotFound();
+            }
+
+            member.IsArchived = false;
+            _context.Members.Update(member);
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Member successfully recovered.";
             return RedirectToAction(nameof(Index));
         }
 

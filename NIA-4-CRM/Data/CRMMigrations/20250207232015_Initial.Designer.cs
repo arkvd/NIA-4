@@ -11,7 +11,7 @@ using NIA_4_CRM.Data;
 namespace NIA_4_CRM.Data.CRMMigrations
 {
     [DbContext(typeof(CrmContext))]
-    [Migration("20250206034721_Initial")]
+    [Migration("20250207232015_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -78,6 +78,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("INTEGER");
+
                     b.HasKey("ID");
 
                     b.HasIndex("ContactEmail")
@@ -103,33 +106,13 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     b.ToTable("ContactEmailTypes");
                 });
 
-            modelBuilder.Entity("NIA_4_CRM.Models.Interactions", b =>
-                {
-                    b.Property<int>("ID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTime>("InteractionDate")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("InteractionDetails")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("OpportunityID")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("ID");
-
-                    b.HasIndex("OpportunityID");
-
-                    b.ToTable("Interactions");
-                });
-
             modelBuilder.Entity("NIA_4_CRM.Models.Member", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsArchived")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("MemberCity")
@@ -309,17 +292,6 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .IsRequired();
 
                     b.Navigation("ContactEmailType");
-                });
-
-            modelBuilder.Entity("NIA_4_CRM.Models.Interactions", b =>
-                {
-                    b.HasOne("NIA_4_CRM.Models.Opportunity", "Opportunity")
-                        .WithMany()
-                        .HasForeignKey("OpportunityID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Opportunity");
                 });
 
             modelBuilder.Entity("NIA_4_CRM.Models.Member", b =>

@@ -75,7 +75,8 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     ContactPhone = table.Column<string>(type: "TEXT", nullable: false),
                     ContactEmail = table.Column<string>(type: "TEXT", nullable: false),
                     ContactDepartment = table.Column<string>(type: "TEXT", nullable: true),
-                    ContactEmailTypeID = table.Column<int>(type: "INTEGER", nullable: false)
+                    ContactEmailTypeID = table.Column<int>(type: "INTEGER", nullable: false),
+                    IsArchived = table.Column<bool>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -103,7 +104,8 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     MemberStreet = table.Column<string>(type: "TEXT", nullable: false),
                     MemberPostalCode = table.Column<string>(type: "TEXT", nullable: false),
                     MemberNote = table.Column<string>(type: "TEXT", nullable: true),
-                    MembershipID = table.Column<int>(type: "INTEGER", nullable: false)
+                    MembershipID = table.Column<int>(type: "INTEGER", nullable: false),
+                    IsArchived = table.Column<bool>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -214,27 +216,6 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
-            migrationBuilder.CreateTable(
-                name: "Interactions",
-                columns: table => new
-                {
-                    ID = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    InteractionDate = table.Column<DateTime>(type: "TEXT", nullable: false),
-                    InteractionDetails = table.Column<string>(type: "TEXT", nullable: false),
-                    OpportunityID = table.Column<int>(type: "INTEGER", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Interactions", x => x.ID);
-                    table.ForeignKey(
-                        name: "FK_Interactions_Opportunities_OpportunityID",
-                        column: x => x.OpportunityID,
-                        principalTable: "Opportunities",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
             migrationBuilder.CreateIndex(
                 name: "IX_CancelledMembers_ContactID",
                 table: "CancelledMembers",
@@ -255,11 +236,6 @@ namespace NIA_4_CRM.Data.CRMMigrations
                 name: "IX_Contacts_ContactEmailTypeID",
                 table: "Contacts",
                 column: "ContactEmailTypeID");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Interactions_OpportunityID",
-                table: "Interactions",
-                column: "OpportunityID");
 
             migrationBuilder.CreateIndex(
                 name: "IX_MemberContacts_ContactID",
@@ -293,9 +269,6 @@ namespace NIA_4_CRM.Data.CRMMigrations
         {
             migrationBuilder.DropTable(
                 name: "CancelledMembers");
-
-            migrationBuilder.DropTable(
-                name: "Interactions");
 
             migrationBuilder.DropTable(
                 name: "MemberContacts");
