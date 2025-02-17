@@ -1,7 +1,28 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Sandip Acharya\\Downloads\\Prototype 2\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\aenkhjargal1\\Documents\\GitHub\\NIA-4\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\aenkhjargal1\\documents\\github\\nia-4\\nia-4-crm\\views\\contact\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\contact\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\aenkhjargal1\\documents\\github\\nia-4\\nia-4-crm\\views\\opportunities\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\opportunities\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\aenkhjargal1\\documents\\github\\nia-4\\nia-4-crm\\views\\contact\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\contact\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\aenkhjargal1\\documents\\github\\nia-4\\nia-4-crm\\views\\opportunities\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\opportunities\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\aenkhjargal1\\documents\\github\\nia-4\\nia-4-crm\\data\\textfile.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\data\\textfile.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,7 +30,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 9,
           "Children": [
             {
               "$type": "Bookmark",
@@ -42,6 +63,71 @@
             {
               "$type": "Bookmark",
               "Name": "ST:2051136162:0:{bf84ea66-d821-4dba-b1b1-2777d8574775}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1636580747:0:{bf84ea66-d821-4dba-b1b1-2777d8574775}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\aenkhjargal1\\Documents\\GitHub\\NIA-4\\NIA-4-CRM\\Views\\Contact\\Details.cshtml",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Contact\\Details.cshtml",
+              "ToolTip": "C:\\Users\\aenkhjargal1\\Documents\\GitHub\\NIA-4\\NIA-4-CRM\\Views\\Contact\\Details.cshtml",
+              "RelativeToolTip": "NIA-4-CRM\\Views\\Contact\\Details.cshtml",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAABsAAAAgAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-17T03:54:00.288Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\aenkhjargal1\\Documents\\GitHub\\NIA-4\\NIA-4-CRM\\Views\\Contact\\Index.cshtml",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Contact\\Index.cshtml",
+              "ToolTip": "C:\\Users\\aenkhjargal1\\Documents\\GitHub\\NIA-4\\NIA-4-CRM\\Views\\Contact\\Index.cshtml",
+              "RelativeToolTip": "NIA-4-CRM\\Views\\Contact\\Index.cshtml",
+              "ViewState": "AQIAACEAAAAAAAAAAAAmwDwAAAA/AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-17T03:51:30.022Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\aenkhjargal1\\Documents\\GitHub\\NIA-4\\NIA-4-CRM\\Views\\Opportunities\\Details.cshtml",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Opportunities\\Details.cshtml",
+              "ToolTip": "C:\\Users\\aenkhjargal1\\Documents\\GitHub\\NIA-4\\NIA-4-CRM\\Views\\Opportunities\\Details.cshtml",
+              "RelativeToolTip": "NIA-4-CRM\\Views\\Opportunities\\Details.cshtml",
+              "ViewState": "AQIAAAEAAAAAAAAAAAAmwBsAAAAMAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-17T03:49:09.828Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\aenkhjargal1\\Documents\\GitHub\\NIA-4\\NIA-4-CRM\\Views\\Opportunities\\Index.cshtml",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Opportunities\\Index.cshtml",
+              "ToolTip": "C:\\Users\\aenkhjargal1\\Documents\\GitHub\\NIA-4\\NIA-4-CRM\\Views\\Opportunities\\Index.cshtml",
+              "RelativeToolTip": "NIA-4-CRM\\Views\\Opportunities\\Index.cshtml",
+              "ViewState": "AQIAAA8AAAAAAAAAAAAAACcAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-02-17T03:47:36.699Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "TextFile.txt",
+              "DocumentMoniker": "C:\\Users\\aenkhjargal1\\Documents\\GitHub\\NIA-4\\NIA-4-CRM\\Data\\TextFile.txt",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Data\\TextFile.txt",
+              "ToolTip": "C:\\Users\\aenkhjargal1\\Documents\\GitHub\\NIA-4\\NIA-4-CRM\\Data\\TextFile.txt",
+              "RelativeToolTip": "NIA-4-CRM\\Data\\TextFile.txt",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-02-17T03:46:55.43Z"
             }
           ]
         }
