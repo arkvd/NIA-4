@@ -8,9 +8,9 @@
 <div class="container mt-5">
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
         <h2 class="mb-3 mb-md-0">Contact List</h2> <!-- Adjusts margin for smaller screens -->
-@*         <a asp-action="Create" class="btn p-2 custom-btn-color d-flex align-items-center">
+        <a asp-action="Create" class="btn p-2 custom-btn-color d-flex align-items-center">
             <i class="bi bi-plus fs-4"></i><span class="ms-2">Craete New Contact</span>
-        </a> *@
+        </a>
     </div>
 
 
@@ -46,7 +46,10 @@
                     <th>@Html.DisplayNameFor(model => model.First().ContactEmail)</th>
                     <th>@Html.DisplayNameFor(model => model.First().ContactDepartment)</th>
                     <th>@Html.DisplayNameFor(model => model.First().ContactEmailType.ContactEmailTypeName)</th>
-                    @* <th>Actions</th> *@
+                    <th>
+                        @Html.DisplayNameFor(model => model.MemberContacts)
+                    </th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -60,10 +63,45 @@
                         <td>@Html.DisplayFor(modelItem => item.ContactDepartment)</td>
                         <td>@Html.DisplayFor(modelItem => item.ContactEmailType.ContactEmailTypeName)</td>
 @*                         <td>
-                            <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
-                            <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
-                            <a asp-action="Delete" asp-route-id="@item.ID">Delete</a>
+                            @foreach (var c in item.MemberContacts)
+                            {
+                                @c.Member.MemberName <br />
+                            }
                         </td> *@
+                        <td>
+                            @{
+                                int specCount = item.MemberContacts.Count;
+                                if (specCount > 0)
+                                {
+                                    string firstSpec = item.MemberContacts.FirstOrDefault().Member.MemberName;
+                                    if (specCount > 1)
+                                    {
+                                        string specList = "";//Html string of specialty names separated by <br /> tags
+                                        var s = item.MemberContacts.ToList();
+                                        for (int i = 1; i < specCount; i++)//Skip the first because we have it already
+                                        {
+                                            specList += s[i].Member.MemberName + " <br />";
+                                        }
+                                        <a class="" role="button" data-bs-toggle="collapse" href="#collapseSpecalty@(item.ID)"
+                                           aria-expanded="false" aria-controls="collapseSpecalty@(item.ID)">
+                                            @firstSpec <span class="badge bg-info">@specCount</span>
+                                        </a>
+                                        <div class="collapse" id="collapseSpecalty@(item.ID)">
+                                            @Html.Raw(specList)
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        @firstSpec
+                                    }
+                                }
+                            }
+                        </td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> @* | *@
+                            @* <a asp-action="Details" asp-route-id="@item.ID">Details</a> | *@
+                            @* <a asp-action="Delete" asp-route-id="@item.ID">Delete</a> *@
+                        </td>
                     </tr>
                 }
             </tbody>

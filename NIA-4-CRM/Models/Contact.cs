@@ -45,10 +45,15 @@ namespace NIA_4_CRM.Models
         [Display(Name = "Department")]
         public string? ContactDepartment { get; set; }
 
-        [ForeignKey("ContactEmailType")]
+		[Display(Name = "Email Type")]
+		[ForeignKey("ContactEmailType")]
         public int ContactEmailTypeID { get; set; }
         public ContactEmailType? ContactEmailType { get; set; }
 
+        [Display(Name = "Member Name")]
+        public ICollection<MemberContact> MemberContacts { get; set; } = new HashSet<MemberContact>();
+
         public ICollection<CancelledMember> Workouts { get; set; } = new HashSet<CancelledMember>();
+
     }
 }

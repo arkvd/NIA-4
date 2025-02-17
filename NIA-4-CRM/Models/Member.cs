@@ -21,7 +21,9 @@ namespace NIA_4_CRM.Models
 
         [Display(Name = "Join Date")]
         [Required(ErrorMessage = "Join date is required.")]
-        [DisplayFormat(DataFormatString = "{0:MMMM, dd yyyy}", ApplyFormatInEditMode = true)]
+        //[DisplayFormat(DataFormatString = "{0:MMMM, dd yyyy}", ApplyFormatInEditMode = true)]
+        [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
+        [DataType(DataType.Date)]
         public DateTime MemberJoinDate { get; set; }
 
         [Display(Name = "Member Size")]
@@ -49,16 +51,21 @@ namespace NIA_4_CRM.Models
         [Display(Name = "Notes")]
         public string? MemberNote { get; set; }
 
-        [Display(Name = "Mem. Type")]
-        [Required(ErrorMessage = "You must select the membership type.")]
-        public int MembershipID { get; set; }
-        public Membership? Membership { get; set; }
+		//[Display(Name = "Mem. Type")]
+		//[Required(ErrorMessage = "You must select the membership type.")]
+		//public int MembershipID { get; set; }
+		//public Membership? Membership { get; set; }
 
-        public ICollection<MemberContact> MemberContacts { get; set; } = new HashSet<MemberContact>();
+		[Display(Name = "Contacts")]
+		public ICollection<MemberContact> MemberContacts { get; set; } = new HashSet<MemberContact>();
 
         //display name for member Naics
-        [Display(Name = "Industry name")]
+        [Display(Name = "NAICS Code")]
         public ICollection<MemberNAICSCode> MemberNAICSCodes { get; set; } = new HashSet<MemberNAICSCode>();
-        public ICollection<CancelledMember> CancelledMembers { get; set; } = new HashSet<CancelledMember>();
-    }
+
+		[Display(Name = "Membership")]
+		public ICollection<MemberMembership> MemberMemberships { get; set; } = new HashSet<MemberMembership>();
+
+		public ICollection<CancelledMember> CancelledMembers { get; set; } = new HashSet<CancelledMember>();
+	}
 }

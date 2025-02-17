@@ -30,6 +30,8 @@ namespace NIA_4_CRM.Controllers
             // IQueryable<Contact> so we can add filter and sort options later.
             var contacts = from c in _context.Contacts
                            .Include(c => c.ContactEmailType)
+                        .Include(c => c.MemberContacts)
+                            .ThenInclude(c => c.Member)
                            .AsNoTracking()
                            select c;
 
@@ -84,12 +86,28 @@ namespace NIA_4_CRM.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("ID,ContactFirstName,ContactLastName,ContactPhone,ContactEmail,ContactDepartment,ContactEmailTypeID")] Contact contact)
         {
-            if (ModelState.IsValid)
+            try
             {
-                _context.Add(contact);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
+                if (ModelState.IsValid)
+                {
+                    _context.Add(contact);
+                    await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
+                }
             }
+            catch (DbUpdateException dex)
+            {
+                if (dex.GetBaseException().Message.Contains("UNIQUE constraint failed: Contacts.ContactEmail"))
+                {
+                    ModelState.AddModelError("ContactEmail", "Unable to save changes. Remember, " +
+                        "you cannot have duplicate Email address.");
+                }
+                else
+                {
+                    ModelState.AddModelError("", "Unable to save changes. Try again, and if the problem persists see your system administrator.");
+                }
+            }
+
             ViewData["ContactEmailTypeID"] = new SelectList(_context.ContactEmailTypes, "ID", "ContactEmailTypeName", contact.ContactEmailTypeID);
             return View(contact);
         }
@@ -116,23 +134,28 @@ namespace NIA_4_CRM.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,ContactFirstName,ContactLastName,ContactPhone,ContactEmail,ContactDepartment,ContactEmailTypeID")] Contact contact)
+        public async Task<IActionResult> Edit(int id)
         {
-            if (id != contact.ID)
+            //Go get the contact to update
+            var contactToUpdate = await _context.Contacts.FirstOrDefaultAsync(p => p.ID == id);
+
+            if (contactToUpdate == null)
             {
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            if (await TryUpdateModelAsync<Contact>(contactToUpdate, "",
+                p => p.ContactFirstName, p => p.ContactLastName, p => p.ContactPhone, p => p.ContactEmail, p => p.ContactDepartment,
+                p => p.ContactEmailTypeID))
             {
                 try
                 {
-                    _context.Update(contact);
                     await _context.SaveChangesAsync();
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)
                 {
-                    if (!ContactExists(contact.ID))
+                    if (!ContactExists(contactToUpdate.ID))
                     {
                         return NotFound();
                     }
@@ -141,10 +164,23 @@ namespace NIA_4_CRM.Controllers
                         throw;
                     }
                 }
-                return RedirectToAction(nameof(Index));
+                catch (DbUpdateException dex)
+                {
+                    if (dex.GetBaseException().Message.Contains("UNIQUE constraint failed: Contacts.ContactEmail"))
+                    {
+                        ModelState.AddModelError("ContactEmail", "Unable to save changes. Remember, " +
+                            "you cannot have duplicate Email address.");
+                    }
+                    else
+                    {
+                        ModelState.AddModelError("", "Unable to save changes. Try again, and if the problem persists see your system administrator.");
+                    }
+                }
             }
-            ViewData["ContactEmailTypeID"] = new SelectList(_context.ContactEmailTypes, "ID", "ContactEmailTypeName", contact.ContactEmailTypeID);
-            return View(contact);
+
+
+            ViewData["ContactEmailTypeID"] = new SelectList(_context.ContactEmailTypes, "ID", "ContactEmailTypeName", contactToUpdate.ContactEmailTypeID);
+            return View(contactToUpdate);
         }
 
         // GET: Contact/Delete/5

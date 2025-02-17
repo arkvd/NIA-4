@@ -100,29 +100,6 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     b.ToTable("ContactEmailTypes");
                 });
 
-            modelBuilder.Entity("NIA_4_CRM.Models.Interactions", b =>
-                {
-                    b.Property<int>("ID")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("INTEGER");
-
-                    b.Property<DateTime>("InteractionDate")
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("InteractionDetails")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("OpportunityID")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("ID");
-
-                    b.HasIndex("OpportunityID");
-
-                    b.ToTable("Interactions");
-                });
-
             modelBuilder.Entity("NIA_4_CRM.Models.Member", b =>
                 {
                     b.Property<int>("ID")
@@ -161,15 +138,10 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     b.Property<string>("MemberWebsite")
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("MembershipID")
-                        .HasColumnType("INTEGER");
-
                     b.HasKey("ID");
 
                     b.HasIndex("MemberPostalCode")
                         .IsUnique();
-
-                    b.HasIndex("MembershipID");
 
                     b.ToTable("Members");
                 });
@@ -187,6 +159,21 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     b.HasIndex("ContactID");
 
                     b.ToTable("MemberContacts");
+                });
+
+            modelBuilder.Entity("NIA_4_CRM.Models.MemberMembership", b =>
+                {
+                    b.Property<int>("MemberID")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("MembershipID")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("MemberID", "MembershipID");
+
+                    b.HasIndex("MembershipID");
+
+                    b.ToTable("MemberMemberships");
                 });
 
             modelBuilder.Entity("NIA_4_CRM.Models.MemberNAICSCode", b =>
@@ -308,32 +295,10 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     b.Navigation("ContactEmailType");
                 });
 
-            modelBuilder.Entity("NIA_4_CRM.Models.Interactions", b =>
-                {
-                    b.HasOne("NIA_4_CRM.Models.Opportunity", "Opportunity")
-                        .WithMany()
-                        .HasForeignKey("OpportunityID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Opportunity");
-                });
-
-            modelBuilder.Entity("NIA_4_CRM.Models.Member", b =>
-                {
-                    b.HasOne("NIA_4_CRM.Models.Membership", "Membership")
-                        .WithMany()
-                        .HasForeignKey("MembershipID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Membership");
-                });
-
             modelBuilder.Entity("NIA_4_CRM.Models.MemberContact", b =>
                 {
                     b.HasOne("NIA_4_CRM.Models.Contact", "Contact")
-                        .WithMany()
+                        .WithMany("MemberContacts")
                         .HasForeignKey("ContactID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -349,6 +314,25 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     b.Navigation("Member");
                 });
 
+            modelBuilder.Entity("NIA_4_CRM.Models.MemberMembership", b =>
+                {
+                    b.HasOne("NIA_4_CRM.Models.Member", "Member")
+                        .WithMany("MemberMemberships")
+                        .HasForeignKey("MemberID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("NIA_4_CRM.Models.Membership", "Membership")
+                        .WithMany("MemberMemberships")
+                        .HasForeignKey("MembershipID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Member");
+
+                    b.Navigation("Membership");
+                });
+
             modelBuilder.Entity("NIA_4_CRM.Models.MemberNAICSCode", b =>
                 {
                     b.HasOne("NIA_4_CRM.Models.Member", "Member")
@@ -358,7 +342,7 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .IsRequired();
 
                     b.HasOne("NIA_4_CRM.Models.NAICSCode", "NAICSCode")
-                        .WithMany()
+                        .WithMany("MemberNAICSCodes")
                         .HasForeignKey("NAICScodeID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -381,6 +365,8 @@ namespace NIA_4_CRM.Data.CRMMigrations
 
             modelBuilder.Entity("NIA_4_CRM.Models.Contact", b =>
                 {
+                    b.Navigation("MemberContacts");
+
                     b.Navigation("Workouts");
                 });
 
@@ -390,6 +376,18 @@ namespace NIA_4_CRM.Data.CRMMigrations
 
                     b.Navigation("MemberContacts");
 
+                    b.Navigation("MemberMemberships");
+
+                    b.Navigation("MemberNAICSCodes");
+                });
+
+            modelBuilder.Entity("NIA_4_CRM.Models.Membership", b =>
+                {
+                    b.Navigation("MemberMemberships");
+                });
+
+            modelBuilder.Entity("NIA_4_CRM.Models.NAICSCode", b =>
+                {
                     b.Navigation("MemberNAICSCodes");
                 });
 #pragma warning restore 612, 618

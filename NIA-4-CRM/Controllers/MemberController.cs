@@ -1,12 +1,15 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Numerics;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Storage;
 using NIA_4_CRM.Data;
 using NIA_4_CRM.Models;
+using NIA_4_CRM.ViewModels;
 
 namespace NIA_4_CRM.Controllers
 {
@@ -29,8 +32,9 @@ namespace NIA_4_CRM.Controllers
             // Start with Includes but make sure your expression returns an
             // IQueryable<Member> so we can add filter and sort options later.
             var members = from m in _context.Members
-                          .Include(m => m.Membership)
-                          .AsNoTracking()
+				    .Include(mn => mn.MemberMemberships)
+					    .ThenInclude(mn => mn.Membership)
+					.AsNoTracking()
                           select m;
 
             // Add filters as needed
@@ -38,12 +42,12 @@ namespace NIA_4_CRM.Controllers
             {
                 members = members.Where(m => m.MemberCity == MemberCity);
             }
-            if (MembershipID.HasValue)
-            {
-                members = members.Where(m => m.MembershipID == MembershipID);
-            }
+			if (MembershipID.HasValue)
+			{
+				members = members.Where(m => m.MemberMemberships.Any(mm => mm.MembershipID == MembershipID));
+			}
 
-            return View(await members.ToListAsync());
+			return View(await members.ToListAsync());
         }
 
         // GET: Member/Details/5
@@ -55,13 +59,14 @@ namespace NIA_4_CRM.Controllers
             }
 
             var member = await _context.Members
-                .Include(m => m.Membership)
                 .Include(m => m.MemberContacts)
                     .ThenInclude(mc => mc.Contact)
                         .ThenInclude(mc => mc.ContactEmailType)
 				.Include(mn => mn.MemberNAICSCodes)
                     .ThenInclude(mn => mn.NAICSCode)
-				.FirstOrDefaultAsync(m => m.ID == id);
+                .Include(mn => mn.MemberMemberships)
+                    .ThenInclude(mn => mn.Membership)
+                .FirstOrDefaultAsync(m => m.ID == id);
             if (member == null)
             {
                 return NotFound();
@@ -73,8 +78,12 @@ namespace NIA_4_CRM.Controllers
         // GET: Member/Create
         public IActionResult Create()
         {
-            ViewData["MembershipID"] = new SelectList(_context.Memberships, "ID", "MembershipType");
-            return View();
+			Member member = new Member();
+            PopulateAssignedContactData(member);
+            PopulateAssignedNAICSCODEData(member);
+            PopulateAssignedMembershipData(member);
+
+            return View(member);
         }
 
         // POST: Member/Create
@@ -82,15 +91,55 @@ namespace NIA_4_CRM.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,MemberName,MemberJoinDate,MemberSize,MemberLogo,MemberWebsite,MemberCity,MemberStreet,MemberPostalCode,MemberNote,MembershipID")] Member member)
+        public async Task<IActionResult> Create([Bind("ID,MemberName,MemberJoinDate,MemberSize,MemberLogo,MemberWebsite,MemberCity,MemberStreet,MemberPostalCode,MemberNote")] Member member, 
+            string[] selectedOptions, string[] selectedNAICSOptions, string[] selectedMembershipOptions)
         {
-            if (ModelState.IsValid)
+            try
             {
-                _context.Add(member);
-                await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
-            }
-            ViewData["MembershipID"] = new SelectList(_context.Memberships, "ID", "MembershipType", member.MembershipID);
+                UpdateMemberContacts(selectedOptions, member);
+                UpdateMemberNAICSCode(selectedNAICSOptions, member);
+
+                //Add the selected Membership
+                if (selectedMembershipOptions != null)
+                {
+                    foreach (var Membership in selectedMembershipOptions)
+                    {
+                        var MembershipToAdd = new MemberMembership { MemberID = member.ID, MembershipID = int.Parse(Membership) };
+                        member.MemberMemberships.Add(MembershipToAdd);
+                    }
+                }
+
+
+                if (ModelState.IsValid)
+				{
+                    _context.Add(member);
+					await _context.SaveChangesAsync();
+					return RedirectToAction(nameof(Index));
+				}
+			}
+			catch (RetryLimitExceededException /* dex */)//This is a Transaction in the Database!
+			{
+				ModelState.AddModelError("", "Unable to save changes after multiple attempts. " +
+					"Try again, and if the problem persists, see your system administrator.");
+			}
+			catch (DbUpdateException dex)
+			{
+				if (dex.GetBaseException().Message.Contains("UNIQUE constraint failed: Members.MemberPostalCode"))
+				{
+					ModelState.AddModelError("MemberPostalCode", "Unable to save changes. Remember, " +
+						"you cannot have duplicate MemberPostalCode numbers.");
+				}
+				else
+				{
+					ModelState.AddModelError("", "Unable to save changes. Try again, and if the problem persists see your system administrator.");
+				}
+			}
+
+			//ViewData["MembershipID"] = new SelectList(_context.Memberships, "ID", "MembershipType");
+
+			PopulateAssignedContactData(member);
+            PopulateAssignedNAICSCODEData(member);
+            PopulateAssignedMembershipData(member);
             return View(member);
         }
 
@@ -102,12 +151,23 @@ namespace NIA_4_CRM.Controllers
                 return NotFound();
             }
 
-            var member = await _context.Members.FindAsync(id);
+            var member = await _context.Members
+                .Include(m => m.MemberContacts)
+                    .ThenInclude(mc => mc.Contact)
+                .Include(m => m.MemberNAICSCodes)
+                    .ThenInclude(m => m.NAICSCode)
+                .Include(m => m.MemberMemberships)
+                    .ThenInclude(m => m.Membership)
+                .FirstOrDefaultAsync(m => m.ID == id);
+
             if (member == null)
             {
                 return NotFound();
             }
-            ViewData["MembershipID"] = new SelectList(_context.Memberships, "ID", "MembershipType", member.MembershipID);
+            //ViewData["MembershipID"] = new SelectList(_context.Memberships, "ID", "MembershipType");
+            PopulateAssignedContactData(member);
+            PopulateAssignedNAICSCODEData(member);
+            PopulateAssignedMembershipData(member);
             return View(member);
         }
 
@@ -116,35 +176,73 @@ namespace NIA_4_CRM.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("ID,MemberName,MemberJoinDate,MemberSize,MemberLogo,MemberWebsite,MemberCity,MemberStreet,MemberPostalCode,MemberNote,MembershipID")] Member member)
+        public async Task<IActionResult> Edit(int id, string[] selectedOptions, string[] selectedNAICSOptions, string[] selectedMemberships)
         {
-            if (id != member.ID)
+			//Go get the Member to update
+			var memberToUpdate = await _context.Members
+                 .Include(m => m.MemberContacts)
+                    .ThenInclude(mc => mc.Contact)
+                .Include(m => m.MemberNAICSCodes)
+                    .ThenInclude(m => m.NAICSCode)
+                .Include(m => m.MemberMemberships)
+                    .ThenInclude(m => m.Membership)
+                .FirstOrDefaultAsync(p => p.ID == id);
+
+			//Check that you got it or exit with a not found error
+			if (id != memberToUpdate.ID)
             {
                 return NotFound();
             }
 
-            if (ModelState.IsValid)
+            //update the member contact
+            UpdateMemberContacts(selectedOptions, memberToUpdate);
+            //update the member NAICSCode
+            UpdateMemberNAICSCode(selectedNAICSOptions, memberToUpdate);
+            //update the member Membership
+            UpdateMemberMembership(selectedMemberships, memberToUpdate);
+
+
+
+
+            //Try updating it with the values posted
+            if (await TryUpdateModelAsync<Member>(memberToUpdate, "",
+                p => p.MemberName, p => p.MemberJoinDate, p => p.MemberSize, p => p.MemberLogo, p => p.MemberWebsite,
+                p => p.MemberCity, p => p.MemberStreet, p => p.MemberPostalCode, p => p.MemberNote))
             {
-                try
-                {
-                    _context.Update(member);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!MemberExists(member.ID))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            ViewData["MembershipID"] = new SelectList(_context.Memberships, "ID", "MembershipType", member.MembershipID);
-            return View(member);
+				try
+				{
+					await _context.SaveChangesAsync();
+					return RedirectToAction(nameof(Index));
+				}
+				catch (DbUpdateConcurrencyException)
+				{
+					if (!MemberExists(memberToUpdate.ID))
+					{
+						return NotFound();
+					}
+					else
+					{
+						throw;
+					}
+				}
+				catch (DbUpdateException dex)
+				{
+					if (dex.GetBaseException().Message.Contains("UNIQUE constraint failed: Members.MemberPostalCode"))
+					{
+						ModelState.AddModelError("MemberPostalCode", "Unable to save changes. Remember, " +
+							"you cannot have duplicate MemberPostalCode numbers.");
+					}
+					else
+					{
+						ModelState.AddModelError("", "Unable to save changes. Try again, and if the problem persists see your system administrator.");
+					}
+				}
+			}
+            //ViewData["MembershipID"] = new SelectList(_context.Memberships, "ID", "MembershipType");
+            PopulateAssignedContactData(memberToUpdate);
+            PopulateAssignedNAICSCODEData(memberToUpdate);
+            PopulateAssignedMembershipData(memberToUpdate);
+            return View(memberToUpdate);
         }
 
         // GET: Member/Delete/5
@@ -156,7 +254,6 @@ namespace NIA_4_CRM.Controllers
             }
 
             var member = await _context.Members
-                .Include(m => m.Membership)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (member == null)
             {
@@ -198,6 +295,204 @@ namespace NIA_4_CRM.Controllers
 
             ViewBag.MembershipID = new SelectList(memberships, "ID", "MembershipType", selectedMembershipID);
         }
+
+
+        //updates Population M:M Method
+        private void PopulateAssignedContactData(Member member)
+        {
+            //For this to work, you must have Included the child collection in the parent object
+            var allOptions = _context.Contacts;
+            var currentOptionsHS = new HashSet<int>(member.MemberContacts.Select(b => b.ContactID));
+            //Instead of one list with a boolean, we will make two lists
+            var selected = new List<ListOptionVM>();
+            var available = new List<ListOptionVM>();
+            foreach (var s in allOptions)
+            {
+                if (currentOptionsHS.Contains(s.ID))
+                {
+                    selected.Add(new ListOptionVM
+                    {
+                        ID = s.ID,
+                        DisplayText = s.FullFormalName
+                    });
+                }
+                else
+                {
+                    available.Add(new ListOptionVM
+                    {
+                        ID = s.ID,
+                        DisplayText = s.FullFormalName
+                    });
+                }
+            }
+
+            ViewData["selOpts"] = new MultiSelectList(selected.OrderBy(s => s.DisplayText), "ID", "DisplayText");
+            ViewData["availOpts"] = new MultiSelectList(available.OrderBy(s => s.DisplayText), "ID", "DisplayText");
+        }
+
+
+        private void PopulateAssignedNAICSCODEData(Member member)
+        {
+            //For this to work, you must have Included the child collection in the parent object
+            var allOptions = _context.NAICSCodes;
+            var currentOptionsHS = new HashSet<int>(member.MemberNAICSCodes.Select(b => b.NAICScodeID));
+            //Instead of one list with a boolean, we will make two lists
+            var selected = new List<ListOptionVM>();
+            var available = new List<ListOptionVM>();
+            foreach (var s in allOptions)
+            {
+                if (currentOptionsHS.Contains(s.ID))
+                {
+                    selected.Add(new ListOptionVM
+                    {
+                        ID = s.ID,
+                        DisplayText = s.FullNAICSCode
+                    });
+                }
+                else
+                {
+                    available.Add(new ListOptionVM
+                    {
+                        ID = s.ID,
+                        DisplayText = s.FullNAICSCode
+                    });
+                }
+            }
+
+            ViewData["selNAICSOpts"] = new MultiSelectList(selected.OrderBy(s => s.DisplayText), "ID", "DisplayText");
+            ViewData["availNAICSOpts"] = new MultiSelectList(available.OrderBy(s => s.DisplayText), "ID", "DisplayText");
+        }
+
+        private void PopulateAssignedMembershipData(Member member)
+        {
+            //For this to work, you must have Included the MemberMembership 
+            //in the Member
+            var allOptions = _context.Memberships;
+            var currentOptionIDs = new HashSet<int>(member.MemberMemberships.Select(b => b.MembershipID));
+            var checkBoxes = new List<CheckOptionVM>();
+            foreach (var option in allOptions)
+            {
+                checkBoxes.Add(new CheckOptionVM
+                {
+                    ID = option.ID,
+                    DisplayText = option.MembershipType,
+                    Assigned = currentOptionIDs.Contains(option.ID)
+                });
+            }
+            ViewData["MembershipOptions"] = checkBoxes;
+        }
+
+
+        //updates Population M:M Method
+        private void UpdateMemberContacts(string[] selectedOptions, Member memberToUpdate)
+        {
+            if (selectedOptions == null)
+            {
+                memberToUpdate.MemberContacts = new List<MemberContact>();
+                return;
+            }
+
+            var selectedOptionsHS = new HashSet<string>(selectedOptions);
+            var currentOptionsHS = new HashSet<int>(memberToUpdate.MemberContacts.Select(b => b.ContactID));
+            foreach (var s in _context.Contacts)
+            {
+                if (selectedOptionsHS.Contains(s.ID.ToString()))//it is selected
+                {
+                    if (!currentOptionsHS.Contains(s.ID))//but not currently in the Member's collection - Add it!
+                    {
+                        memberToUpdate.MemberContacts.Add(new MemberContact
+                        {
+                            ContactID = s.ID,
+                            MemberID = memberToUpdate.ID
+                        });
+                    }
+                }
+                else //not selected
+                {
+                    if (currentOptionsHS.Contains(s.ID))//but is currently in the Doctor's collection - Remove it!
+                    {
+                        MemberContact? specToRemove = memberToUpdate.MemberContacts.FirstOrDefault(d => d.ContactID == s.ID);
+                        if (specToRemove != null)
+                        {
+                            _context.Remove(specToRemove);
+                        }
+                    }
+                }
+            }
+        }
+
+        private void UpdateMemberNAICSCode(string[] selectedOptions, Member memberToUpdate)
+        {
+            if (selectedOptions == null)
+            {
+                memberToUpdate.MemberNAICSCodes = new List<MemberNAICSCode>();
+                return;
+            }
+
+            var selectedOptionsHS = new HashSet<string>(selectedOptions);
+            var currentOptionsHS = new HashSet<int>(memberToUpdate.MemberNAICSCodes.Select(b => b.NAICScodeID));
+            foreach (var s in _context.NAICSCodes)
+            {
+                if (selectedOptionsHS.Contains(s.ID.ToString()))//it is selected
+                {
+                    if (!currentOptionsHS.Contains(s.ID))//but not currently in the Member's collection - Add it!
+                    {
+                        memberToUpdate.MemberNAICSCodes.Add(new MemberNAICSCode
+                        {
+                            NAICScodeID = s.ID,
+                            MemberID = memberToUpdate.ID
+                        });
+                    }
+                }
+                else //not selected
+                {
+                    if (currentOptionsHS.Contains(s.ID))//but is currently in the Doctor's collection - Remove it!
+                    {
+                        MemberNAICSCode? specToRemove = memberToUpdate.MemberNAICSCodes.FirstOrDefault(d => d.NAICScodeID == s.ID);
+                        if (specToRemove != null)
+                        {
+                            _context.Remove(specToRemove);
+                        }
+                    }
+                }
+            }
+        }
+
+        //edit for MemberMembership
+        private void UpdateMemberMembership(string[] selectedOptions, Member memberToUpdate)
+        {
+            if (selectedOptions == null)
+            {
+                //replace with a new empty collection
+                memberToUpdate.MemberMemberships = new List<MemberMembership>();
+                return;
+            }
+
+            var selectedOptionsHS = new HashSet<string>(selectedOptions);
+            var memberOptionsHS = new HashSet<int>
+                (memberToUpdate.MemberMemberships.Select(c => c.MembershipID));//IDs of the currently selected Membership
+            foreach (var option in _context.Memberships)
+            {
+                if (selectedOptionsHS.Contains(option.ID.ToString())) //It is checked
+                {
+                    if (!memberOptionsHS.Contains(option.ID))  //but not currently in the history
+                    {
+                        memberToUpdate.MemberMemberships.Add(new MemberMembership { MemberID = memberToUpdate.ID, MembershipID = option.ID });
+                    }
+                }
+                else
+                {
+                    //Checkbox Not checked
+                    if (memberOptionsHS.Contains(option.ID)) //but it is currently in the history - so remove it
+                    {
+                        MemberMembership MembershipToRemove = memberToUpdate
+                            .MemberMemberships.SingleOrDefault(c => c.MembershipID == option.ID);
+                        _context.Remove(MembershipToRemove);
+                    }
+                }
+            }
+        }
+
         private bool MemberExists(int id)
         {
             return _context.Members.Any(e => e.ID == id);

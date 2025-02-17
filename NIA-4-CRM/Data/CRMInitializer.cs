@@ -69,23 +69,24 @@ namespace NIA_4_CRM.Data
                         context.SaveChanges();
                     }
 
+
                     // Seed Members
                     if (!context.Members.Any())
                     {
                         context.Members.AddRange(
-                            new Member { MemberName = "Abatement Technologies", MemberJoinDate = DateTime.Now.AddYears(-2), MemberSize = 50, MemberCity = "St. Catharines", MemberStreet = "123 Main St", MemberPostalCode = "10001", MembershipID = 1, MemberWebsite = "http://abc.com", MemberNote = "Key client, high priority" },
-                            new Member { MemberName = "Accelerated Payments", MemberJoinDate = DateTime.Now.AddYears(-1), MemberSize = 200, MemberCity = "Fort Erie", MemberStreet = "456 Market St", MemberPostalCode = "90001", MembershipID = 2, MemberWebsite = "http://xyz.com", MemberNote = "Needs follow-up" },
-                            new Member { MemberName = "Radar Technologies", MemberJoinDate = DateTime.Now.AddMonths(-8), MemberSize = 75, MemberCity = "Lincoln", MemberStreet = "789 Broadway", MemberPostalCode = "60601", MembershipID = 3, MemberWebsite = "http://lmn.com", MemberNote = "Onboarding in progress" },
-                            new Member { MemberName = "Advance Security", MemberJoinDate = DateTime.Now.AddMonths(-6), MemberSize = 150, MemberCity = "Grimsby", MemberStreet = "101 Park Ave", MemberPostalCode = "77001", MembershipID = 1, MemberWebsite = "http://pqr.com", MemberNote = "Slightly dissatisfied" },
-                            new Member { MemberName = "Air Solutions", MemberJoinDate = DateTime.Now.AddMonths(-3), MemberSize = 25, MemberCity = "Pelham", MemberStreet = "202 Elm St", MemberPostalCode = "94101", MembershipID = 1, MemberWebsite = "http://def.com", MemberNote = "Promising lead" },
-							new Member { MemberName = "Skyline Digital", MemberJoinDate = DateTime.Now.AddMonths(-5), MemberSize = 350, MemberCity = "Pelham", MemberStreet = "1111 Oakdale Rd", MemberPostalCode = "92001", MembershipID = 1, MemberWebsite = "http://skyline.com", MemberNote = "Digital marketing specialists" },
-							new Member { MemberName = "CyberTech Systems", MemberJoinDate = DateTime.Now.AddMonths(-10), MemberSize = 300, MemberCity = "Grimsby", MemberStreet = "404 Queen St", MemberPostalCode = "55001", MembershipID = 3, MemberWebsite = "http://cybertech.com", MemberNote = "High potential for growth" },
-		                    new Member { MemberName = "NextGen Robotics", MemberJoinDate = DateTime.Now.AddMonths(-4), MemberSize = 100, MemberCity = "Niagara Falls", MemberStreet = "505 Yonge St", MemberPostalCode = "51001", MembershipID = 1, MemberWebsite = "http://nextgen.com", MemberNote = "Looking for new partnerships" },
-		                    new Member { MemberName = "Green Power Solutions", MemberJoinDate = DateTime.Now.AddMonths(-2), MemberSize = 40, MemberCity = "Pelham", MemberStreet = "606 Oak St", MemberPostalCode = "82001", MembershipID = 2, MemberWebsite = "http://greenpower.com", MemberNote = "Eco-friendly initiatives" },
-		                    new Member { MemberName = "TechnoWorks", MemberJoinDate = DateTime.Now.AddYears(-1), MemberSize = 200, MemberCity = "Pelham", MemberStreet = "707 Maple St", MemberPostalCode = "62001", MembershipID = 3, MemberWebsite = "http://techno.com", MemberNote = "Innovative startup" },
-		                    new Member { MemberName = "Quantum Industries", MemberJoinDate = DateTime.Now.AddMonths(-7), MemberSize = 250, MemberCity = "St. Catharines", MemberStreet = "808 Birch St", MemberPostalCode = "85001", MembershipID = 1, MemberWebsite = "http://quantum.com", MemberNote = "Tech-savvy and expanding" },
-		                    new Member { MemberName = "EcoPro Engineering", MemberJoinDate = DateTime.Now.AddMonths(-9), MemberSize = 90, MemberCity = "St. Catharines", MemberStreet = "909 Pine St", MemberPostalCode = "93001", MembershipID = 2, MemberWebsite = "http://ecopro.com", MemberNote = "Sustainable growth" },
-		                    new Member { MemberName = "Blue Sky Technologies", MemberJoinDate = DateTime.Now.AddYears(-3), MemberSize = 60, MemberCity = "Grimsby", MemberStreet = "1010 Cedar St", MemberPostalCode = "87001", MembershipID = 3, MemberWebsite = "http://bluesky.com", MemberNote = "Stable and reliable" }
+                            new Member { MemberName = "Abatement Technologies", MemberJoinDate = DateTime.Now.AddYears(-2), MemberSize = 50, MemberCity = "St. Catharines", MemberStreet = "123 Main St", MemberPostalCode = "10001",MemberWebsite = "http://abc.com", MemberNote = "Key client, high priority" },
+                            new Member { MemberName = "Accelerated Payments", MemberJoinDate = DateTime.Now.AddYears(-1), MemberSize = 200, MemberCity = "Fort Erie", MemberStreet = "456 Market St", MemberPostalCode = "90001",MemberWebsite = "http://xyz.com", MemberNote = "Needs follow-up" },
+                            new Member { MemberName = "Radar Technologies", MemberJoinDate = DateTime.Now.AddMonths(-8), MemberSize = 75, MemberCity = "Lincoln", MemberStreet = "789 Broadway", MemberPostalCode = "60601",MemberWebsite = "http://lmn.com", MemberNote = "Onboarding in progress" },
+                            new Member { MemberName = "Advance Security", MemberJoinDate = DateTime.Now.AddMonths(-6), MemberSize = 150, MemberCity = "Grimsby", MemberStreet = "101 Park Ave", MemberPostalCode = "77001",MemberWebsite = "http://pqr.com", MemberNote = "Slightly dissatisfied" },
+                            new Member { MemberName = "Air Solutions", MemberJoinDate = DateTime.Now.AddMonths(-3), MemberSize = 25, MemberCity = "Pelham", MemberStreet = "202 Elm St", MemberPostalCode = "94101",MemberWebsite = "http://def.com", MemberNote = "Promising lead" },
+							new Member { MemberName = "Skyline Digital", MemberJoinDate = DateTime.Now.AddMonths(-5), MemberSize = 350, MemberCity = "Pelham", MemberStreet = "1111 Oakdale Rd", MemberPostalCode = "92001",MemberWebsite = "http://skyline.com", MemberNote = "Digital marketing specialists" },
+							new Member { MemberName = "CyberTech Systems", MemberJoinDate = DateTime.Now.AddMonths(-10), MemberSize = 300, MemberCity = "Grimsby", MemberStreet = "404 Queen St", MemberPostalCode = "55001",MemberWebsite = "http://cybertech.com", MemberNote = "High potential for growth" },
+		                    new Member { MemberName = "NextGen Robotics", MemberJoinDate = DateTime.Now.AddMonths(-4), MemberSize = 100, MemberCity = "Niagara Falls", MemberStreet = "505 Yonge St", MemberPostalCode = "51001",MemberWebsite = "http://nextgen.com", MemberNote = "Looking for new partnerships" },
+		                    new Member { MemberName = "Green Power Solutions", MemberJoinDate = DateTime.Now.AddMonths(-2), MemberSize = 40, MemberCity = "Pelham", MemberStreet = "606 Oak St", MemberPostalCode = "82001",MemberWebsite = "http://greenpower.com", MemberNote = "Eco-friendly initiatives" },
+		                    new Member { MemberName = "TechnoWorks", MemberJoinDate = DateTime.Now.AddYears(-1), MemberSize = 200, MemberCity = "Pelham", MemberStreet = "707 Maple St", MemberPostalCode = "62001",MemberWebsite = "http://techno.com", MemberNote = "Innovative startup" },
+		                    new Member { MemberName = "Quantum Industries", MemberJoinDate = DateTime.Now.AddMonths(-7), MemberSize = 250, MemberCity = "St. Catharines", MemberStreet = "808 Birch St", MemberPostalCode = "85001",MemberWebsite = "http://quantum.com", MemberNote = "Tech-savvy and expanding" },
+		                    new Member { MemberName = "EcoPro Engineering", MemberJoinDate = DateTime.Now.AddMonths(-9), MemberSize = 90, MemberCity = "St. Catharines", MemberStreet = "909 Pine St", MemberPostalCode = "93001",MemberWebsite = "http://ecopro.com", MemberNote = "Sustainable growth" },
+		                    new Member { MemberName = "Blue Sky Technologies", MemberJoinDate = DateTime.Now.AddYears(-3), MemberSize = 60, MemberCity = "Grimsby", MemberStreet = "1010 Cedar St", MemberPostalCode = "87001",MemberWebsite = "http://bluesky.com", MemberNote = "Stable and reliable" }
 
 						);
                         context.SaveChanges();
@@ -213,7 +214,33 @@ namespace NIA_4_CRM.Data
                         context.SaveChanges();
                     }
 
-                }
+					//Seed MemberMembership
+					if (!context.MemberMemberships.Any())
+					{
+						context.MemberMemberships.AddRange(
+							new MemberMembership { MemberID = 1, MembershipID = 1 },
+							new MemberMembership { MemberID = 1, MembershipID = 2 },
+							new MemberMembership { MemberID = 2, MembershipID = 3 },
+							new MemberMembership { MemberID = 2, MembershipID = 1 },
+							new MemberMembership { MemberID = 3, MembershipID = 2 },
+							new MemberMembership { MemberID = 3, MembershipID = 3 },
+							new MemberMembership { MemberID = 4, MembershipID = 1 },
+							new MemberMembership { MemberID = 4, MembershipID = 2 },
+							new MemberMembership { MemberID = 5, MembershipID = 3 },
+							new MemberMembership { MemberID = 6, MembershipID = 1 },
+							new MemberMembership { MemberID = 7, MembershipID = 2 },
+							new MemberMembership { MemberID = 7, MembershipID = 3 },
+							new MemberMembership { MemberID = 8, MembershipID = 2 },
+							new MemberMembership { MemberID = 8, MembershipID = 3 },
+							new MemberMembership { MemberID = 9, MembershipID = 1 },
+							new MemberMembership { MemberID = 9, MembershipID = 2 },
+							new MemberMembership { MemberID = 10, MembershipID = 3 }
+
+						);
+						context.SaveChanges();
+					}
+
+				}
                 catch (Exception ex)
                 {
                     Debug.WriteLine(ex.GetBaseException().Message);

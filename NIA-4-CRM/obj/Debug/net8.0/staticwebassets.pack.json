@@ -29,6 +29,10 @@
       "PackagePath": "staticwebassets\\images\\cancellation.png"
     },
     {
+      "Id": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\wwwroot\\js\\multiselect.js",
+      "PackagePath": "staticwebassets\\js\\multiselect.js"
+    },
+    {
       "Id": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\wwwroot\\js\\site.js",
       "PackagePath": "staticwebassets\\js\\site.js"
     },

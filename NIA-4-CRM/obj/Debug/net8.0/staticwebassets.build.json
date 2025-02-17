@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "hYKyJMFbeBvac8YqPst3MN4I5LjgwtcQhpqbq1yn7sY=",
+  "Hash": "8/J8Rarhkp+5qLoSrcsAIXo8wFoKmPZKotUDORdYhKM=",
   "Source": "NIA-4-CRM",
   "BasePath": "_content/NIA-4-CRM",
   "Mode": "Default",
@@ -1307,6 +1307,25 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\images\\FinalLogo.jpg"
+    },
+    {
+      "Identity": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\wwwroot\\js\\multiselect.js",
+      "SourceId": "NIA-4-CRM",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\wwwroot\\",
+      "BasePath": "_content/NIA-4-CRM",
+      "RelativePath": "js/multiselect.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\multiselect.js"
     },
     {
       "Identity": "C:\\Users\\GS66\\Downloads\\Project\\NIA-4-CRM\\NIA-4-CRM\\wwwroot\\js\\site.js",

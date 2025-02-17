@@ -40,7 +40,7 @@ body {
 }
 
 /* Button Styles */
-.btn-danger {
+/*.btn-danger {
     padding: 10px 20px;
     font-size: 14px;
     font-weight: bold;
@@ -48,7 +48,7 @@ body {
     background-color: #AD1414;
     color: white;
     transition: all 0.3s ease-in-out;
-}
+}*/
 
 .back-btn {
     background-color: #728398;

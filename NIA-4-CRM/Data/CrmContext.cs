@@ -19,8 +19,9 @@ namespace NIA_4_CRM.Data
         public DbSet<ContactEmailType> ContactEmailTypes { get; set; }
         public DbSet<CancelledMember> CancelledMembers { get; set; }
         public DbSet<MemberNAICSCode> MemberNAICSCodes { get; set; }
+        public DbSet<MemberMembership> MemberMemberships { get; set; }
         public DbSet<NAICSCode> NAICSCodes { get; set; }
-        
+
         public DbSet<Opportunity> Opportunities { get; set; }
         public DbSet<OpportunityStatus> OpportunityStatuses { get; set; }
 
@@ -36,6 +37,10 @@ namespace NIA_4_CRM.Data
             //Many to Many Intersection
             modelBuilder.Entity<MemberNAICSCode>()
             .HasKey(mc => new { mc.MemberID, mc.NAICScodeID });
+
+            //Many to Many Intersection
+            modelBuilder.Entity<MemberMembership>()
+            .HasKey(mc => new { mc.MemberID, mc.MembershipID });
 
             //Contact Email uniue
             modelBuilder.Entity<Contact>()

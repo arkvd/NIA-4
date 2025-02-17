@@ -19,18 +19,13 @@
             </div>
             <div class="form-group">
                 <label asp-for="MemberJoinDate" class="control-label"></label>
-                <input asp-for="MemberJoinDate" class="form-control" />
+                <input asp-for="MemberJoinDate" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
                 <span asp-validation-for="MemberJoinDate" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="MemberSize" class="control-label"></label>
                 <input asp-for="MemberSize" class="form-control" />
                 <span asp-validation-for="MemberSize" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="MemberLogo" class="control-label"></label>
-                <input asp-for="MemberLogo" class="form-control" />
-                <span asp-validation-for="MemberLogo" class="text-danger"></span>
             </div>
             <div class="form-group">
                 <label asp-for="MemberWebsite" class="control-label"></label>
@@ -57,12 +52,68 @@
                 <input asp-for="MemberNote" class="form-control" />
                 <span asp-validation-for="MemberNote" class="text-danger"></span>
             </div>
-            <div class="form-group">
-                <label asp-for="MembershipID" class="control-label"></label>
-                <select asp-for="MembershipID" class ="form-control" asp-items="ViewBag.MembershipID"></select>
+        <div class="col-md-8">
+            <div class="row">
+                <div class="form-group col-md-6">
+                    <label class="control-label">Selected Contacts</label> <button type="button" id="btnRight" class="btn btn-danger btn-sm">
+                        <strong>-</strong>
+                    </button>
+                    @Html.ListBox("selectedOptions", (MultiSelectList)ViewBag.selOpts, new { @size = 10, @class = "form-control" })
+                </div>
+
+                <div class="form-group col-md-6">
+                    <label class="control-label"> Choose Contact</label> <button type="button" id="btnLeft" class="btn btn-success btn-sm">
+                        <strong>+</strong>
+                    </button>
+                    @Html.ListBox("availOptions", (MultiSelectList)ViewBag.availOpts, new { @size = 10, @class = "form-control" })
+                </div>
             </div>
+        </div>
+ <!-- NAICS Codes Section -->
+<div class="col-md-8">
+    <div class="row">
+        <div class="form-group col-md-6">
+            <label class="control-label">Selected NAICS Codes</label> 
+            <button type="button" id="btnRightNAICS" class="btn btn-danger btn-sm"><strong>-</strong></button>
+            @Html.ListBox("selectedNAICSOptions", (MultiSelectList)ViewBag.selNAICSOpts, new { @size = 10, @class = "form-control" })
+        </div>
+
+        <div class="form-group col-md-6">
+            <label class="control-label">Choose NAICS Codes</label> 
+            <button type="button" id="btnLeftNAICS" class="btn btn-success btn-sm"><strong>+</strong></button>
+            @Html.ListBox("availNAICSOptions", (MultiSelectList)ViewBag.availNAICSOpts, new { @size = 10, @class = "form-control" })
+        </div>
+    </div>
+</div>
             <div class="form-group">
-                <input type="submit" value="Create" class="btn btn-primary" />
+                <label class="control-label">@Html.DisplayNameFor(model => model.MemberMemberships)</label>
+                <div class="m-2">
+                    <table>
+                        <tr>
+                            @{
+                                int cntMembership = 0;
+                                List<NIA_4_CRM.ViewModels.CheckOptionVM> checkboxesMembership = ViewBag.MembershipOptions;
+                                foreach (var checkbox in checkboxesMembership)
+                                {
+                                    if (cntMembership++ % 2 == 0)
+                                    {
+                                    @:</tr><tr>
+                                    }
+                                    @:<td>
+                                        <input type="checkbox"
+                                               name="selectedMembershipOptions"
+                                               value="@checkbox.ID"
+                                               @(Html.Raw(checkbox.Assigned ? "checked=\"checked\"" : "")) />
+                                        @checkbox.DisplayText @:&nbsp;&nbsp;
+                                    @:</td>
+                                }
+                            @:</tr>
+                            }
+                        </table>
+                    </div>
+                </div>
+            <div class="form-group">
+                <input type="submit" id="btnSubmit" value="Create" class="btn btn-primary" />
             </div>
         </form>
     </div>
@@ -71,4 +122,9 @@
 <div>
     <a asp-action="Index">Back to List</a>
 </div>
+
+@section Scripts{
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="~/js/multiselect.js"></script>
+}
 
