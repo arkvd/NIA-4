@@ -17,6 +17,8 @@
 
 	@* Filter starts - Sandip Acharya *@
 	<form asp-action="Index" method="get">
+		<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
+		<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
 		<div class="card p-3 my-4 bg-light border-0">
 			<div class="row g-3 align-items-end">
 				<div class="col-md-4">
@@ -33,7 +35,7 @@
 				</div>
 			</div>
 		</div>
-	</form>
+	
 	@* Filter Ends *@
 
 	<!-- Responsive table wrapper -->
@@ -41,17 +43,17 @@
 		<table class="table table-striped table-hover align-middle">
 			<thead>
 				<tr>
-					<th>@Html.DisplayNameFor(model => model.First().MemberName)</th>
-					<th>@Html.DisplayNameFor(model => model.First().MemberJoinDate)</th>
-					<th>@Html.DisplayNameFor(model => model.First().MemberSize)</th>
+					<th><input type="submit" name="actionButton" value="Member Name" class="btn btn-link" /></th>
+					<th><input type="submit" name="actionButton" value="Join Date" class="btn btn-link" /></th>
+				    <th><input type="submit" value="Member Size" class="btn btn-toolbar" /></th>
 					@* <th>@Html.DisplayNameFor(model => model.First().MemberLogo)</th> *@
 					@* <th>@Html.DisplayNameFor(model => model.First().MemberWebsite)</th> *@
-					<th>@Html.DisplayNameFor(model => model.First().MemberCity)</th>
+				    <th><input type="submit" name="actionButton" value="City" class="btn btn-link" /></th>
 					@* <th>@Html.DisplayNameFor(model => model.First().MemberStreet)</th> *@
-					<th>@Html.DisplayNameFor(model => model.First().MemberPostalCode)</th>
+					<th><input type="submit" value="Postal Code" class="btn btn-toolbar" /></th>
 					@* <th>@Html.DisplayNameFor(model => model.First().MemberNote)</th> *@
-					<th>@Html.DisplayNameFor(model => model.First().Membership.MembershipType)</th>
-					<th>Actions</th>
+					<th><input type="submit" value="Membership Type" class="btn btn-toolbar" /></th>
+					<th><input type="submit" value="Actions" class="btn btn-toolbar" /></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -87,5 +89,9 @@
 				}
 			</tbody>
 		</table>
+		
 	</div>
+		<partial name="_PagingNavBar" />
+	</form>
 </div>
+

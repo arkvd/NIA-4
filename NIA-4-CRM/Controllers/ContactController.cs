@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using NIA_4_CRM.Data;
 using NIA_4_CRM.Models;
+using NIA_4_CRM.Utilities;
 
 namespace NIA_4_CRM.Controllers
 {
@@ -20,8 +21,12 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Contact
-        public async Task<IActionResult> Index(string? SearchString, string? ContactDepartment, int? ContactEmailTypeID)
+        public async Task<IActionResult> Index(string? SearchString, string? ContactDepartment, int? ContactEmailTypeID, int? page,
+           string? actionButton, string sortDirection = "asc", string sortField = "First Name")
         {
+            //List of sort options.
+            //NOTE: make sure this array has matching values to the column headings
+            string[] sortOptions = new[] { "First Name", "Last Name", "Department" };
             //Filter is created by Sandip Acharya
             // Data for Department and Email Type Filter DropDown Lists
             PopulateDropDownLists();
@@ -48,10 +53,77 @@ namespace NIA_4_CRM.Controllers
                 contacts = contacts.Where(c => c.ContactLastName.ToUpper().Contains(SearchString.ToUpper())
                                             || c.ContactFirstName.ToUpper().Contains(SearchString.ToUpper()));
             }
+            //Before we sort, see if we have called for a change of filtering or sorting
+            if (!String.IsNullOrEmpty(actionButton)) //Form Submitted!
+            {
+                page = 1;//Reset page to start
+                if (sortOptions.Contains(actionButton))//Change of sort is requested
+                {
+                    if (actionButton == sortField) //Reverse order on same field
+                    {
+                        sortDirection = sortDirection == "asc" ? "desc" : "asc";
+                    }
+                    sortField = actionButton;//Sort by the button clicked
+                }
+            }
+            //Now we know which field and direction to sort by
+            if (sortField == "Department")
+            {
+                if (sortDirection == "asc")
+                {
+                    contacts=contacts
+                   .OrderByDescending(p => p.ContactDepartment);
+                }
+                else
+                {
+                          contacts = contacts
+                         .OrderBy(p => p.ContactDepartment);
+                }
+            }
+            else if (sortField == "Last Name")
+            {
+                if (sortDirection == "asc")
+                {
+                        contacts = contacts
+                        .OrderBy(p => p.ContactLastName)
+                        .ThenBy(p => p.ContactFirstName)
+                        .ThenBy(p => p.ContactDepartment);
+                }
+                else
+                {
+                         contacts = contacts
+                        .OrderByDescending(p => p.ContactLastName)
+                        .ThenBy(p => p.ContactFirstName)
+                        .ThenBy(p => p.ContactDepartment);
+                }
+            }
 
-            return View(await contacts.ToListAsync());
+            else //Sorting by Patient Name
+            {
+                if (sortDirection == "asc")
+                {
+                    contacts = contacts
+                        .OrderBy(p => p.ContactFirstName);
+                        
+                }
+                else
+                {
+                    contacts = contacts
+                        .OrderByDescending(p => p.ContactFirstName);
+                        
+                }
+            }
+            //Set sort for next time
+            ViewData["sortField"] = sortField;
+            ViewData["sortDirection"] = sortDirection;
+
+            //Handle Paging
+            int pageSize = 10;//Change as required
+            var pagedData = await PaginatedList<Contact>.CreateAsync(contacts.AsNoTracking(), page ?? 1, pageSize);
+
+            return View(pagedData);
         }
-
+         
         // GET: Contact/Details/5
         public async Task<IActionResult> Details(int? id)
         {
