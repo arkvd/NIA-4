@@ -12,6 +12,9 @@ using NIA_4_CRM.Models;
 using NIA_4_CRM.ViewModels;
 using NIA_4_CRM.CustomControllers;
 using NIA_4_CRM.Utilities;
+using OfficeOpenXml.Style;
+using OfficeOpenXml;
+using System.Drawing;
 
 namespace NIA_4_CRM.Controllers
 {
@@ -513,8 +516,87 @@ namespace NIA_4_CRM.Controllers
         }
 
 
-        //updates Population M:M Method
-        private void UpdateMemberContacts(string[] selectedOptions, Member memberToUpdate)
+		//Download the members list 
+
+		public IActionResult Download()
+		{
+			// Get the members from the database
+			var members = _context.Members
+				.Include(m => m.MemberMemberships)
+				.ThenInclude(mm => mm.Membership)
+				.Select(m => new
+				{
+					Name = m.MemberName,
+					JoinDate = m.MemberJoinDate.ToString("yyyy-MM-dd"),
+					Size = m.MemberSize,
+					City = m.MemberCity,
+					PostalCode = m.MemberPostalCode,
+					MembershipType = string.Join(", ", m.MemberMemberships.Select(mm => mm.Membership.MembershipType))
+				})
+				.ToList();
+
+			int numRows = members.Count();
+			if (numRows > 0)
+			{
+				using (ExcelPackage excel = new ExcelPackage())
+				{
+					var workSheet = excel.Workbook.Worksheets.Add("Members");
+
+					// Load data into worksheet
+					workSheet.Cells[3, 1].LoadFromCollection(members, true);
+
+					// Format columns
+					workSheet.Column(2).Style.Numberformat.Format = "yyyy-mm-dd"; // Date format
+					workSheet.Column(3).Style.Numberformat.Format = "#,##0"; // Member size as number
+
+					// Style headers
+					using (ExcelRange headings = workSheet.Cells[3, 1, 3, 6])
+					{
+						headings.Style.Font.Bold = true;
+						var fill = headings.Style.Fill;
+						fill.PatternType = ExcelFillStyle.Solid;
+						fill.BackgroundColor.SetColor(Color.LightBlue);
+					}
+
+					// Autofit columns
+					workSheet.Cells.AutoFitColumns();
+
+					// Add title and timestamp
+					workSheet.Cells[1, 1].Value = "NIA Members Report";
+					using (ExcelRange Rng = workSheet.Cells[1, 1, 1, 6])
+					{
+						Rng.Merge = true;
+						Rng.Style.Font.Bold = true;
+						Rng.Style.Font.Size = 18;
+						Rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+					}
+
+					DateTime utcDate = DateTime.UtcNow;
+					TimeZoneInfo estZone = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
+					DateTime localDate = TimeZoneInfo.ConvertTimeFromUtc(utcDate, estZone);
+					workSheet.Cells[2, 6].Value = "Generated: " + localDate.ToString("yyyy-MM-dd HH:mm");
+					workSheet.Cells[2, 6].Style.Font.Size = 12;
+					workSheet.Cells[2, 6].Style.Font.Bold = true;
+					workSheet.Cells[2, 6].Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
+
+					// Return Excel file
+					try
+					{
+						Byte[] fileBytes = excel.GetAsByteArray();
+						return File(fileBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Members.xlsx");
+					}
+					catch (Exception)
+					{
+						return BadRequest("Could not generate the Excel file.");
+					}
+				}
+			}
+			return NotFound("No members found.");
+		}
+
+
+		//updates Population M:M Method
+		private void UpdateMemberContacts(string[] selectedOptions, Member memberToUpdate)
         {
             if (selectedOptions == null)
             {

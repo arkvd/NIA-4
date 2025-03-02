@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
@@ -7,6 +8,8 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using NIA_4_CRM.Data;
 using NIA_4_CRM.Models;
+using OfficeOpenXml.Style;
+using OfficeOpenXml;
 
 namespace NIA_4_CRM.Controllers
 {
@@ -154,6 +157,68 @@ namespace NIA_4_CRM.Controllers
 
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
+        }
+
+        // Download opportunites 
+        public IActionResult Download()
+        {
+            // Fetch opportunities from the database
+            var opportunities = _context.Opportunities
+                .Select(o => new
+                {
+                    Name = o.OpportunityName,
+                    Status = o.OpportunityStatusID,
+                    Email = o.OpportunityEmail,
+                    Phone = o.OpportunityPhone,
+                    Note = o.OpportunityNote
+                })
+                .ToList();
+
+            if (opportunities.Count == 0)
+            {
+                return NotFound("No opportunities found.");
+            }
+
+            using (ExcelPackage excel = new ExcelPackage())
+            {
+                var workSheet = excel.Workbook.Worksheets.Add("Opportunities");
+
+                // Load data into worksheet
+                workSheet.Cells[3, 1].LoadFromCollection(opportunities, true);
+
+                // Style headers
+                using (ExcelRange headings = workSheet.Cells[3, 1, 3, 5])
+                {
+                    headings.Style.Font.Bold = true;
+                    headings.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                    headings.Style.Fill.BackgroundColor.SetColor(Color.LightBlue);
+                }
+
+                // Autofit columns
+                workSheet.Cells.AutoFitColumns();
+
+                // Add Title and Timestamp
+                workSheet.Cells[1, 1].Value = "Opportunities Report";
+                using (ExcelRange Rng = workSheet.Cells[1, 1, 1, 5])
+                {
+                    Rng.Merge = true;
+                    Rng.Style.Font.Bold = true;
+                    Rng.Style.Font.Size = 18;
+                    Rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                }
+
+                DateTime utcDate = DateTime.UtcNow;
+                TimeZoneInfo estZone = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
+                DateTime localDate = TimeZoneInfo.ConvertTimeFromUtc(utcDate, estZone);
+                workSheet.Cells[2, 5].Value = "Generated: " + localDate.ToString("yyyy-MM-dd HH:mm");
+                workSheet.Cells[2, 5].Style.Font.Size = 12;
+                workSheet.Cells[2, 5].Style.Font.Bold = true;
+                workSheet.Cells[2, 5].Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
+
+                // Return Excel File
+                Byte[] fileBytes = excel.GetAsByteArray();
+                return File(fileBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Opportunities.xlsx");
+            }
         }
 
         private bool OpportunityExists(int id)

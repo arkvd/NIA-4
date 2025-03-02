@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
@@ -9,6 +10,8 @@ using NIA_4_CRM.CustomControllers;
 using NIA_4_CRM.Data;
 using NIA_4_CRM.Models;
 using NIA_4_CRM.Utilities;
+using OfficeOpenXml.Style;
+using OfficeOpenXml;
 
 namespace NIA_4_CRM.Controllers
 {
@@ -37,7 +40,7 @@ namespace NIA_4_CRM.Controllers
             var contacts = from c in _context.Contacts
                            .Where(c => !c.IsArchived) // added by sandip to remove archived contacts from list
                            .Include(c => c.ContactEmailType)
-                        .Include(c => c.MemberContacts)
+                           .Include(c => c.MemberContacts)
                             .ThenInclude(c => c.Member)
                            .AsNoTracking()
                            select c;
@@ -369,6 +372,76 @@ namespace NIA_4_CRM.Controllers
                 .ToList();
 
             ViewBag.ContactEmailTypeID = new SelectList(emailTypes, "ID", "ContactEmailTypeName");
+        }
+
+        //Download Contacts 
+
+        public IActionResult Download()
+        {
+            // Fetch contacts from the database
+            var contacts = _context.Contacts
+                .Include(c => c.MemberContacts) 
+                .ThenInclude(mc => mc.Member)
+                .Select(c => new
+                {
+                    FirstName = c.ContactFirstName,
+                    LastName = c.ContactLastName,
+                    PhoneNumber = c.ContactPhone,
+                    EmailAddress = c.ContactEmail,
+                    Department = c.ContactDepartment,
+                    EmailType = c.ContactEmailType != null ? c.ContactEmailType.ContactEmailTypeName : "N/A", // Extract meaningful data
+                    Member = c.MemberContacts.Any()
+                ? string.Join(", ", c.MemberContacts.Select(m => m.Member.MemberName))
+                : "None" // Extract only the names
+                })
+                .ToList();
+
+            if (contacts.Count == 0)
+            {
+                return NotFound("No contacts found.");
+            }
+
+            using (var excel = new ExcelPackage())
+            {
+                var workSheet = excel.Workbook.Worksheets.Add("Contacts");
+
+                // Add Title
+                workSheet.Cells[1, 1].Value = "Contacts Report";
+                using (var titleRange = workSheet.Cells[1, 1, 1, 7])
+                {
+                    titleRange.Merge = true;
+                    titleRange.Style.Font.Bold = true;
+                    titleRange.Style.Font.Size = 18;
+                    titleRange.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                }
+
+                // Add Timestamp
+                DateTime utcDate = DateTime.UtcNow;
+                TimeZoneInfo estZone = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
+                DateTime localDate = TimeZoneInfo.ConvertTimeFromUtc(utcDate, estZone);
+                workSheet.Cells[2, 7].Value = "Generated: " + localDate.ToString("yyyy-MM-dd HH:mm");
+                workSheet.Cells[2, 7].Style.Font.Size = 12;
+                workSheet.Cells[2, 7].Style.Font.Bold = true;
+                workSheet.Cells[2, 7].Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
+
+                // Load data into worksheet starting from row 3
+                workSheet.Cells[3, 1].LoadFromCollection(contacts, true);
+
+                // Style headers (row 3, columns 1 to 7)
+                using (var headings = workSheet.Cells[3, 1, 3, 7])
+                {
+                    headings.Style.Font.Bold = true;
+                    headings.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                    headings.Style.Fill.BackgroundColor.SetColor(Color.LightBlue);
+                }
+
+                // Autofit columns
+                workSheet.Cells.AutoFitColumns();
+
+                // Convert the Excel file to byte array and return it
+                byte[] fileBytes = excel.GetAsByteArray();
+                return File(fileBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Contacts.xlsx");
+            }
         }
         private bool ContactExists(int id)
         {

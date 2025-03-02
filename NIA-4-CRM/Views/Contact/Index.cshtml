@@ -9,8 +9,15 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
         <h2 class="mb-3 mb-md-0">Contact List</h2> <!-- Adjusts margin for smaller screens -->
         <a asp-action="Create" class="btn p-2 custom-btn-color d-flex align-items-center">
-            <i class="bi bi-plus fs-4"></i><span class="ms-2">Craete New Contact</span>
+            <i class="bi bi-plus fs-4"></i><span class="ms-2">Create New Contact</span>
         </a>
+
+       
+        <a asp-controller="Contact" asp-action="Download" class="btn p-2 custom-btn-color d-flex align-items-center">
+            <i class="bi bi-download fs-4"></i><span class="ms-1">Download Contacts </span>
+        </a>
+
+
     </div>
 
 

@@ -9,6 +9,10 @@
 <div class="container mt-5">
 	<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
 		<h2 class="mb-3 mb-md-0">NIA Members</h2> <!-- Adjusts margin for smaller screens -->
+		<a asp-controller="Member" asp-action="Download" class="btn p-2 custom-btn-color d-flex align-items-center">
+			<i class="bi bi-download fs-4"></i><span class="ms-1">Download Members</span>
+		</a>
+
 		<a asp-action="Create" class="btn p-2 custom-btn-color d-flex align-items-center">
 			<i class="bi bi-plus fs-4"></i><span class="ms-1">Add New Member</span>
 		</a>
