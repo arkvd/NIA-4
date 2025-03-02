@@ -4,6 +4,7 @@ wwwroot\images\active Opportunity.png
 wwwroot\images\activeBusiness.png
 wwwroot\images\cancellation.png
 wwwroot\images\FinalLogo.jpg
+wwwroot\js\multiselect.js
 wwwroot\js\site.js
 wwwroot\lib\bootstrap\dist\css\bootstrap.css
 wwwroot\lib\bootstrap\dist\css\bootstrap.css.map
