@@ -45,7 +45,8 @@ namespace NIA_4_CRM.Models
         public string MemberStreet { get; set; }
 
         [Display(Name = "Postal Code")]
-        [Required(ErrorMessage = "Postal code is required.")]
+        [Required]
+        [RegularExpression(@"^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$", ErrorMessage = "Invalid postal code.")]
         public string MemberPostalCode { get; set; }
 
         [Display(Name = "Notes")]

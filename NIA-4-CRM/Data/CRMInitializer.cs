@@ -72,20 +72,19 @@ namespace NIA_4_CRM.Data
                     if (!context.Members.Any())
                     {
                         context.Members.AddRange(
-                            new Member { MemberName = "Abatement Technologies", MemberJoinDate = DateTime.Now.AddYears(-2), MemberSize = 50, MemberCity = "St. Catharines", MemberStreet = "123 Main St", MemberPostalCode = "10001",MemberWebsite = "http://abc.com", MemberNote = "Key client, high priority" },
-                            new Member { MemberName = "Accelerated Payments", MemberJoinDate = DateTime.Now.AddYears(-1), MemberSize = 200, MemberCity = "Fort Erie", MemberStreet = "456 Market St", MemberPostalCode = "90001",MemberWebsite = "http://xyz.com", MemberNote = "Needs follow-up" },
-                            new Member { MemberName = "Radar Technologies", MemberJoinDate = DateTime.Now.AddMonths(-8), MemberSize = 75, MemberCity = "Lincoln", MemberStreet = "789 Broadway", MemberPostalCode = "60601",MemberWebsite = "http://lmn.com", MemberNote = "Onboarding in progress" },
-                            new Member { MemberName = "Advance Security", MemberJoinDate = DateTime.Now.AddMonths(-6), MemberSize = 150, MemberCity = "Grimsby", MemberStreet = "101 Park Ave", MemberPostalCode = "77001",MemberWebsite = "http://pqr.com", MemberNote = "Slightly dissatisfied" },
-                            new Member { MemberName = "Air Solutions", MemberJoinDate = DateTime.Now.AddMonths(-3), MemberSize = 25, MemberCity = "Pelham", MemberStreet = "202 Elm St", MemberPostalCode = "94101",MemberWebsite = "http://def.com", MemberNote = "Promising lead" },
-							new Member { MemberName = "Skyline Digital", MemberJoinDate = DateTime.Now.AddMonths(-5), MemberSize = 350, MemberCity = "Pelham", MemberStreet = "1111 Oakdale Rd", MemberPostalCode = "92001",MemberWebsite = "http://skyline.com", MemberNote = "Digital marketing specialists" },
-							new Member { MemberName = "CyberTech Systems", MemberJoinDate = DateTime.Now.AddMonths(-10), MemberSize = 300, MemberCity = "Grimsby", MemberStreet = "404 Queen St", MemberPostalCode = "55001",MemberWebsite = "http://cybertech.com", MemberNote = "High potential for growth" },
-		                    new Member { MemberName = "NextGen Robotics", MemberJoinDate = DateTime.Now.AddMonths(-4), MemberSize = 100, MemberCity = "Niagara Falls", MemberStreet = "505 Yonge St", MemberPostalCode = "51001",MemberWebsite = "http://nextgen.com", MemberNote = "Looking for new partnerships" },
-		                    new Member { MemberName = "Green Power Solutions", MemberJoinDate = DateTime.Now.AddMonths(-2), MemberSize = 40, MemberCity = "Pelham", MemberStreet = "606 Oak St", MemberPostalCode = "82001",MemberWebsite = "http://greenpower.com", MemberNote = "Eco-friendly initiatives" },
-		                    new Member { MemberName = "TechnoWorks", MemberJoinDate = DateTime.Now.AddYears(-1), MemberSize = 200, MemberCity = "Pelham", MemberStreet = "707 Maple St", MemberPostalCode = "62001",MemberWebsite = "http://techno.com", MemberNote = "Innovative startup" },
-		                    new Member { MemberName = "Quantum Industries", MemberJoinDate = DateTime.Now.AddMonths(-7), MemberSize = 250, MemberCity = "St. Catharines", MemberStreet = "808 Birch St", MemberPostalCode = "85001",MemberWebsite = "http://quantum.com", MemberNote = "Tech-savvy and expanding" },
-		                    new Member { MemberName = "EcoPro Engineering", MemberJoinDate = DateTime.Now.AddMonths(-9), MemberSize = 90, MemberCity = "St. Catharines", MemberStreet = "909 Pine St", MemberPostalCode = "93001",MemberWebsite = "http://ecopro.com", MemberNote = "Sustainable growth" },
-		                    new Member { MemberName = "Blue Sky Technologies", MemberJoinDate = DateTime.Now.AddYears(-3), MemberSize = 60, MemberCity = "Grimsby", MemberStreet = "1010 Cedar St", MemberPostalCode = "87001",MemberWebsite = "http://bluesky.com", MemberNote = "Stable and reliable" }
-
+                            new Member { MemberName = "Abatement Technologies", MemberJoinDate = DateTime.Now.AddYears(-2), MemberSize = 50, MemberCity = "St. Catharines", MemberStreet = "123 Main St", MemberPostalCode = "K1A 0B1", MemberWebsite = "http://abc.com", MemberNote = "Key client, high priority" },
+                            new Member { MemberName = "Accelerated Payments", MemberJoinDate = DateTime.Now.AddYears(-1), MemberSize = 200, MemberCity = "Fort Erie", MemberStreet = "456 Market St", MemberPostalCode = "M5V 3L9", MemberWebsite = "http://xyz.com", MemberNote = "Needs follow-up" },
+                            new Member { MemberName = "Radar Technologies", MemberJoinDate = DateTime.Now.AddMonths(-8), MemberSize = 75, MemberCity = "Lincoln", MemberStreet = "789 Broadway", MemberPostalCode = "V6B 1V2", MemberWebsite = "http://lmn.com", MemberNote = "Onboarding in progress" },
+                            new Member { MemberName = "Advance Security", MemberJoinDate = DateTime.Now.AddMonths(-6), MemberSize = 150, MemberCity = "Grimsby", MemberStreet = "101 Park Ave", MemberPostalCode = "T2P 5H1", MemberWebsite = "http://pqr.com", MemberNote = "Slightly dissatisfied" },
+                            new Member { MemberName = "Air Solutions", MemberJoinDate = DateTime.Now.AddMonths(-3), MemberSize = 25, MemberCity = "Pelham", MemberStreet = "202 Elm St", MemberPostalCode = "R3C 4M8", MemberWebsite = "http://def.com", MemberNote = "Promising lead" },
+                            new Member { MemberName = "Skyline Digital", MemberJoinDate = DateTime.Now.AddMonths(-5), MemberSize = 350, MemberCity = "Pelham", MemberStreet = "1111 Oakdale Rd", MemberPostalCode = "H3B 2Y5", MemberWebsite = "http://skyline.com", MemberNote = "Digital marketing specialists" },
+                            new Member { MemberName = "CyberTech Systems", MemberJoinDate = DateTime.Now.AddMonths(-10), MemberSize = 300, MemberCity = "Grimsby", MemberStreet = "404 Queen St", MemberPostalCode = "B3J 1S5", MemberWebsite = "http://cybertech.com", MemberNote = "High potential for growth" },
+                            new Member { MemberName = "NextGen Robotics", MemberJoinDate = DateTime.Now.AddMonths(-4), MemberSize = 100, MemberCity = "Niagara Falls", MemberStreet = "505 Yonge St", MemberPostalCode = "S7K 1J5", MemberWebsite = "http://nextgen.com", MemberNote = "Looking for new partnerships" },
+                            new Member { MemberName = "Green Power Solutions", MemberJoinDate = DateTime.Now.AddMonths(-2), MemberSize = 40, MemberCity = "Pelham", MemberStreet = "606 Oak St", MemberPostalCode = "E2L 4L8", MemberWebsite = "http://greenpower.com", MemberNote = "Eco-friendly initiatives" },
+                            new Member { MemberName = "TechnoWorks", MemberJoinDate = DateTime.Now.AddYears(-1), MemberSize = 200, MemberCity = "Pelham", MemberStreet = "707 Maple St", MemberPostalCode = "G1R 4P5", MemberWebsite = "http://techno.com", MemberNote = "Innovative startup" },
+                            new Member { MemberName = "Quantum Industries", MemberJoinDate = DateTime.Now.AddMonths(-7), MemberSize = 250, MemberCity = "St. Catharines", MemberStreet = "808 Birch St", MemberPostalCode = "P7E 5M7", MemberWebsite = "http://quantum.com", MemberNote = "Tech-savvy and expanding" },
+                            new Member { MemberName = "EcoPro Engineering", MemberJoinDate = DateTime.Now.AddMonths(-9), MemberSize = 90, MemberCity = "St. Catharines", MemberStreet = "909 Pine St", MemberPostalCode = "C1A 7V4", MemberWebsite = "http://ecopro.com", MemberNote = "Sustainable growth" },
+                            new Member { MemberName = "Blue Sky Technologies", MemberJoinDate = DateTime.Now.AddYears(-3), MemberSize = 60, MemberCity = "Grimsby", MemberStreet = "1010 Cedar St", MemberPostalCode = "Y1A 3T2", MemberWebsite = "http://bluesky.com", MemberNote = "Stable and reliable" }
                         );
                         context.SaveChanges();
                     }
@@ -297,26 +296,26 @@ namespace NIA_4_CRM.Data
                     if (!context.NAICSCodes.Any())
                     {
                         context.NAICSCodes.AddRange(
-                            new NAICSCode { NAICSCodeName = "100001", NAICSIndustry = "Software Development" },
-                            new NAICSCode { NAICSCodeName = "100002", NAICSIndustry = "Medical Services" },
-                            new NAICSCode { NAICSCodeName = "100003", NAICSIndustry = "Electronics" },
-                            new NAICSCode { NAICSCodeName = "100004", NAICSIndustry = "Banking and Investments" },
-                            new NAICSCode { NAICSCodeName = "100005", NAICSIndustry = "Consumer Goods" },
-                            new NAICSCode { NAICSCodeName = "100006", NAICSIndustry = "Telecommunications" },
-                            new NAICSCode { NAICSCodeName = "100007", NAICSIndustry = "Real Estate" },
-                            new NAICSCode { NAICSCodeName = "100008", NAICSIndustry = "Education Services" },
-                            new NAICSCode { NAICSCodeName = "100009", NAICSIndustry = "Retail" },
-                            new NAICSCode { NAICSCodeName = "100010", NAICSIndustry = "Transportation and Logistics" },
-                            new NAICSCode { NAICSCodeName = "100011", NAICSIndustry = "Construction" },
-                            new NAICSCode { NAICSCodeName = "100012", NAICSIndustry = "Hospitality and Leisure" },
-                            new NAICSCode { NAICSCodeName = "100013", NAICSIndustry = "Manufacturing" },
-                            new NAICSCode { NAICSCodeName = "100014", NAICSIndustry = "Energy and Utilities" },
-                            new NAICSCode { NAICSCodeName = "100015", NAICSIndustry = "Agriculture and Forestry" },
-                            new NAICSCode { NAICSCodeName = "100016", NAICSIndustry = "Mining and Extraction" },
-                            new NAICSCode { NAICSCodeName = "100017", NAICSIndustry = "Media and Entertainment" },
-                            new NAICSCode { NAICSCodeName = "100018", NAICSIndustry = "Insurance" },
-                            new NAICSCode { NAICSCodeName = "100019", NAICSIndustry = "Legal Services" },
-                            new NAICSCode { NAICSCodeName = "100020", NAICSIndustry = "Public Administration" }
+                            new NAICSCode { NAICSCodeName = "511210", NAICSIndustry = "Software Publishers" },
+                            new NAICSCode { NAICSCodeName = "621111", NAICSIndustry = "Offices of Physicians (except Mental Health Specialists)" },
+                            new NAICSCode { NAICSCodeName = "334310", NAICSIndustry = "Audio and Video Equipment Manufacturing" },
+                            new NAICSCode { NAICSCodeName = "522110", NAICSIndustry = "Commercial Banking" },
+                            new NAICSCode { NAICSCodeName = "311111", NAICSIndustry = "Dog and Cat Food Manufacturing" },
+                            new NAICSCode { NAICSCodeName = "517311", NAICSIndustry = "Wired Telecommunications Carriers" },
+                            new NAICSCode { NAICSCodeName = "531210", NAICSIndustry = "Offices of Real Estate Agents and Brokers" },
+                            new NAICSCode { NAICSCodeName = "611310", NAICSIndustry = "Colleges, Universities, and Professional Schools" },
+                            new NAICSCode { NAICSCodeName = "445110", NAICSIndustry = "Supermarkets and Other Grocery (except Convenience) Stores" },
+                            new NAICSCode { NAICSCodeName = "484121", NAICSIndustry = "General Freight Trucking, Long-Distance, Truckload" },
+                            new NAICSCode { NAICSCodeName = "236220", NAICSIndustry = "Commercial and Institutional Building Construction" },
+                            new NAICSCode { NAICSCodeName = "721110", NAICSIndustry = "Hotels (except Casino Hotels) and Motels" },
+                            new NAICSCode { NAICSCodeName = "332710", NAICSIndustry = "Machine Shops" },
+                            new NAICSCode { NAICSCodeName = "221118", NAICSIndustry = "Other Electric Power Generation" },
+                            new NAICSCode { NAICSCodeName = "111998", NAICSIndustry = "All Other Miscellaneous Crop Farming" },
+                            new NAICSCode { NAICSCodeName = "212299", NAICSIndustry = "All Other Metal Ore Mining" },
+                            new NAICSCode { NAICSCodeName = "511130", NAICSIndustry = "Book Publishers" },
+                            new NAICSCode { NAICSCodeName = "524126", NAICSIndustry = "Direct Property and Casualty Insurance Carriers" },
+                            new NAICSCode { NAICSCodeName = "541110", NAICSIndustry = "Offices of Lawyers" },
+                            new NAICSCode { NAICSCodeName = "921190", NAICSIndustry = "Other General Government Support" }
                         );
                         context.SaveChanges();
                     }
