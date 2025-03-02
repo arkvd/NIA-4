@@ -1,50 +1,64 @@
 ﻿@model NIA_4_CRM.Models.Opportunity
 
 @{
-    ViewData["Title"] = "Delete";
+    ViewData["Title"] = "Archive Opportunity";
 }
 
-<h1 class="mt-5">Delete Opportunity</h1>
+<h3 class="my-4 text-center">Are you sure you want to archive this opportunity?</h3>
 
-<h3>Are you sure you want to archive this?</h3>
-<div>
-    <hr />
-    <dl class="row">
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.OpportunityName)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.OpportunityName)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.OpportunityEmail)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.OpportunityEmail)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.OpportunityPhone)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.OpportunityPhone)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.OpportunityNote)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.OpportunityNote)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.OpportunityStatus)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.OpportunityStatus.Status)
-        </dd>
-    </dl>
-    
-    <form asp-action="Delete">
-        <input type="hidden" asp-for="ID" />
-        <input type="submit" value="Archive" class="btn btn-danger" /> |
-        <a asp-action="Index">Back to Opportunities</a>
-    </form>
+<div class="container my-4">
+    <!-- Smaller Grey Box with Properly Aligned Labels -->
+    <div class="row mb-3 p-3 rounded-3 shadow-sm" style="background-color: #F6F7F9; max-width: 75%; margin: auto;">
+        <div class="col-md-6">
+            <dl class="row mb-0">
+                <dt class="col-sm-5 text-end fw-semibold d-flex align-items-center justify-content-end">
+                    @Html.DisplayNameFor(model => model.OpportunityName):
+                </dt>
+                <dd class="col-sm-7 d-flex align-items-center">@Html.DisplayFor(model => model.OpportunityName)</dd>
+
+                <dt class="col-sm-5 text-end fw-semibold d-flex align-items-center justify-content-end">
+                    @Html.DisplayNameFor(model => model.OpportunityEmail):
+                </dt>
+                <dd class="col-sm-7 d-flex align-items-center">
+                    <a href="mailto:@Model.OpportunityEmail">@Model.OpportunityEmail</a>
+                </dd>
+
+                <dt class="col-sm-5 text-end fw-semibold d-flex align-items-center justify-content-end">
+                    @Html.DisplayNameFor(model => model.OpportunityPhone):
+                </dt>
+                <dd class="col-sm-7 d-flex align-items-center">
+                    <a href="tel:@Model.OpportunityPhone">@Model.OpportunityPhone</a>
+                </dd>
+            </dl>
+        </div>
+
+        <div class="col-md-6">
+            <dl class="row mb-0">
+                <dt class="col-sm-5 text-end fw-semibold d-flex align-items-center justify-content-end">
+                    @Html.DisplayNameFor(model => model.OpportunityNote):
+                </dt>
+                <dd class="col-sm-7 d-flex align-items-center">@Html.DisplayFor(model => model.OpportunityNote)</dd>
+
+                <dt class="col-sm-5 text-end fw-semibold d-flex align-items-center justify-content-end">
+                    @Html.DisplayNameFor(model => model.OpportunityStatus):
+                </dt>
+                <dd class="col-sm-7 d-flex align-items-center">
+                    <span class="badge bg-info">@Html.DisplayFor(model => model.OpportunityStatus.Status)</span>
+                </dd>
+            </dl>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="text-center mt-3">
+        <form asp-action="Delete">
+            <input type="hidden" asp-for="ID" />
+            <button type="submit" id="save" class="btn btn-danger px-3 py-2">
+                <i class="bi bi-archive-fill"></i> Archive Opportunity
+            </button>
+            <a asp-action="Index" class="btn btn-outline-dark ms-2">
+                <i class="bi bi-arrow-left"></i> Back to Opportunities
+            </a>
+        </form>
+    </div>
 </div>

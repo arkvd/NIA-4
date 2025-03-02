@@ -12,7 +12,7 @@
     </div>
 
     <p>
-        <a asp-action="Create" class="btn btn-primary">Add Opportunity</a>
+        <a asp-action="Create" id="new" class="btn btn-primary">Add Opportunity</a>
     </p>
 
     <a asp-controller="Opportunities" asp-action="Download" class="btn p-2 custom-btn-color d-flex align-items-center">
@@ -51,9 +51,11 @@
                             @Html.DisplayFor(modelItem => item.OpportunityStatus.Status)
                         </td>
                         <td>
-                            <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
-                            <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
-                            <a asp-action="Delete" asp-route-id="@item.ID">Archive</a>
+                            <div class="text-end" style="white-space: nowrap;">
+                                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
+                                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                                <a asp-action="Delete" asp-route-id="@item.ID">Archive</a>
+                            </div>
                         </td>
                     </tr>
                 }

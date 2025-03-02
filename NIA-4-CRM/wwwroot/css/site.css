@@ -60,18 +60,18 @@ body {
     display: inline-block;
 }
 
-.back-btn:hover {
-    background-color: #5d6b7a; /* Darker shade for hover effect */
-}
+    .back-btn:hover {
+        background-color: #5d6b7a; /* Darker shade for hover effect */
+    }
 
 /* Nav tabs for members details*/
 .nav-tabs .nav-link {
     color: gray !important; /* Inactive tab text color */
 }
 
-.nav-tabs .nav-link.active {
-    color: #E15555 !important; /* Active tab text color */
-}
+    .nav-tabs .nav-link.active {
+        color: #E15555 !important; /* Active tab text color */
+    }
 
 /* Recent Interactions Styles */
 .list-group-item {
@@ -143,3 +143,12 @@ body {
 /*    .table-responsive td{
         padding: 10px; 
     }*/
+#new, #save, #filter {
+    background-color: #AD1414;
+    color: white;
+    border-block-color: #AD1414
+}
+
+h3 {
+    color: #ad1414
+}

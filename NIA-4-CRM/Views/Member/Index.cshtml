@@ -9,11 +9,14 @@
 <div class="container mt-5">
 	<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
 		<h2 class="mb-3 mb-md-0">NIA Members</h2> <!-- Adjusts margin for smaller screens -->
+	<a asp-action="Create" id="new" class="btn p-2 custom-btn-color d-flex align-items-center"></a>
+
 		<a asp-controller="Member" asp-action="Download" class="btn p-2 custom-btn-color d-flex align-items-center">
 			<i class="bi bi-download fs-4"></i><span class="ms-1">Download Members</span>
 		</a>
 
 		<a asp-action="Create" class="btn p-2 custom-btn-color d-flex align-items-center">
+
 			<i class="bi bi-plus fs-4"></i><span class="ms-1">Add New Member</span>
 		</a>
 	</div>
@@ -34,112 +37,112 @@
 					@Html.DropDownList("MembershipID", null, "All Memberships", htmlAttributes: new { @class = "form-select" })
 				</div>
 				<div class="col-md-4 d-flex gap-2">
-					<button type="submit" class="btn flex-grow-1" style="background-color: #E15555; color: white; border: none;">Filter</button>
+					<button type="submit" id="filter" class="btn flex-grow-1" style="background-color: #AD1414; color: white; border: none;">Filter</button>
 					<a asp-action="Index" class="btn btn-outline-dark flex-grow-1">Clear</a>
 				</div>
 			</div>
 		</div>
-	
-	@* Filter Ends *@
 
-	<!-- Responsive table wrapper -->
-	<div class="table-responsive">
-		<table class="table table-striped table-hover align-middle">
-			<thead>
-				<tr>
-					<th><input type="submit" name="actionButton" value="Member Name" class="btn btn-link" /></th>
-					<th><input type="submit" name="actionButton" value="Join Date" class="btn btn-link" /></th>
-				    <th><input type="submit" value="Member Size" class="btn btn-toolbar" /></th>
-					@* <th>@Html.DisplayNameFor(model => model.First().MemberLogo)</th> *@
-					@* <th>@Html.DisplayNameFor(model => model.First().MemberWebsite)</th> *@
-				    <th><input type="submit" name="actionButton" value="City" class="btn btn-link" /></th>
-					@* <th>@Html.DisplayNameFor(model => model.First().MemberStreet)</th> *@
-					<th><input type="submit" value="Postal Code" class="btn btn-toolbar" /></th>
-					@* <th>@Html.DisplayNameFor(model => model.First().MemberNote)</th> *@
+		@* Filter Ends *@
 
-					<th><input type="submit" value="Membership Type" class="btn btn-toolbar" /></th>
-					<th><input type="submit" value="Actions" class="btn btn-toolbar" /></th>
-				</tr>
-			</thead>
-			<tbody>
-				@foreach (var item in Model)
-				{
+		<!-- Responsive table wrapper -->
+		<div class="table-responsive">
+			<table class="table table-striped table-hover align-middle">
+				<thead>
+					<tr>
+						<th><input type="submit" name="actionButton" value="Member Name" class="btn btn-link" /></th>
+						<th><input type="submit" name="actionButton" value="Join Date" class="btn btn-link" /></th>
+						<th><input type="submit" value="Member Size" class="btn btn-toolbar" /></th>
+						@* <th>@Html.DisplayNameFor(model => model.First().MemberLogo)</th> *@
+						@* <th>@Html.DisplayNameFor(model => model.First().MemberWebsite)</th> *@
+						<th><input type="submit" name="actionButton" value="City" class="btn btn-link" /></th>
+						@* <th>@Html.DisplayNameFor(model => model.First().MemberStreet)</th> *@
+						<th><input type="submit" value="Postal Code" class="btn btn-toolbar" /></th>
+						@* <th>@Html.DisplayNameFor(model => model.First().MemberNote)</th> *@
+
+						<th><input type="submit" value="Membership Type" class="btn btn-toolbar" /></th>
+						<th><input type="submit" value="Actions" class="btn btn-toolbar" /></th>
+					</tr>
+				</thead>
+				<tbody>
+					@foreach (var item in Model)
+					{
 						<tr>
 							<td>@Html.DisplayFor(modelItem => item.MemberName)</td>
 							<td>@Html.DisplayFor(modelItem => item.MemberJoinDate)</td>
 							<td>@Html.DisplayFor(modelItem => item.MemberSize)</td>
-						@*                         <td>
+							@*                         <td>
                             @if (!string.IsNullOrEmpty(item.MemberLogo))
                             {
                                 <img src="@item.MemberLogo" alt="Logo" width="50" height="50">
                             }
                         </td> *@
-						@*                         <td>
+							@*                         <td>
                             @if (!string.IsNullOrEmpty(item.MemberWebsite))
                             {
                                 <a href="@item.MemberWebsite" target="_blank">Website</a>
                             }
                         </td> *@
 							<td>@Html.DisplayFor(modelItem => item.MemberCity)</td>
-						@* <td>@Html.DisplayFor(modelItem => item.MemberStreet)</td> *@
+							@* <td>@Html.DisplayFor(modelItem => item.MemberStreet)</td> *@
 							<td>@Html.DisplayFor(modelItem => item.MemberPostalCode)</td>
-						@* <td>@Html.DisplayFor(modelItem => item.MemberNote)</td> *@
-@* 						<td>
+							@* <td>@Html.DisplayFor(modelItem => item.MemberNote)</td> *@
+							@* 						<td>
 							@foreach (var c in item.MemberMemberships)
 							{
 								@c.Membership.MembershipType <br />
 							}
 						</td> *@
-						<td>
-							@{
-								int specCount = item.MemberMemberships.Count;
-								if (specCount > 0)
-								{
-									string firstSpec = item.MemberMemberships.FirstOrDefault().Membership.MembershipType;
-									if (specCount > 1)
+							<td>
+								@{
+									int specCount = item.MemberMemberships.Count;
+									if (specCount > 0)
 									{
-										string specList = "";//Html string of specialty names separated by <br /> tags
-										var s = item.MemberMemberships.ToList();
-										for (int i = 1; i < specCount; i++)//Skip the first because we have it already
+										string firstSpec = item.MemberMemberships.FirstOrDefault().Membership.MembershipType;
+										if (specCount > 1)
 										{
-											specList += s[i].Membership.MembershipType + " <br />";
+											string specList = "";//Html string of specialty names separated by <br /> tags
+											var s = item.MemberMemberships.ToList();
+											for (int i = 1; i < specCount; i++)//Skip the first because we have it already
+											{
+												specList += s[i].Membership.MembershipType + " <br />";
+											}
+											<a class="" role="button" data-bs-toggle="collapse" href="#collapseSpecalty@(item.ID)"
+											   aria-expanded="false" aria-controls="collapseSpecalty@(item.ID)">
+												@firstSpec <span class="badge bg-info">@specCount</span>
+											</a>
+											<div class="collapse" id="collapseSpecalty@(item.ID)">
+												@Html.Raw(specList)
+											</div>
 										}
-										<a class="" role="button" data-bs-toggle="collapse" href="#collapseSpecalty@(item.ID)"
-										   aria-expanded="false" aria-controls="collapseSpecalty@(item.ID)">
-											@firstSpec <span class="badge bg-info">@specCount</span>
-										</a>
-										<div class="collapse" id="collapseSpecalty@(item.ID)">
-											@Html.Raw(specList)
-										</div>
-									}
-									else
-									{
-										@firstSpec
+										else
+										{
+											@firstSpec
+										}
 									}
 								}
-							}
-						</td>
+							</td>
 							<td>
-							@* <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> | *@
-							<a asp-action="Details" asp-route-id="@item.ID">Details</a> |
-							<a asp-action="Delete" asp-route-id="@item.ID">Archive</a>
+								@* <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> | *@
+								<a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+								<a asp-action="Delete" asp-route-id="@item.ID">Archive</a>
 							</td>
 						</tr>
-				}
-			</tbody>
-		</table>
-		
-	</div>
+					}
+				</tbody>
+			</table>
+
+		</div>
 		<partial name="_PagingNavBar" />
 	</form>
 </div>
-	@section Scripts {
-		<script type="text/javascript">
-			var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-			var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-				return new bootstrap.Tooltip(tooltipTriggerEl)
-			})
-		</script>
-	}
+@section Scripts {
+	<script type="text/javascript">
+		var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+		var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+			return new bootstrap.Tooltip(tooltipTriggerEl)
+		})
+	</script>
+}
 
 
