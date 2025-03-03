@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\views\\opportunities\\recover.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\opportunities\\recover.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\views\\member\\recover.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\member\\recover.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\views\\opportunities\\archived.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\opportunities\\archived.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
@@ -46,7 +54,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 18,
+          "SelectedChildIndex": 13,
           "Children": [
             {
               "$type": "Bookmark",
@@ -102,7 +110,33 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Recover.cshtml",
+              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Opportunities\\Recover.cshtml",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Opportunities\\Recover.cshtml",
+              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Opportunities\\Recover.cshtml",
+              "RelativeToolTip": "NIA-4-CRM\\Views\\Opportunities\\Recover.cshtml",
+              "ViewState": "AgIAACQAAAAAAAAAAAAAADEAAAALAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-03T04:12:34.063Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "Recover.cshtml",
+              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Member\\Recover.cshtml",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Member\\Recover.cshtml",
+              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Member\\Recover.cshtml",
+              "RelativeToolTip": "NIA-4-CRM\\Views\\Member\\Recover.cshtml",
+              "ViewState": "AgIAAGAAAAAAAAAAAAAAAG0AAAA6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-03T04:12:18.598Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "Archived.cshtml",
               "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Member\\Archived.cshtml",
               "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Member\\Archived.cshtml",
@@ -115,7 +149,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Shared\\_Layout.cshtml",
@@ -128,7 +162,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "20250303040227_Initial.cs",
               "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Data\\CRMMigrations\\20250303040227_Initial.cs",
               "RelativeDocumentMoniker": "NIA-4-CRM\\Data\\CRMMigrations\\20250303040227_Initial.cs",
@@ -141,7 +175,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "20250303040215_Initial.cs",
               "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Data\\Migrations\\20250303040215_Initial.cs",
               "RelativeDocumentMoniker": "NIA-4-CRM\\Data\\Migrations\\20250303040215_Initial.cs",
@@ -154,7 +188,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "TextFile.txt",
               "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Data\\TextFile.txt",
               "RelativeDocumentMoniker": "NIA-4-CRM\\Data\\TextFile.txt",
@@ -167,20 +201,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "Archived.cshtml",
               "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Opportunities\\Archived.cshtml",
               "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Opportunities\\Archived.cshtml",
               "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Opportunities\\Archived.cshtml",
               "RelativeToolTip": "NIA-4-CRM\\Views\\Opportunities\\Archived.cshtml",
-              "ViewState": "AgIAACMAAAAAAAAAAAAqwDUAAAAGAAAAAAAAAA==",
+              "ViewState": "AgIAACMAAAAAAAAAAAAqwC4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2025-03-03T04:00:21.563Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "Archived.cshtml",
               "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Contact\\Archived.cshtml",
               "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Contact\\Archived.cshtml",
@@ -193,7 +227,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "MemberController.cs",
               "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Controllers\\MemberController.cs",
               "RelativeDocumentMoniker": "NIA-4-CRM\\Controllers\\MemberController.cs",
@@ -206,13 +240,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "OpportunitiesController.cs",
               "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Controllers\\OpportunitiesController.cs",
               "RelativeDocumentMoniker": "NIA-4-CRM\\Controllers\\OpportunitiesController.cs",
               "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Controllers\\OpportunitiesController.cs",
               "RelativeToolTip": "NIA-4-CRM\\Controllers\\OpportunitiesController.cs",
-              "ViewState": "AgIAAOMAAAAAAAAAAAAswNwAAAAlAAAAAAAAAA==",
+              "ViewState": "AgIAABoBAAAAAAAAAAAswBMBAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-03-03T03:55:34.918Z",
               "EditorCaption": ""
