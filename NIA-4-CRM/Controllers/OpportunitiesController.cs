@@ -10,10 +10,12 @@ using NIA_4_CRM.Data;
 using NIA_4_CRM.Models;
 using OfficeOpenXml.Style;
 using OfficeOpenXml;
+using NIA_4_CRM.Utilities;
+using NIA_4_CRM.CustomControllers;
 
 namespace NIA_4_CRM.Controllers
 {
-    public class OpportunitiesController : Controller
+    public class OpportunitiesController : CognizantController
     {
         private readonly CrmContext _context;
 
@@ -23,7 +25,7 @@ namespace NIA_4_CRM.Controllers
         }
 
        // GET: Opportunities
-        public async Task<IActionResult> Index(string? SearchString, int? OpportunityStatusID,
+        public async Task<IActionResult> Index(string? SearchString, int? OpportunityStatusID, int? page, int? pageSizeID,
             string? actionButton, string sortDirection = "asc", string sortField = "Name")
 
         {
@@ -67,6 +69,7 @@ namespace NIA_4_CRM.Controllers
             //Before we sort, see if we have called for a change of filtering or sorting
             if (!String.IsNullOrEmpty(actionButton)) //Form Submitted!
             {
+                page = 1;//Reset page to start
                 if (sortOptions.Contains(actionButton))//Change of sort is requested
                 {
                     if (actionButton == sortField) //Reverse order on same field
@@ -114,8 +117,13 @@ namespace NIA_4_CRM.Controllers
             ViewData["sortField"] = sortField;
             ViewData["sortDirection"] = sortDirection;
 
+            //Handle Paging
+            int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
+            ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
+            var pagedData = await PaginatedList<Opportunity>.CreateAsync(opportunities.AsNoTracking(), page ?? 1, pageSize);
 
-            return View(await opportunities.ToListAsync());
+
+            return View(pagedData);
         }
 
         // GET: Opportunities/Details/5
