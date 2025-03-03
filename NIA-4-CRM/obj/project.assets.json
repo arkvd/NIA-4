@@ -12031,23 +12031,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\user\\.nuget\\packages\\": {},
+    "C:\\Users\\Sandip Acharya\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\user\\OneDrive\\Desktop\\p2\\NIA-4-CRM\\NIA-4-CRM.csproj",
+      "projectUniqueName": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\NIA-4-CRM.csproj",
       "projectName": "NIA-4-CRM",
-      "projectPath": "C:\\Users\\user\\OneDrive\\Desktop\\p2\\NIA-4-CRM\\NIA-4-CRM.csproj",
-      "packagesPath": "C:\\Users\\user\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\user\\OneDrive\\Desktop\\p2\\NIA-4-CRM\\obj\\",
+      "projectPath": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\NIA-4-CRM.csproj",
+      "packagesPath": "C:\\Users\\Sandip Acharya\\.nuget\\packages\\",
+      "outputPath": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\user\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Sandip Acharya\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -12133,7 +12133,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.102/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.103/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

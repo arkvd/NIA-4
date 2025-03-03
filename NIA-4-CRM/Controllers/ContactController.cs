@@ -28,6 +28,10 @@ namespace NIA_4_CRM.Controllers
         public async Task<IActionResult> Index(string? SearchString, string? ContactDepartment, int? ContactEmailTypeID, int? page, int? pageSizeID,
            string? actionButton, string sortDirection = "asc", string sortField = "First Name")
         {
+
+            // Count the number of filters applied - start by assuming no filters
+            ViewData["Filtering"] = "btn-outline-secondary";
+            int numberFilters = 0;
             //List of sort options.
             //NOTE: make sure this array has matching values to the column headings
             string[] sortOptions = new[] { "First Name", "Last Name", "Department" };
@@ -49,15 +53,18 @@ namespace NIA_4_CRM.Controllers
             if (!string.IsNullOrEmpty(ContactDepartment))
             {
                 contacts = contacts.Where(c => c.ContactDepartment == ContactDepartment);
+                numberFilters++;
             }
             if (ContactEmailTypeID.HasValue)
             {
                 contacts = contacts.Where(c => c.ContactEmailTypeID == ContactEmailTypeID);
+                numberFilters++;
             }
             if (!string.IsNullOrEmpty(SearchString))
             {
                 contacts = contacts.Where(c => c.ContactLastName.ToUpper().Contains(SearchString.ToUpper())
                                             || c.ContactFirstName.ToUpper().Contains(SearchString.ToUpper()));
+                numberFilters++;
             }
             //Before we sort, see if we have called for a change of filtering or sorting
             if (!String.IsNullOrEmpty(actionButton)) //Form Submitted!
@@ -118,6 +125,16 @@ namespace NIA_4_CRM.Controllers
                         .OrderByDescending(p => p.ContactFirstName);
                         
                 }
+            }
+
+            // Give feedback about the state of the filters
+            if (numberFilters != 0)
+            {
+                // Toggle the Open/Closed state of the collapse depending on if we are filtering
+                ViewData["Filtering"] = "btn-danger";
+                // Show how many filters have been applied
+                ViewData["numberFilters"] = "(" + numberFilters.ToString()
+                    + " Filter" + (numberFilters > 1 ? "s" : "") + " Applied)";
             }
             //Set sort for next time
             ViewData["sortField"] = sortField;

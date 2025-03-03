@@ -22,11 +22,45 @@ namespace NIA_4_CRM.Controllers
             _context = context;
         }
 
-        // GET: Opportunities
-        public async Task<IActionResult> Index()
+       // GET: Opportunities
+        public async Task<IActionResult> Index(string? SearchString, int? OpportunityStatusID)
         {
-            var crmContext = _context.Opportunities.Include(o => o.OpportunityStatus);
-            return View(await crmContext.ToListAsync());
+            // Count the number of filters applied - start by assuming no filters
+            ViewData["Filtering"] = "btn-outline-secondary";
+            int numberFilters = 0;
+            // Then in each "test" for filtering, add to the count of Filters applied
+
+            PopulateDropDownLists(); // Data for Foreign Key Filter DDLs
+
+            // Start with Includes to ensure related entities are loaded
+            var opportunities = _context
+                .Opportunities
+                .Include(o => o.OpportunityStatus)
+                .AsNoTracking();
+
+            // Apply filters based on the provided parameters
+            if (OpportunityStatusID.HasValue)
+            {
+                opportunities = opportunities.Where(o => o.OpportunityStatusID == OpportunityStatusID);
+                numberFilters++;
+            }
+            if (!String.IsNullOrEmpty(SearchString))
+            {
+                opportunities = opportunities.Where(o => o.OpportunityName.ToUpper().Contains(SearchString.ToUpper()));
+                numberFilters++;
+            }
+
+            // Give feedback about the state of the filters
+            if (numberFilters != 0)
+            {
+                // Toggle the Open/Closed state of the collapse depending on if we are filtering
+                ViewData["Filtering"] = "btn-danger";
+                // Show how many filters have been applied
+                ViewData["numberFilters"] = "(" + numberFilters.ToString()
+                    + " Filter" + (numberFilters > 1 ? "s" : "") + " Applied)";
+            }
+
+            return View(await opportunities.ToListAsync());
         }
 
         // GET: Opportunities/Details/5
@@ -221,6 +255,17 @@ namespace NIA_4_CRM.Controllers
             }
         }
 
+        //Added by sandip acharya to create dropdwon list for filter
+        private void PopulateDropDownLists()
+        {
+            // Fetch the list of opportunity statuses from the database
+            var opportunityStatuses = _context.OpportunityStatuses
+                .OrderBy(os => os.Status)
+                .ToList();
+
+            // Add the list to the ViewBag for use in the view
+            ViewBag.OpportunityStatusID = new SelectList(opportunityStatuses, "ID", "Status");
+        }
         private bool OpportunityExists(int id)
         {
             return _context.Opportunities.Any(e => e.ID == id);

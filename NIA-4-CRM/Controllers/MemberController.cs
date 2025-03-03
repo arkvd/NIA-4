@@ -28,9 +28,12 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Member
-        public async Task<IActionResult> Index(string? MemberCity, int? MembershipID, int? page, int? pageSizeID,
+        public async Task<IActionResult> Index(string? MemberCity, string? SearchString, int? MembershipID, int? page, int? pageSizeID,
             string? actionButton, string sortDirection = "asc", string sortField = "Member Name")
         {
+            // Count the number of filters applied - start by assuming no filters
+            ViewData["Filtering"] = "btn-outline-secondary";
+            int numberFilters = 0;
             //List of sort options.
             //NOTE: make sure this array has matching values to the column headings
             string[] sortOptions = new[] { "Member Name", "Join Date", "City"};
@@ -51,10 +54,17 @@ namespace NIA_4_CRM.Controllers
             if (!string.IsNullOrEmpty(MemberCity))
             {
                 members = members.Where(m => m.MemberCity == MemberCity);
+                numberFilters++;
             }
             if (MembershipID.HasValue)
             {
                 members = members.Where(m => m.MemberMemberships.Any(mm => mm.MembershipID == MembershipID));
+                numberFilters++;
+            }
+            if (!String.IsNullOrEmpty(SearchString))
+            {
+                members = members.Where(o => o.MemberName.ToUpper().Contains(SearchString.ToUpper()));
+                numberFilters++;
             }
             //Before we sort, see if we have called for a change of filtering or sorting
             if (!String.IsNullOrEmpty(actionButton)) //Form Submitted!
@@ -116,6 +126,8 @@ namespace NIA_4_CRM.Controllers
                       
                 }
             }
+
+           
             //Set sort for next time
             ViewData["sortField"] = sortField;
             ViewData["sortDirection"] = sortDirection;
@@ -124,6 +136,15 @@ namespace NIA_4_CRM.Controllers
             ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
             var pagedData = await PaginatedList<Member>.CreateAsync(members.AsNoTracking(), page ?? 1, pageSize);
 
+            // Give feedback about the state of the filters
+            if (numberFilters != 0)
+            {
+                // Toggle the Open/Closed state of the collapse depending on if we are filtering
+                ViewData["Filtering"] = "btn-danger";
+                // Show how many filters have been applied
+                ViewData["numberFilters"] = "(" + numberFilters.ToString()
+                    + " Filter" + (numberFilters > 1 ? "s" : "") + " Applied)";
+            }
             return View(pagedData);
         }
 
