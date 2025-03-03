@@ -152,3 +152,44 @@ body {
 h3 {
     color: #ad1414
 }
+
+
+
+
+.dropdown-menu .dropdown-item {
+    position: relative;
+    transition: all 0.3s ease-in-out;
+}
+
+    .dropdown-menu .dropdown-item:hover {
+        color: #ad1414;
+    }
+
+    .dropdown-menu .dropdown-item::after {
+        position: absolute;
+        left: 10px;
+        bottom: 2px;
+        width: 0%;
+        height: 2px;
+        background-color: #ad1414;
+        transition: width 0.3s ease-in-out;
+    }
+
+
+.nav-item.dropdown > a i {
+    font-size: 14px; /* Adjust size of the arrow */
+    margin-left: 5px; /* Add spacing between text and arrow */
+    transition: transform 0.3s ease-in-out;
+}
+
+#icon {
+    border-block-color: #AD1414;
+    color: #AD1414;
+    transition: border-color 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+    #icon:hover {
+        border-color: #333;
+        background-color: transparent;
+        color: #333;
+    }

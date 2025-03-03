@@ -1,21 +1,24 @@
-﻿
-@{
+﻿@{
     ViewData["Title"] = "Home";
 }
 
 <div class="container mt-5">
-
     <div class="row justify-content-center">
-        <!-- Card 1: Active Businesses -->
+
+        <!-- Card 1: Total Members -->
         <div class="col-md-4 mb-4">
             <div class="card shadow-sm text-center custom-card">
                 <div class="card-body d-flex flex-column justify-content-center align-items-center">
                     <img src="/images/activeBusiness.png" class="card-img-top custom-card-img my-3" alt="Active Businesses">
-                    <h5 class="card-title fw-bold">Total Members</h5>
+                    <h5 class="card-title fw-bold text-dark">Total Members</h5>
                     <p class="text-muted">Currently managing members</p>
                     <div class="d-flex justify-content-center align-items-center">
                         <span class="text-dark fw-bold fs-4">@ViewBag.BusinessCount Total</span>
                     </div>
+                    <!-- Button to View Total Members -->
+                    <a asp-controller="Member" asp-action="Index" id="new" class="btn btn-danger mt-3">
+                        View Members
+                    </a>
                 </div>
             </div>
         </div>
@@ -25,11 +28,15 @@
             <div class="card shadow-sm text-center custom-card">
                 <div class="card-body d-flex flex-column justify-content-center align-items-center">
                     <img src="/images/active Opportunity.png" class="card-img-top custom-card-img my-3" alt="Active Opportunities">
-                    <h5 class="card-title fw-bold">Opportunities</h5>
+                    <h5 class="card-title fw-bold text-dark">Opportunities</h5>
                     <p class="text-muted">Explore growth opportunities</p>
                     <div class="d-flex justify-content-center align-items-center">
                         <span class="text-dark fw-bold fs-4">@ViewBag.OpportunitiesCount Total</span>
                     </div>
+                    <!-- Button to View Total Opportunities -->
+                    <a asp-controller="Opportunities" asp-action="Index" id="new" class="btn btn-danger mt-3">
+                        View Opportunities
+                    </a>
                 </div>
             </div>
         </div>
@@ -39,14 +46,18 @@
             <div class="card shadow-sm text-center custom-card">
                 <div class="card-body d-flex flex-column justify-content-center align-items-center">
                     <img src="/images/cancellation.png" class="card-img-top custom-card-img my-3" alt="Cancellations">
-                    <h5 class="card-title fw-bold">Cancellations</h5>
-                    <p class="text-muted">Stay updated on recent cancellations</p>
+                    <h5 class="card-title fw-bold text-dark">Archive Members</h5>
+                    <p class="text-muted">Check Archive Members</p>
                     <div class="d-flex justify-content-center align-items-center">
                         <span class="text-dark fw-bold fs-4">@ViewBag.CancellationsCount Total</span>
                     </div>
+                    <!-- Button to View Cancellations -->
+                    <a asp-controller="Member" asp-action="Archived" id="new" class="btn btn-danger mt-3">
+                        View Archive Members
+                    </a>
                 </div>
             </div>
         </div>
-    </div>
 
+    </div>
 </div>

@@ -9,17 +9,6 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
         <h2 class="mb-3 mb-md-0">Contact List</h2> <!-- Adjusts margin for smaller screens -->
 
-
-@*         <a asp-action="Create" class="btn p-2 custom-btn-color d-flex align-items-center">
-            <i class="bi bi-plus fs-4"></i><span class="ms-2">Create New Contact</span>
-
-        </a> *@
-
-       
-        <a asp-controller="Contact" asp-action="Download" class="btn p-2 custom-btn-color d-flex align-items-center">
-            <i class="bi bi-download fs-4"></i><span class="ms-1">Download Contacts </span>
-        </a>
-
         <a asp-action="Create" id="new" class="btn p-2 custom-btn-color d-flex align-items-center">
             <i class="bi bi-plus fs-4"></i><span class="ms-2">Craete New Contact</span>
         </a>
@@ -48,81 +37,81 @@
                 </div>
             </div>
         </div>
-  
-    @* Filter Ends *@
 
-    <!-- Responsive table wrapper -->
-    <div class="table-responsive">
-        <table class="table table-striped table-hover align-middle">
-            <thead>
-                <tr>
-                    <th><input type="submit" name="actionButton" value="First Name" class="btn btn-link" /></th>
-                    <th><input type="submit" name="actionButton" value="Last Name" class="btn btn-link" /></th>
-                    <th><input type="submit" value="Phone Number" class="btn btn-toolbar" /></th>
-                    <th><input type="submit" value="Email Adderss" class="btn btn-toolbar" /></th>
-                    <th><input type="submit" name="actionButton" value="Department" class="btn btn-link" /></th>
-                    <th><input type="submit" value="Email Type" class="btn btn-toolbar" /></th>
-                    <th><input type="submit" value="Member" class="btn btn-toolbar" /></th>
-                    <th><input type="submit" value="Actions" class="btn btn-toolbar" /></th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach (var item in Model)
-                {
+        @* Filter Ends *@
+
+        <!-- Responsive table wrapper -->
+        <div class="table-responsive">
+            <table class="table table-striped table-hover align-middle">
+                <thead>
                     <tr>
-                        <td>@Html.DisplayFor(modelItem => item.ContactFirstName)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ContactLastName)</td>
-                        <td>
-                            <a href="tel:@item.PhoneFormatted">@item.PhoneFormatted</a>
-                        </td>
-                        <td>
-                            <a href="mailto:@item.ContactEmail">@item.ContactEmail</a>
-                        </td>
-                        <td>@Html.DisplayFor(modelItem => item.ContactDepartment)</td>
-                        <td>@Html.DisplayFor(modelItem => item.ContactEmailType.ContactEmailTypeName)</td>
-                        <td>
+                        <th><input type="submit" name="actionButton" value="First Name" class="btn btn-link" /></th>
+                        <th><input type="submit" name="actionButton" value="Last Name" class="btn btn-link" /></th>
+                        <th><input type="submit" value="Phone Number" class="btn btn-toolbar" /></th>
+                        <th><input type="submit" value="Email Adderss" class="btn btn-toolbar" /></th>
+                        <th><input type="submit" name="actionButton" value="Department" class="btn btn-link" /></th>
+                        <th><input type="submit" value="Email Type" class="btn btn-toolbar" /></th>
+                        <th><input type="submit" value="Member" class="btn btn-toolbar" /></th>
+                        <th><input type="submit" value="Actions" class="btn btn-toolbar" /></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.ContactFirstName)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ContactLastName)</td>
+                            <td>
+                                <a href="tel:@item.PhoneFormatted">@item.PhoneFormatted</a>
+                            </td>
+                            <td>
+                                <a href="mailto:@item.ContactEmail">@item.ContactEmail</a>
+                            </td>
+                            <td>@Html.DisplayFor(modelItem => item.ContactDepartment)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ContactEmailType.ContactEmailTypeName)</td>
+                            <td>
                                 <div class="d-flex align-items-center gap-2">
-                                @{
-                                    int specCount = item.MemberContacts.Count;
-                                    if (specCount > 0)
-                                    {
-                                        string firstSpec = item.MemberContacts.FirstOrDefault().Member.MemberName;
-                                        if (specCount > 1)
+                                    @{
+                                        int specCount = item.MemberContacts.Count;
+                                        if (specCount > 0)
                                         {
-                                            string specList = "";
-                                            var s = item.MemberContacts.ToList();
-                                            for (int i = 1; i < specCount; i++)
+                                            string firstSpec = item.MemberContacts.FirstOrDefault().Member.MemberName;
+                                            if (specCount > 1)
                                             {
-                                                specList += s[i].Member.MemberName + " <br />";
+                                                string specList = "";
+                                                var s = item.MemberContacts.ToList();
+                                                for (int i = 1; i < specCount; i++)
+                                                {
+                                                    specList += s[i].Member.MemberName + " <br />";
+                                                }
+                                                <a class="small" role="button" data-bs-toggle="collapse" href="#collapseSpecalty@(item.ID)"
+                                                   aria-expanded="false" aria-controls="collapseSpecalty@(item.ID)">
+                                                    @firstSpec <span class="badge bg-info d-inline-flex align-items-center">@specCount</span>
+                                                </a>
+                                                <div class="collapse small" id="collapseSpecalty@(item.ID)">
+                                                    @Html.Raw(specList)
+                                                </div>
                                             }
-                                            <a class="small" role="button" data-bs-toggle="collapse" href="#collapseSpecalty@(item.ID)"
-                                               aria-expanded="false" aria-controls="collapseSpecalty@(item.ID)">
-                                                @firstSpec <span class="badge bg-info d-inline-flex align-items-center">@specCount</span>
-                                            </a>
-                                            <div class="collapse small" id="collapseSpecalty@(item.ID)">
-                                                @Html.Raw(specList)
-                                            </div>
-                                        }
-                                        else
-                                        {
-                                            @firstSpec
+                                            else
+                                            {
+                                                @firstSpec
+                                            }
                                         }
                                     }
-                                }
-                            </div>
-                        <td>
-                            
-                            @* <a asp-action="Details" asp-route-id="@item.ID">Details</a> | *@
+                                </div>
+                            <td>
+
+                                    @* <a asp-action="Details" asp-route-id="@item.ID">Details</a> | *@
                                 <div class="text-end" style="white-space: nowrap;">
                                     <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
                                     <a asp-action="Delete" asp-route-id="@item.ID">Archive</a>
                                 </div>
-                        </td> 
-                    </tr>
-                }
-            </tbody>
-        </table>
-    </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
         <partial name="_PagingNavBar" />
     </form>
 </div>

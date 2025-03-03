@@ -63,13 +63,13 @@
                             }
                         </td>
                         <td class="text-center">
-                            <a asp-action="Details" asp-route-id="@item.ID" class="btn btn-info btn-sm">
+                            <a asp-action="Details" asp-route-id="@item.ID" id="icon" class="btn btn-outline-danger btn-sm border-2">
                                 <i class="bi bi-eye"></i> Details
                             </a>
-                            <a asp-action="Edit" asp-route-id="@item.ID" class="btn btn-warning btn-sm">
+                            <a asp-action="Edit" asp-route-id="@item.ID" id="icon" class="btn btn-outline-danger btn-sm border-2">
                                 <i class="bi bi-pencil"></i> Edit
                             </a>
-                            <a asp-action="Recover" asp-route-id="@item.ID" class="btn btn-success btn-sm">
+                            <a asp-action="Recover" asp-route-id="@item.ID" id="icon" class="btn btn-outline-danger btn-sm border-2">
                                 <i class="bi bi-arrow-counterclockwise"></i> Recover
                             </a>
                         </td>
@@ -81,7 +81,7 @@
 
     <!-- Back to Members List Button -->
     <div class="text-center mt-4">
-        <a asp-action="Index" class="btn btn-outline-dark">
+        <a asp-action="Index" id="new" class="btn btn-outline-danger border-2">
             <i class="bi bi-arrow-left"></i> Back to Members
         </a>
     </div>
