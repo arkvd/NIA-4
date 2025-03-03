@@ -23,8 +23,13 @@ namespace NIA_4_CRM.Controllers
         }
 
        // GET: Opportunities
-        public async Task<IActionResult> Index(string? SearchString, int? OpportunityStatusID)
+        public async Task<IActionResult> Index(string? SearchString, int? OpportunityStatusID,
+            string? actionButton, string sortDirection = "asc", string sortField = "Name")
+
         {
+            //List of sort options.
+            //NOTE: make sure this array has matching values to the column headings
+            string[] sortOptions = new[] { "Name", "Status"};
             // Count the number of filters applied - start by assuming no filters
             ViewData["Filtering"] = "btn-outline-secondary";
             int numberFilters = 0;
@@ -59,6 +64,56 @@ namespace NIA_4_CRM.Controllers
                 ViewData["numberFilters"] = "(" + numberFilters.ToString()
                     + " Filter" + (numberFilters > 1 ? "s" : "") + " Applied)";
             }
+            //Before we sort, see if we have called for a change of filtering or sorting
+            if (!String.IsNullOrEmpty(actionButton)) //Form Submitted!
+            {
+                if (sortOptions.Contains(actionButton))//Change of sort is requested
+                {
+                    if (actionButton == sortField) //Reverse order on same field
+                    {
+                        sortDirection = sortDirection == "asc" ? "desc" : "asc";
+                    }
+                    sortField = actionButton;//Sort by the button clicked
+                }
+            }
+
+
+            //Now we know which field and direction to sort by
+            if (sortField == "Status")
+            {
+                if (sortDirection == "asc")
+                {
+                   opportunities=opportunities
+                        .OrderByDescending(p => p.OpportunityStatus);
+                }
+                else
+                {
+                    opportunities = opportunities
+                        .OrderBy(p => p.OpportunityStatus);
+                }
+            }
+            else 
+            {
+                if (sortDirection == "asc")
+                {
+                    opportunities = opportunities
+                        .OrderBy(p => p.OpportunityName)
+                       .ThenBy(p => p.OpportunityStatus);
+                }
+
+                else
+                {
+                    opportunities = opportunities
+                       .OrderByDescending(p => p.OpportunityName)
+                    .ThenBy(p => p.OpportunityStatus);
+
+                }
+            }
+           
+            //Set sort for next time
+            ViewData["sortField"] = sortField;
+            ViewData["sortDirection"] = sortDirection;
+
 
             return View(await opportunities.ToListAsync());
         }
