@@ -96,6 +96,10 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTWVtYmVyXFJlY292ZXIuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[F:/Fourth Term/Community Sponsored Project/Prototype 2/NIA-4-CRM/Views/Opportunities/Archived.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3Bwb3J0dW5pdGllc1xBcmNoaXZlZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
 [F:/Fourth Term/Community Sponsored Project/Prototype 2/NIA-4-CRM/Views/Opportunities/Create.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3Bwb3J0dW5pdGllc1xDcmVhdGUuY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
@@ -114,6 +118,10 @@ build_metadata.AdditionalFiles.CssScope =
 
 [F:/Fourth Term/Community Sponsored Project/Prototype 2/NIA-4-CRM/Views/Opportunities/Index.cshtml]
 build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3Bwb3J0dW5pdGllc1xJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[F:/Fourth Term/Community Sponsored Project/Prototype 2/NIA-4-CRM/Views/Opportunities/Recover.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3Bwb3J0dW5pdGllc1xSZWNvdmVyLmNzaHRtbA==
 build_metadata.AdditionalFiles.CssScope = 
 
 [F:/Fourth Term/Community Sponsored Project/Prototype 2/NIA-4-CRM/Views/Shared/Error.cshtml]

@@ -33,8 +33,8 @@ namespace NIA_4_CRM.Controllers
             PopulateDropDownLists(); // Data for Foreign Key Filter DDLs
 
             // Start with Includes to ensure related entities are loaded
-            var opportunities = _context
-                .Opportunities
+            var opportunities = _context.Opportunities
+                . Where(c => !c.IsArchived)
                 .Include(o => o.OpportunityStatus)
                 .AsNoTracking();
 
@@ -186,10 +186,64 @@ namespace NIA_4_CRM.Controllers
             var opportunity = await _context.Opportunities.FindAsync(id);
             if (opportunity != null)
             {
-                _context.Opportunities.Remove(opportunity);
+                opportunity.IsArchived = true;
+                _context.Opportunities.Update(opportunity);
             }
 
             await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(Index));
+        }
+
+        //Created by Sandip Acharya
+        // GET: Opportunities/Archived
+        public async Task<IActionResult> Archived()
+        {
+            var archivedOpportunitie = await _context.Opportunities
+                .Where(c => c.IsArchived)
+                .Include(c => c.OpportunityStatus)
+                .ToListAsync();
+            return View(archivedOpportunitie);
+        }
+
+        //Created by Sandip Acharya
+        //Recover
+        // GET: Opportunities/Recover/5
+        public async Task<IActionResult> Recover(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var opportunitie = await _context.Opportunities
+                .Include(c => c.OpportunityStatus)
+                .FirstOrDefaultAsync(m => m.ID == id);
+            if (opportunitie == null)
+            {
+                return NotFound();
+            }
+
+            return View(opportunitie);
+        }
+
+        //Created by Sandip Acharya
+        //Recover Opportunities
+        // POST: Opportunitie/Recover/5 
+        [HttpPost, ActionName("Recover")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> RecoverConfirmed(int id)
+        {
+            var opportunitie = await _context.Opportunities.FindAsync(id);
+            if (opportunitie == null)
+            {
+                return NotFound();
+            }
+
+            opportunitie.IsArchived = false;
+            _context.Opportunities.Update(opportunitie);
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Opportunities successfully recovered.";
             return RedirectToAction(nameof(Index));
         }
 

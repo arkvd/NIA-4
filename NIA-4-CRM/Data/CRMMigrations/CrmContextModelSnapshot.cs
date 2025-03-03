@@ -237,6 +237,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("IsArchived")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("OpportunityEmail")
                         .HasColumnType("TEXT");
 

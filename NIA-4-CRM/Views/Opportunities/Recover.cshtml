@@ -1,0 +1,51 @@
+﻿@model NIA_4_CRM.Models.Opportunity
+
+@{
+    ViewData["Title"] = "Recover Opportunity";
+}
+
+<h2>Recover Opportunity</h2>
+
+<h3>Are you sure you want to recover this opportunity?</h3>
+<div>
+    <h4>Opportunity Details</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.OpportunityName)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.OpportunityName)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.OpportunityEmail)
+        </dt>
+        <dd class="col-sm-10">
+            <a href="mailto:@Model.OpportunityEmail">@Model.OpportunityEmail</a>
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.OpportunityPhone)
+        </dt>
+        <dd class="col-sm-10">
+            <a href="tel:@Model.OpportunityPhone">@Model.OpportunityPhone</a>
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.OpportunityNote)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.OpportunityNote)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.OpportunityStatus)
+        </dt>
+        <dd class="col-sm-10">
+            <span class="badge bg-info">@Html.DisplayFor(model => model.OpportunityStatus.Status)</span>
+        </dd>
+    </dl>
+
+    <form asp-action="Recover" method="post">
+        <input type="hidden" asp-for="ID" />
+        <button type="submit" class="btn btn-success">Confirm Recovery</button>
+        <a asp-action="Archived" class="btn btn-secondary">Back to List</a>
+    </form>
+</div>

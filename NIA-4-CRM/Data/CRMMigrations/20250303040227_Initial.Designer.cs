@@ -11,7 +11,7 @@ using NIA_4_CRM.Data;
 namespace NIA_4_CRM.Data.CRMMigrations
 {
     [DbContext(typeof(CrmContext))]
-    [Migration("20250303012640_Initial")]
+    [Migration("20250303040227_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -238,6 +238,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("IsArchived")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("OpportunityEmail")

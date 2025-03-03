@@ -3,32 +3,40 @@
   "WorkspaceRootPath": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\views\\opportunities\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\opportunities\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\views\\opportunities\\archived.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\opportunities\\archived.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\views\\contact\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\contact\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\views\\member\\archived.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\member\\archived.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\controllers\\contactcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\controllers\\contactcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\controllers\\membercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\controllers\\membercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Data\\CRMMigrations\\20250303040227_Initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:NIA-4-CRM\\Data\\CRMMigrations\\20250303040227_Initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Data\\Migrations\\20250303040215_Initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:NIA-4-CRM\\Data\\Migrations\\20250303040215_Initial.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\data\\textfile.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\data\\textfile.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\views\\contact\\archived.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\contact\\archived.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\controllers\\opportunitiescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\controllers\\opportunitiescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\views\\member\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\member\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\data\\textfile.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\data\\textfile.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|f:\\fourth term\\community sponsored project\\prototype 2\\nia-4-crm\\controllers\\membercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\controllers\\membercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,7 +46,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 19,
+          "SelectedChildIndex": 18,
           "Children": [
             {
               "$type": "Bookmark",
@@ -55,10 +63,6 @@
             {
               "$type": "Bookmark",
               "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
             },
             {
               "$type": "Bookmark",
@@ -98,93 +102,120 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "MemberController.cs",
-              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Controllers\\MemberController.cs",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Controllers\\MemberController.cs",
-              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Controllers\\MemberController.cs",
-              "RelativeToolTip": "NIA-4-CRM\\Controllers\\MemberController.cs",
-              "ViewState": "AgIAADkAAAAAAAAAAAAowEMAAAANAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-03T02:40:24.021Z",
+              "DocumentIndex": 1,
+              "Title": "Archived.cshtml",
+              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Member\\Archived.cshtml",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Member\\Archived.cshtml",
+              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Member\\Archived.cshtml",
+              "RelativeToolTip": "NIA-4-CRM\\Views\\Member\\Archived.cshtml",
+              "ViewState": "AgIAAEYAAAAAAAAAAAAqwFgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-03T04:05:02.582Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 2,
-              "Title": "ContactController.cs",
-              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Controllers\\ContactController.cs",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Controllers\\ContactController.cs",
-              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Controllers\\ContactController.cs",
-              "RelativeToolTip": "NIA-4-CRM\\Controllers\\ContactController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAABAAAAAAAAAA==",
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "NIA-4-CRM\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAD8AAAAAAAAAAAAAAEgAAABaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-03T04:03:10.281Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "20250303040227_Initial.cs",
+              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Data\\CRMMigrations\\20250303040227_Initial.cs",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Data\\CRMMigrations\\20250303040227_Initial.cs",
+              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Data\\CRMMigrations\\20250303040227_Initial.cs",
+              "RelativeToolTip": "NIA-4-CRM\\Data\\CRMMigrations\\20250303040227_Initial.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-03T01:22:31.802Z",
+              "WhenOpened": "2025-03-03T04:02:28.241Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "OpportunitiesController.cs",
-              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Controllers\\OpportunitiesController.cs",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Controllers\\OpportunitiesController.cs",
-              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Controllers\\OpportunitiesController.cs",
-              "RelativeToolTip": "NIA-4-CRM\\Controllers\\OpportunitiesController.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAAABkAAABEAAAAAAAAAA==",
+              "Title": "20250303040215_Initial.cs",
+              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Data\\Migrations\\20250303040215_Initial.cs",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Data\\Migrations\\20250303040215_Initial.cs",
+              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Data\\Migrations\\20250303040215_Initial.cs",
+              "RelativeToolTip": "NIA-4-CRM\\Data\\Migrations\\20250303040215_Initial.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-03T01:16:18.07Z",
+              "WhenOpened": "2025-03-03T04:02:15.649Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 5,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Member\\Index.cshtml",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Member\\Index.cshtml",
-              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Member\\Index.cshtml",
-              "RelativeToolTip": "NIA-4-CRM\\Views\\Member\\Index.cshtml",
-              "ViewState": "AgIAACoAAAAAAAAAAAAAAC8AAAAmAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-03-03T02:38:43.734Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Contact\\Index.cshtml",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Contact\\Index.cshtml",
-              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Contact\\Index.cshtml",
-              "RelativeToolTip": "NIA-4-CRM\\Views\\Contact\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-03-03T02:16:57.807Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Opportunities\\Index.cshtml",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Opportunities\\Index.cshtml",
-              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Opportunities\\Index.cshtml*",
-              "RelativeToolTip": "NIA-4-CRM\\Views\\Opportunities\\Index.cshtml*",
-              "ViewState": "AgIAAA4AAAAAAAAAAADwvxcAAAAxAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-03-03T02:16:51.407Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
               "Title": "TextFile.txt",
               "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Data\\TextFile.txt",
               "RelativeDocumentMoniker": "NIA-4-CRM\\Data\\TextFile.txt",
               "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Data\\TextFile.txt",
               "RelativeToolTip": "NIA-4-CRM\\Data\\TextFile.txt",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
-              "WhenOpened": "2025-03-03T01:26:12.172Z"
+              "WhenOpened": "2025-03-03T04:02:00.622Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Archived.cshtml",
+              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Opportunities\\Archived.cshtml",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Opportunities\\Archived.cshtml",
+              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Opportunities\\Archived.cshtml*",
+              "RelativeToolTip": "NIA-4-CRM\\Views\\Opportunities\\Archived.cshtml*",
+              "ViewState": "AgIAACMAAAAAAAAAAAAqwDUAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-03T04:00:21.563Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Archived.cshtml",
+              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Contact\\Archived.cshtml",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Contact\\Archived.cshtml",
+              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Views\\Contact\\Archived.cshtml",
+              "RelativeToolTip": "NIA-4-CRM\\Views\\Contact\\Archived.cshtml",
+              "ViewState": "AgIAACUAAAAAAAAAAAAgwDgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-03-03T03:59:15.158Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "MemberController.cs",
+              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Controllers\\MemberController.cs",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Controllers\\MemberController.cs",
+              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Controllers\\MemberController.cs",
+              "RelativeToolTip": "NIA-4-CRM\\Controllers\\MemberController.cs",
+              "ViewState": "AgIAACQAAAAAAAAAAAAowDAAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-03T03:56:55.993Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "OpportunitiesController.cs",
+              "DocumentMoniker": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Controllers\\OpportunitiesController.cs",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Controllers\\OpportunitiesController.cs",
+              "ToolTip": "F:\\Fourth Term\\Community Sponsored Project\\Prototype 2\\NIA-4-CRM\\Controllers\\OpportunitiesController.cs",
+              "RelativeToolTip": "NIA-4-CRM\\Controllers\\OpportunitiesController.cs",
+              "ViewState": "AgIAAOMAAAAAAAAAAAAswNwAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-03T03:55:34.918Z",
+              "EditorCaption": ""
             }
           ]
         }

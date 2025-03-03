@@ -21,6 +21,10 @@ namespace NIA_4_CRM.Models
 
         [Display(Name = "Opportunity Status")]
         public int OpportunityStatusID { get; set; }
+
+        [Display(Name = "Archived")]
+        public bool IsArchived { get; set; } = false;
+
         public OpportunityStatus? OpportunityStatus { get; set; }
     }
 }

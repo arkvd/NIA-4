@@ -169,7 +169,8 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     OpportunityEmail = table.Column<string>(type: "TEXT", nullable: true),
                     OpportunityPhone = table.Column<string>(type: "TEXT", nullable: true),
                     OpportunityNote = table.Column<string>(type: "TEXT", nullable: true),
-                    OpportunityStatusID = table.Column<int>(type: "INTEGER", nullable: false)
+                    OpportunityStatusID = table.Column<int>(type: "INTEGER", nullable: false),
+                    IsArchived = table.Column<bool>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
