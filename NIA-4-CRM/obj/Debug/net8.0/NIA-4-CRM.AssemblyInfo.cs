@@ -16,7 +16,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("NIA-4-CRM")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+edc442a30e5424fc5efc752a1fd6dad8bda8d29a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+18ef0a15b47827a1e23a3c0cbc143edd1ca10172")]
 [assembly: System.Reflection.AssemblyProductAttribute("NIA-4-CRM")]
 [assembly: System.Reflection.AssemblyTitleAttribute("NIA-4-CRM")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

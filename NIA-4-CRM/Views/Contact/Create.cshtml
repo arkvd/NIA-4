@@ -41,7 +41,9 @@
                         </div>
                         <div class="form-group mb-3">
                             <label asp-for="ContactDepartment" class="fw-semibold"></label>
-                            <input asp-for="ContactDepartment" class="form-control" />
+                            <select asp-for="ContactDepartment" class="form-control" asp-items="@(ViewData["Departments"] as SelectList)">
+                                <option value="">Select Department</option> <!-- Optional default option -->
+                            </select>
                             <span asp-validation-for="ContactDepartment" class="text-danger"></span>
                         </div>
                         <div class="form-group mb-3">

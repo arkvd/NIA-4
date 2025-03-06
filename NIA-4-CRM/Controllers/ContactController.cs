@@ -170,6 +170,12 @@ namespace NIA_4_CRM.Controllers
         // GET: Contact/Create
         public IActionResult Create()
         {
+            // Populate the department list (example with predefined departments)
+            var departments = new[] { "HR", "Sales", "IT", "Finance", "Marketing", "Operations", "Customer Support" };
+            ViewData["Departments"] = new SelectList(departments);
+
+
+
             ViewData["ContactEmailTypeID"] = new SelectList(_context.ContactEmailTypes, "ID", "ContactEmailTypeName");
             return View();
         }
@@ -204,6 +210,12 @@ namespace NIA_4_CRM.Controllers
                 }
             }
 
+            // Populate the department list (example with predefined departments)
+            var departments = new[] { "HR", "Sales", "IT", "Finance", "Marketing", "Operations", "Customer Support" };
+            ViewData["Departments"] = new SelectList(departments);
+
+
+
             ViewData["ContactEmailTypeID"] = new SelectList(_context.ContactEmailTypes, "ID", "ContactEmailTypeName", contact.ContactEmailTypeID);
             return View(contact);
         }
@@ -221,6 +233,11 @@ namespace NIA_4_CRM.Controllers
             {
                 return NotFound();
             }
+
+            // Re-populate the department list for the dropdown
+            var departments = new[] {"HR", "Sales", "IT", "Finance", "Marketing", "Operations", "Customer Support" };
+            ViewData["Departments"] = new SelectList(departments, contact.ContactDepartment);
+
             ViewData["ContactEmailTypeID"] = new SelectList(_context.ContactEmailTypes, "ID", "ContactEmailTypeName", contact.ContactEmailTypeID);
             return View(contact);
         }
@@ -274,6 +291,10 @@ namespace NIA_4_CRM.Controllers
                     }
                 }
             }
+
+            // Re-populate the department list for the dropdown
+            var departments = new[] {"HR", "Sales", "IT", "Finance", "Marketing", "Operations", "Customer Support" };
+            ViewData["Departments"] = new SelectList(departments, contactToUpdate.ContactDepartment);
 
 
             ViewData["ContactEmailTypeID"] = new SelectList(_context.ContactEmailTypes, "ID", "ContactEmailTypeName", contactToUpdate.ContactEmailTypeID);
