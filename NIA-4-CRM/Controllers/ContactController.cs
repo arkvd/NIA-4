@@ -187,6 +187,7 @@ namespace NIA_4_CRM.Controllers
                 {
                     _context.Add(contact);
                     await _context.SaveChangesAsync();
+                    TempData["SuccessMessage"] = "Contact successfully created!";
                     return RedirectToAction(nameof(Index));
                 }
             }
@@ -246,6 +247,7 @@ namespace NIA_4_CRM.Controllers
                 try
                 {
                     await _context.SaveChangesAsync();
+                    TempData["SuccessMessage"] = "Contact successfully updated!";
                     return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)

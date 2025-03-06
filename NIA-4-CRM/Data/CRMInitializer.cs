@@ -242,16 +242,16 @@ namespace NIA_4_CRM.Data
                     if (!context.Contacts.Any())
                     {
                         context.Contacts.AddRange(
-                            new Contact { ID = 1, ContactFirstName = "John", ContactLastName = "Doe", ContactPhone = "1234567890", ContactEmail = "john@example.com", ContactDepartment = "Sales", ContactEmailTypeID = 1 },
-                            new Contact { ID = 2, ContactFirstName = "Jane", ContactLastName = "Smith", ContactPhone = "9876543210", ContactEmail = "jane@example.com", ContactDepartment = "Marketing", ContactEmailTypeID = 2 },
-                            new Contact { ID = 3, ContactFirstName = "Alice", ContactLastName = "Brown", ContactPhone = "5551234567", ContactEmail = "alice@example.com", ContactDepartment = "IT", ContactEmailTypeID = 3 },
-                            new Contact { ID = 4, ContactFirstName = "Bob", ContactLastName = "White", ContactPhone = "7778889999", ContactEmail = "bob@example.com", ContactDepartment = "HR", ContactEmailTypeID = 2 },
-                            new Contact { ID = 5, ContactFirstName = "Eve", ContactLastName = "Davis", ContactPhone = "2223334444", ContactEmail = "eve@example.com", ContactDepartment = "Finance", ContactEmailTypeID = 3 },
-                            new Contact { ID = 6, ContactFirstName = "Emma", ContactLastName = "Garcia", ContactPhone = "5556667777", ContactEmail = "emma.garcia@example.com", ContactDepartment = "HR", ContactEmailTypeID = 2 },
-                            new Contact { ID = 7, ContactFirstName = "Lucas", ContactLastName = "Martinez", ContactPhone = "8887776666", ContactEmail = "lucas.martinez@example.com", ContactDepartment = "Operations", ContactEmailTypeID = 3 },
-                            new Contact { ID = 8, ContactFirstName = "Sophia", ContactLastName = "Rodriguez", ContactPhone = "4445556666", ContactEmail = "sophia.rodriguez@example.com", ContactDepartment = "Finance", ContactEmailTypeID = 1 },
-                            new Contact { ID = 9, ContactFirstName = "David", ContactLastName = "Hernandez", ContactPhone = "7776665555", ContactEmail = "david.hernandez@example.com", ContactDepartment = "IT", ContactEmailTypeID = 2 },
-                            new Contact { ID = 10, ContactFirstName = "Mia", ContactLastName = "Lopez", ContactPhone = "9998887777", ContactEmail = "mia.lopez@example.com", ContactDepartment = "Customer Support", ContactEmailTypeID = 3 }
+                            new Contact { ID = 1, ContactFirstName = "John", ContactLastName = "Doe", ContactPhone = "1234567890", ContactEmail = "john@email.com", ContactDepartment = "Sales", ContactEmailTypeID = 1 },
+                            new Contact { ID = 2, ContactFirstName = "Jane", ContactLastName = "Smith", ContactPhone = "9876543210", ContactEmail = "jane@email.com", ContactDepartment = "Marketing", ContactEmailTypeID = 2 },
+                            new Contact { ID = 3, ContactFirstName = "Alice", ContactLastName = "Brown", ContactPhone = "5551234567", ContactEmail = "alice@email.com", ContactDepartment = "IT", ContactEmailTypeID = 3 },
+                            new Contact { ID = 4, ContactFirstName = "Bob", ContactLastName = "White", ContactPhone = "7778889999", ContactEmail = "bob@email.com", ContactDepartment = "HR", ContactEmailTypeID = 2 },
+                            new Contact { ID = 5, ContactFirstName = "Eve", ContactLastName = "Davis", ContactPhone = "2223334444", ContactEmail = "eve@email.com", ContactDepartment = "Finance", ContactEmailTypeID = 3 },
+                            new Contact { ID = 6, ContactFirstName = "Emma", ContactLastName = "Garcia", ContactPhone = "5556667777", ContactEmail = "emma.garcia@email.com", ContactDepartment = "HR", ContactEmailTypeID = 2 },
+                            new Contact { ID = 7, ContactFirstName = "Lucas", ContactLastName = "Martinez", ContactPhone = "8887776666", ContactEmail = "lucas.martinez@email.com", ContactDepartment = "Operations", ContactEmailTypeID = 3 },
+                            new Contact { ID = 8, ContactFirstName = "Sophia", ContactLastName = "Rodriguez", ContactPhone = "4445556666", ContactEmail = "sophia.rodriguez@email.com", ContactDepartment = "Finance", ContactEmailTypeID = 1 },
+                            new Contact { ID = 9, ContactFirstName = "David", ContactLastName = "Hernandez", ContactPhone = "7776665555", ContactEmail = "david.hernandez@email.com", ContactDepartment = "IT", ContactEmailTypeID = 2 },
+                            new Contact { ID = 10, ContactFirstName = "Mia", ContactLastName = "Lopez", ContactPhone = "9998887777", ContactEmail = "mia.lopez@email.com", ContactDepartment = "Customer Support", ContactEmailTypeID = 3 }
                         );
                         context.SaveChanges();
                     }
@@ -292,36 +292,32 @@ namespace NIA_4_CRM.Data
                         context.SaveChanges();
                     }
 
-                    // Seed data for NAICS Code
-                    if (!context.NAICSCodes.Any())
-                    {
-                        context.NAICSCodes.AddRange(
-                            new NAICSCode { NAICSCodeName = "511210", NAICSIndustry = "Software Publishers" },
-                            new NAICSCode { NAICSCodeName = "621111", NAICSIndustry = "Offices of Physicians (except Mental Health Specialists)" },
-                            new NAICSCode { NAICSCodeName = "334310", NAICSIndustry = "Audio and Video Equipment Manufacturing" },
-                            new NAICSCode { NAICSCodeName = "522110", NAICSIndustry = "Commercial Banking" },
-                            new NAICSCode { NAICSCodeName = "311111", NAICSIndustry = "Dog and Cat Food Manufacturing" },
-                            new NAICSCode { NAICSCodeName = "517311", NAICSIndustry = "Wired Telecommunications Carriers" },
-                            new NAICSCode { NAICSCodeName = "531210", NAICSIndustry = "Offices of Real Estate Agents and Brokers" },
-                            new NAICSCode { NAICSCodeName = "611310", NAICSIndustry = "Colleges, Universities, and Professional Schools" },
-                            new NAICSCode { NAICSCodeName = "445110", NAICSIndustry = "Supermarkets and Other Grocery (except Convenience) Stores" },
-                            new NAICSCode { NAICSCodeName = "484121", NAICSIndustry = "General Freight Trucking, Long-Distance, Truckload" },
-                            new NAICSCode { NAICSCodeName = "236220", NAICSIndustry = "Commercial and Institutional Building Construction" },
-                            new NAICSCode { NAICSCodeName = "721110", NAICSIndustry = "Hotels (except Casino Hotels) and Motels" },
-                            new NAICSCode { NAICSCodeName = "332710", NAICSIndustry = "Machine Shops" },
-                            new NAICSCode { NAICSCodeName = "221118", NAICSIndustry = "Other Electric Power Generation" },
-                            new NAICSCode { NAICSCodeName = "111998", NAICSIndustry = "All Other Miscellaneous Crop Farming" },
-                            new NAICSCode { NAICSCodeName = "212299", NAICSIndustry = "All Other Metal Ore Mining" },
-                            new NAICSCode { NAICSCodeName = "511130", NAICSIndustry = "Book Publishers" },
-                            new NAICSCode { NAICSCodeName = "524126", NAICSIndustry = "Direct Property and Casualty Insurance Carriers" },
-                            new NAICSCode { NAICSCodeName = "541110", NAICSIndustry = "Offices of Lawyers" },
-                            new NAICSCode { NAICSCodeName = "921190", NAICSIndustry = "Other General Government Support" }
-                        );
-                        context.SaveChanges();
-                    }
+					// Seed data for NAICS Code
+					if (!context.NAICSCodes.Any())
+					{
+						context.NAICSCodes.AddRange(
+							new NAICSCode { NAICSCodeName = "111", NAICSIndustry = "Crop Production" },
+							new NAICSCode { NAICSCodeName = "112", NAICSIndustry = "Animal Production and Aquaculture" },
+							new NAICSCode { NAICSCodeName = "211", NAICSIndustry = "Oil and Gas Extraction" },
+							new NAICSCode { NAICSCodeName = "213", NAICSIndustry = "Support Activities for Mining" },
+							new NAICSCode { NAICSCodeName = "311", NAICSIndustry = "Food Manufacturing" },
+							new NAICSCode { NAICSCodeName = "312", NAICSIndustry = "Beverage and Tobacco Product Manufacturing" },
+							new NAICSCode { NAICSCodeName = "323", NAICSIndustry = "Printing and Related Support Activities" },
+							new NAICSCode { NAICSCodeName = "327", NAICSIndustry = "Nonmetallic Mineral Product Manufacturing" },
+							new NAICSCode { NAICSCodeName = "332", NAICSIndustry = "Fabricated Metal Product Manufacturing" },
+							new NAICSCode { NAICSCodeName = "421", NAICSIndustry = "Wholesale Trade, Durable Goods" },
+							new NAICSCode { NAICSCodeName = "423", NAICSIndustry = "Wholesale Trade, Nondurable Goods" },
+							new NAICSCode { NAICSCodeName = "441", NAICSIndustry = "Motor Vehicle and Parts Dealers" },
+							new NAICSCode { NAICSCodeName = "445", NAICSIndustry = "Food and Beverage Stores" },
+							new NAICSCode { NAICSCodeName = "511", NAICSIndustry = "Publishing Industries (except Internet)" },
+							new NAICSCode { NAICSCodeName = "721", NAICSIndustry = "Accommodation Services" }
+						);
+						context.SaveChanges();
+					}
 
-                    //Seed MemberNaicsCode
-                    if (!context.MemberNAICSCodes.Any())
+
+					//Seed MemberNaicsCode
+					if (!context.MemberNAICSCodes.Any())
                     {
                         context.MemberNAICSCodes.AddRange(
                             new MemberNAICSCode { MemberID = 1, NAICScodeID = 1 },

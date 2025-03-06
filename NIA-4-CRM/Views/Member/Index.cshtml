@@ -24,6 +24,15 @@
 
 	</div>
 
+	<!-- success message -->
+	@if (TempData["SuccessMessage"] != null)
+	{
+		<div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
+			@TempData["SuccessMessage"]
+			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+		</div>
+	}
+
 
 	@* Filter starts - Sandip Acharya *@
 	<form asp-action="Index" method="get">
@@ -66,12 +75,12 @@
 					<tr>
 						<th><input type="submit" name="actionButton" value="Member Name" class="btn btn-link" /></th>
 						<th><input type="submit" name="actionButton" value="Join Date" class="btn btn-link" /></th>
-						<th><input type="submit" value="Member Size" class="btn btn-toolbar" /></th>
+						@* <th><input type="submit" value="Member Size" class="btn btn-toolbar" /></th> *@
 						@* <th>@Html.DisplayNameFor(model => model.First().MemberLogo)</th> *@
 						@* <th>@Html.DisplayNameFor(model => model.First().MemberWebsite)</th> *@
 						<th><input type="submit" name="actionButton" value="City" class="btn btn-link" /></th>
 						@* <th>@Html.DisplayNameFor(model => model.First().MemberStreet)</th> *@
-						<th><input type="submit" value="Postal Code" class="btn btn-toolbar" /></th>
+						@* <th><input type="submit" value="Postal Code" class="btn btn-toolbar" /></th> *@
 						@* <th>@Html.DisplayNameFor(model => model.First().MemberNote)</th> *@
 
 						<th><input type="submit" value="Membership Type" class="btn btn-toolbar" /></th>
@@ -84,7 +93,7 @@
 						<tr>
 							<td>@Html.DisplayFor(modelItem => item.MemberName)</td>
 							<td>@Html.DisplayFor(modelItem => item.MemberJoinDate)</td>
-							<td>@Html.DisplayFor(modelItem => item.MemberSize)</td>
+							@* <td>@Html.DisplayFor(modelItem => item.MemberSize)</td> *@
 							@*                         <td>
                             @if (!string.IsNullOrEmpty(item.MemberLogo))
                             {
@@ -99,7 +108,7 @@
                         </td> *@
 							<td>@Html.DisplayFor(modelItem => item.MemberCity)</td>
 							@* <td>@Html.DisplayFor(modelItem => item.MemberStreet)</td> *@
-							<td>@Html.DisplayFor(modelItem => item.MemberPostalCode)</td>
+							@* <td>@Html.DisplayFor(modelItem => item.MemberPostalCode)</td> *@
 							@* <td>@Html.DisplayFor(modelItem => item.MemberNote)</td> *@
 							@* 						<td>
 							@foreach (var c in item.MemberMemberships)
@@ -137,7 +146,7 @@
 								}
 							</td>
 							<td>
-								@* <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> | *@
+								<a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
 								<a asp-action="Details" asp-route-id="@item.ID">Details</a> |
 								<a asp-action="Delete" asp-route-id="@item.ID">Archive</a>
 							</td>

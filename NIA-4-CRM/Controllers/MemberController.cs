@@ -212,7 +212,9 @@ namespace NIA_4_CRM.Controllers
 				{
                     _context.Add(member);
 					await _context.SaveChangesAsync();
-					return RedirectToAction(nameof(Index));
+
+                    TempData["SuccessMessage"] = "Member successfully created!";
+                    return RedirectToAction(nameof(Index));
 				}
 			}
 			catch (RetryLimitExceededException /* dex */)//This is a Transaction in the Database!
@@ -310,7 +312,8 @@ namespace NIA_4_CRM.Controllers
 				try
 				{
 					await _context.SaveChangesAsync();
-					return RedirectToAction(nameof(Index));
+                    TempData["SuccessMessage"] = "Member successfully updated!";
+                    return RedirectToAction(nameof(Index));
 				}
 				catch (DbUpdateConcurrencyException)
 				{

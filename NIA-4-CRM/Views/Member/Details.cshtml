@@ -78,8 +78,12 @@
 								<tr>
 									<td>@mc.Contact.FullFormalName</td>
 									<td>@mc.Contact.ContactEmailType.ContactEmailTypeName</td>
-									<td>@mc.Contact.ContactEmail</td>
-									<td>@mc.Contact.PhoneFormatted</td>
+									<td>
+										<a href="mailto:@mc.Contact.ContactEmail">@mc.Contact.ContactEmail</a>
+									</td>
+									<td>
+										<a href="tel:@mc.Contact.PhoneFormatted">@mc.Contact.PhoneFormatted</a>
+									</td>
 								</tr>
 							}
 						}

@@ -16,6 +16,16 @@
 
     </div>
 
+    <!-- success message -->
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+
 
     @* Filter starts - Created by Sandip Acharya *@
     <form asp-action="Index" method="get">

@@ -28,7 +28,8 @@ namespace NIA_4_CRM.Models
 
         [Display(Name = "Member Size")]
         [Required(ErrorMessage = "Member size is required.")]
-        public int MemberSize { get; set; }
+		[Range(0, int.MaxValue, ErrorMessage = "Member size cannot be negative.")]
+		public int MemberSize { get; set; }
 
         [Display(Name = "Member Logo")]
         public string? MemberLogo { get; set; }

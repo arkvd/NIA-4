@@ -36,11 +36,13 @@ namespace NIA_4_CRM.Models
 
         [Display(Name = "Phone Number")]
         [Required(ErrorMessage = "Phone number is required.")]
-        public string ContactPhone { get; set; }
+		[RegularExpression(@"^\d{10}$", ErrorMessage = "Phone number must be exactly 10 digits.")]
+		public string ContactPhone { get; set; }
 
         [Display(Name = "Email Address")]
         [Required(ErrorMessage = "Email address is required.")]
-        public string ContactEmail { get; set; }
+		[RegularExpression(@"^[^@\s]+@[^@\s]+\.[^@\s]+$", ErrorMessage = "Please enter a valid email address (e.g., example@domain.com).")]
+		public string ContactEmail { get; set; }
 
         [Display(Name = "Department")]
         public string? ContactDepartment { get; set; }
