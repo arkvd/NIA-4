@@ -224,15 +224,7 @@ namespace NIA_4_CRM.Controllers
 			}
 			catch (DbUpdateException dex)
 			{
-				if (dex.GetBaseException().Message.Contains("UNIQUE constraint failed: Members.MemberPostalCode"))
-				{
-					ModelState.AddModelError("MemberPostalCode", "Unable to save changes. Remember, " +
-						"you cannot have duplicate MemberPostalCode numbers.");
-				}
-				else
-				{
-					ModelState.AddModelError("", "Unable to save changes. Try again, and if the problem persists see your system administrator.");
-				}
+				ModelState.AddModelError("", "Unable to save changes. Try again, and if the problem persists see your system administrator.");
 			}
 
 			//ViewData["MembershipID"] = new SelectList(_context.Memberships, "ID", "MembershipType");

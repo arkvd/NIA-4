@@ -3,12 +3,16 @@
   "WorkspaceRootPath": "C:\\Users\\GS66\\source\\repos\\NIA-4\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\gs66\\source\\repos\\nia-4\\nia-4-crm\\models\\contact.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\models\\contact.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Data\\CRMMigrations\\20250306141211_RemoveUniquePostal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:NIA-4-CRM\\Data\\CRMMigrations\\20250306141211_RemoveUniquePostal.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\gs66\\source\\repos\\nia-4\\nia-4-crm\\views\\contact\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\contact\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\gs66\\source\\repos\\nia-4\\nia-4-crm\\controllers\\membercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\controllers\\membercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\gs66\\source\\repos\\nia-4\\nia-4-crm\\data\\crmcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\data\\crmcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -79,27 +83,40 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "Contact.cs",
-              "DocumentMoniker": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Models\\Contact.cs",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Models\\Contact.cs",
-              "ToolTip": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Models\\Contact.cs",
-              "RelativeToolTip": "NIA-4-CRM\\Models\\Contact.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAACsAAACFAAAAAAAAAA==",
+              "Title": "20250306141211_RemoveUniquePostal.cs",
+              "DocumentMoniker": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Data\\CRMMigrations\\20250306141211_RemoveUniquePostal.cs",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Data\\CRMMigrations\\20250306141211_RemoveUniquePostal.cs",
+              "ToolTip": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Data\\CRMMigrations\\20250306141211_RemoveUniquePostal.cs",
+              "RelativeToolTip": "NIA-4-CRM\\Data\\CRMMigrations\\20250306141211_RemoveUniquePostal.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-06T13:40:33.761Z",
+              "WhenOpened": "2025-03-06T14:12:11.971Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 1,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Views\\Contact\\Create.cshtml",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Contact\\Create.cshtml",
-              "ToolTip": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Views\\Contact\\Create.cshtml",
-              "RelativeToolTip": "NIA-4-CRM\\Views\\Contact\\Create.cshtml",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAACgAAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-03-06T13:38:49.759Z",
+              "Title": "MemberController.cs",
+              "DocumentMoniker": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Controllers\\MemberController.cs",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Controllers\\MemberController.cs",
+              "ToolTip": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Controllers\\MemberController.cs",
+              "RelativeToolTip": "NIA-4-CRM\\Controllers\\MemberController.cs",
+              "ViewState": "AgIAALUAAAAAAAAAAAAkwOIAAACCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-06T14:07:20.937Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CrmContext.cs",
+              "DocumentMoniker": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Data\\CrmContext.cs",
+              "RelativeDocumentMoniker": "NIA-4-CRM\\Data\\CrmContext.cs",
+              "ToolTip": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Data\\CrmContext.cs",
+              "RelativeToolTip": "NIA-4-CRM\\Data\\CrmContext.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAADQAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-03-06T14:04:51.972Z",
               "EditorCaption": ""
             }
           ]

@@ -146,9 +146,6 @@ namespace NIA_4_CRM.Data.CRMMigrations
 
                     b.HasKey("ID");
 
-                    b.HasIndex("MemberPostalCode")
-                        .IsUnique();
-
                     b.ToTable("Members");
                 });
 
