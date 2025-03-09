@@ -16,22 +16,22 @@
                     <div class="col-md-6">
                         <div class="form-group mb-3">
                             <label asp-for="MemberName" class="fw-semibold"></label>
-                            <input asp-for="MemberName" class="form-control" />
+                            <input asp-for="MemberName" class="form-control" placeholder="Enter member name (e.g., xyz.Co)" />
                             <span asp-validation-for="MemberName" class="text-danger"></span>
                         </div>
                         <div class="form-group mb-3">
                             <label asp-for="MemberJoinDate" class="fw-semibold"></label>
-                            <input asp-for="MemberJoinDate" class="form-control" value="@DateTime.Today.ToString("yyyy-MM-dd")" />
+                            <input asp-for="MemberJoinDate" class="form-control" />
                             <span asp-validation-for="MemberJoinDate" class="text-danger"></span>
                         </div>
                         <div class="form-group mb-3">
                             <label asp-for="MemberSize" class="fw-semibold"></label>
-                            <input asp-for="MemberSize" class="form-control" type="number" min="0" />
+                            <input asp-for="MemberSize" class="form-control" type="number" min="0" placeholder="Enter member size" />
                             <span asp-validation-for="MemberSize" class="text-danger"></span>
                         </div>
                         <div class="form-group mb-3">
                             <label asp-for="MemberWebsite" class="fw-semibold"></label>
-                            <input asp-for="MemberWebsite" class="form-control" />
+                            <input asp-for="MemberWebsite" class="form-control" placeholder="Enter website URL (e.g., www.example.com)" />
                             <span asp-validation-for="MemberWebsite" class="text-danger"></span>
                         </div>
                     </div>
@@ -40,24 +40,24 @@
                     <div class="col-md-6">
                         <div class="form-group mb-3">
                             <label asp-for="MemberCity" class="fw-semibold"></label>
-                            <input asp-for="MemberCity" class="form-control" />
+                            <input asp-for="MemberCity" class="form-control" placeholder="Enter city name" />
                             <span asp-validation-for="MemberCity" class="text-danger"></span>
                         </div>
                         <div class="form-group mb-3">
                             <label asp-for="MemberStreet" class="fw-semibold"></label>
-                            <input asp-for="MemberStreet" class="form-control" />
+                            <input asp-for="MemberStreet" class="form-control" placeholder="Enter street address"/>
                             <span asp-validation-for="MemberStreet" class="text-danger"></span>
                         </div>
                         <div class="form-group mb-3">
                             <label asp-for="MemberPostalCode" class="fw-semibold"></label>
-                            <input asp-for="MemberPostalCode" class="form-control" />
+                            <input asp-for="MemberPostalCode" class="form-control"  placeholder="Enter postal code (e.g., L3C 6A4)" />
                             <span asp-validation-for="MemberPostalCode" class="text-danger"></span>
                         </div>
                        <div class="form-group mb-3">
-    <label asp-for="MemberNote" class="fw-semibold"></label>
-    <textarea asp-for="MemberNote" class="form-control" rows="4"></textarea>
-    <span asp-validation-for="MemberNote" class="text-danger"></span>
-</div>
+                           <label asp-for="MemberNote" class="fw-semibold"></label>
+                           <textarea asp-for="MemberNote" class="form-control" rows="4" placeholder="Enter your notes."></textarea>
+                           <span asp-validation-for="MemberNote" class="text-danger"></span>
+                       </div>
 
                     </div>
                 </div>
@@ -71,7 +71,7 @@
                             <button type="button" id="btnRight" class="btn btn-danger btn-sm ms-2">
                                 <strong>-</strong>
                             </button>
-                            @Html.ListBox("selectedOptions", (MultiSelectList)ViewBag.selOpts, new { @size = 10, @class = "form-control" })
+                            @Html.ListBox("selectedOptions", (MultiSelectList)ViewBag.selOpts, new { @size = 10, @class = "form-control" }) 
                         </div>
                     </div>
                     <div class="col-md-6">

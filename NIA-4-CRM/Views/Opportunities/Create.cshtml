@@ -16,17 +16,17 @@
                     <div class="col-md-6">
                         <div class="form-group mb-3">
                             <label asp-for="OpportunityName" class="fw-semibold"></label>
-                            <input asp-for="OpportunityName" class="form-control" />
+                            <input asp-for="OpportunityName" class="form-control" placeholder="Enter opportunity name" />
                             <span asp-validation-for="OpportunityName" class="text-danger"></span>
                         </div>
                         <div class="form-group mb-3">
                             <label asp-for="OpportunityEmail" class="fw-semibold"></label>
-                            <input asp-for="OpportunityEmail" class="form-control" />
+                            <input asp-for="OpportunityEmail" class="form-control" placeholder="Email address (e.g., example@outlook.com)." />
                             <span asp-validation-for="OpportunityEmail" class="text-danger"></span>
                         </div>
                         <div class="form-group mb-3">
                             <label asp-for="OpportunityPhone" class="fw-semibold"></label>
-                            <input asp-for="OpportunityPhone" class="form-control" />
+                            <input asp-for="OpportunityPhone" class="form-control" placeholder="Phone number (e.g., 9057146899)." />
                             <span asp-validation-for="OpportunityPhone" class="text-danger"></span>
                         </div>
                     </div>
@@ -35,15 +35,18 @@
                     <div class="col-md-6">
                         <div class="form-group mb-3">
                             <label asp-for="OpportunityNote" class="fw-semibold"></label>
-                            <textarea asp-for="OpportunityNote" class="form-control" rows="4"></textarea>
+                            <textarea asp-for="OpportunityNote" class="form-control" rows="4" placeholder="Enter opportunity notes"></textarea>
                             <span asp-validation-for="OpportunityNote" class="text-danger"></span>
                         </div>
                         <div class="form-group mb-3">
                             <label asp-for="OpportunityStatusID" class="fw-semibold"></label>
-                            <select asp-for="OpportunityStatusID" class="form-control" asp-items="ViewBag.OpportunityStatusID"></select>
+                            <select asp-for="OpportunityStatusID" class="form-control" asp-items="ViewBag.OpportunityStatusID">
+                                <option value="">Select opportunity status</option>
+                            </select>
                             <span asp-validation-for="OpportunityStatusID" class="text-danger"></span>
                         </div>
                     </div>
+
                 </div>
 
                 <!-- Submit Button -->
