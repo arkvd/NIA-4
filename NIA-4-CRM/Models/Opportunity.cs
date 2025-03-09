@@ -10,8 +10,18 @@ namespace NIA_4_CRM.Models
 
 
         [Display(Name = "Phone")]
-        public string PhoneFormat => "(" + OpportunityPhone.Substring(0, 3) + ") "
-         + OpportunityPhone.Substring(3, 3) + "-" + OpportunityPhone[6..];
+        public string PhoneFormat
+        {
+            get
+            {
+                if (string.IsNullOrWhiteSpace(OpportunityPhone) || OpportunityPhone.Length < 10)
+                {
+                    return string.Empty; // Return an empty string or handle it as needed
+                }
+
+                return $"({OpportunityPhone.Substring(0, 3)}) {OpportunityPhone.Substring(3, 3)}-{OpportunityPhone.Substring(6, 4)}";
+            }
+        }
 
         #endregion
 

@@ -165,10 +165,10 @@ namespace NIA_4_CRM.Data.CRMMigrations
                 {
                     ID = table.Column<int>(type: "INTEGER", nullable: false)
                         .Annotation("Sqlite:Autoincrement", true),
-                    OpportunityName = table.Column<string>(type: "TEXT", nullable: false),
-                    OpportunityEmail = table.Column<string>(type: "TEXT", nullable: true),
+                    OpportunityName = table.Column<string>(type: "TEXT", maxLength: 100, nullable: false),
+                    OpportunityEmail = table.Column<string>(type: "TEXT", maxLength: 100, nullable: true),
                     OpportunityPhone = table.Column<string>(type: "TEXT", nullable: true),
-                    OpportunityNote = table.Column<string>(type: "TEXT", nullable: true),
+                    OpportunityNote = table.Column<string>(type: "TEXT", maxLength: 500, nullable: true),
                     OpportunityStatusID = table.Column<int>(type: "INTEGER", nullable: false),
                     IsArchived = table.Column<bool>(type: "INTEGER", nullable: false)
                 },
@@ -269,12 +269,6 @@ namespace NIA_4_CRM.Data.CRMMigrations
                 name: "IX_MemberNAICSCodes_NAICScodeID",
                 table: "MemberNAICSCodes",
                 column: "NAICScodeID");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Members_MemberPostalCode",
-                table: "Members",
-                column: "MemberPostalCode",
-                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_Opportunities_OpportunityStatusID",

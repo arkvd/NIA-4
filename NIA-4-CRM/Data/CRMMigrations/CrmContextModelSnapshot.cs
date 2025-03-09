@@ -134,7 +134,8 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("MemberSize")
+                    b.Property<int?>("MemberSize")
+                        .IsRequired()
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("MemberStreet")
@@ -238,13 +239,16 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("OpportunityEmail")
+                        .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("OpportunityName")
                         .IsRequired()
+                        .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("OpportunityNote")
+                        .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("OpportunityPhone")

@@ -11,7 +11,7 @@ using NIA_4_CRM.Data;
 namespace NIA_4_CRM.Data.CRMMigrations
 {
     [DbContext(typeof(CrmContext))]
-    [Migration("20250303040227_Initial")]
+    [Migration("20250309211557_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -137,7 +137,8 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int>("MemberSize")
+                    b.Property<int?>("MemberSize")
+                        .IsRequired()
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("MemberStreet")
@@ -148,9 +149,6 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .HasColumnType("TEXT");
 
                     b.HasKey("ID");
-
-                    b.HasIndex("MemberPostalCode")
-                        .IsUnique();
 
                     b.ToTable("Members");
                 });
@@ -244,13 +242,16 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("OpportunityEmail")
+                        .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("OpportunityName")
                         .IsRequired()
+                        .HasMaxLength(100)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("OpportunityNote")
+                        .HasMaxLength(500)
                         .HasColumnType("TEXT");
 
                     b.Property<string>("OpportunityPhone")
