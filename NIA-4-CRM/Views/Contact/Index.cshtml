@@ -104,52 +104,47 @@
                         <tr>
                             <td>@Html.DisplayFor(modelItem => item.ContactFirstName)</td>
                             <td>@Html.DisplayFor(modelItem => item.ContactLastName)</td>
-                           @* @*  <td>
+@*                             <td>
                                 <a href="tel:@item.PhoneFormatted">@item.PhoneFormatted</a>
-                            </td> *@ 
+                            </td> *@
                             <td>
                                 <a href="mailto:@item.ContactEmail">@item.ContactEmail</a>
                             </td>
                             <td>@Html.DisplayFor(modelItem => item.ContactDepartment)</td>
-                           @*  <td>@Html.DisplayFor(modelItem => item.ContactEmailType.ContactEmailTypeName)</td> *@
+                            @* <td>@Html.DisplayFor(modelItem => item.ContactEmailType.ContactEmailTypeName)</td> *@
                             <td>
-                                <div class="d-flex align-items-center gap-2">
-                                    @{
-                                        int specCount = item.MemberContacts.Count;
-                                        if (specCount > 0)
+                                @{
+                                    int specCount = item.MemberContacts.Count;
+                                    if (specCount > 0)
+                                    {
+                                        string firstSpec = item.MemberContacts.FirstOrDefault().Member.MemberName;
+                                        if (specCount > 1)
                                         {
-                                            string firstSpec = item.MemberContacts.FirstOrDefault().Member.MemberName;
-                                            if (specCount > 1)
+                                            string specList = "";//Html string of specialty names separated by <br /> tags
+                                            var s = item.MemberContacts.ToList();
+                                            for (int i = 1; i < specCount; i++)//Skip the first because we have it already
                                             {
-                                                string specList = "";//Html string of specialty names separated by <br /> tags
-                                                var s = item.MemberContacts.ToList();
-                                                for (int i = 1; i < specCount; i++)//Skip the first because we have it already
-                                                {
-                                                    specList += s[i].Member.MemberName + " <br />";
-                                                }
-                                                <a class="" role="button" data-bs-toggle="collapse" href="#collapseSpecalty@(item.ID)"
-                                                   aria-expanded="false" aria-controls="collapseSpecalty@(item.ID)">
-                                                    @firstSpec <span class="badge bg-info">@specCount</span>
-                                                </a>
-                                                <div class="collapse" id="collapseSpecalty@(item.ID)">
-                                                    @Html.Raw(specList)
-                                                </div>
+                                                specList += s[i].Member.MemberName + " <br />";
                                             }
-                                            else
-                                            {
-                                                @firstSpec
-                                            }
+                                            <a class="" role="button" data-bs-toggle="collapse" href="#collapseSpecalty@(item.ID)"
+                                               aria-expanded="false" aria-controls="collapseSpecalty@(item.ID)">
+                                                @firstSpec <span class="badge bg-info">@specCount</span>
+                                            </a>
+                                            <div class="collapse" id="collapseSpecalty@(item.ID)">
+                                                @Html.Raw(specList)
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            @firstSpec
                                         }
                                     }
-                                </div>
+                                }
+                            </td>
                             <td>
-
-                                   
-                                <div class="text-end" style="white-space: nowrap;">
-                                    <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
-                                    <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
-                                    <a asp-action="Delete" asp-route-id="@item.ID">Archive</a>
-                                </div>
+                                <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
+                                <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                                <a asp-action="Delete" asp-route-id="@item.ID">Archive</a>
                             </td>
                         </tr>
                     }
