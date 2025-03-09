@@ -18,7 +18,7 @@ namespace NIA_4_CRM.Models
 
         [Display(Name = "Company Phone Number")]
         [Phone(ErrorMessage = "Invalid phone number.")]
-        [StringLength(15, ErrorMessage = "Phone number cannot exceed 15 characters.")]
+        [RegularExpression(@"^\d{10}$", ErrorMessage = "Phone number must be exactly 10 digits.")]
         public string? OpportunityPhone { get; set; }
 
         [Display(Name = "Notes")]
