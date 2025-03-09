@@ -53,11 +53,12 @@
                             <input asp-for="MemberPostalCode" class="form-control" />
                             <span asp-validation-for="MemberPostalCode" class="text-danger"></span>
                         </div>
-                        <div class="form-group mb-3">
-                            <label asp-for="MemberNote" class="fw-semibold"></label>
-                            <input asp-for="MemberNote" class="form-control" />
-                            <span asp-validation-for="MemberNote" class="text-danger"></span>
-                        </div>
+                       <div class="form-group mb-3">
+    <label asp-for="MemberNote" class="fw-semibold"></label>
+    <textarea asp-for="MemberNote" class="form-control" rows="4"></textarea>
+    <span asp-validation-for="MemberNote" class="text-danger"></span>
+</div>
+
                     </div>
                 </div>
 
