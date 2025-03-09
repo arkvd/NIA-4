@@ -3,6 +3,16 @@
 @{
     ViewData["Title"] = "Index";
 }
+@{
+    string sortOrderIcon(string column)
+    {
+        if (ViewData["sortField"]?.ToString() == column)
+        {
+            return ViewData["sortDirection"]?.ToString() == "asc" ? " ▲" : " ▼";
+        }
+        return "";
+    }
+}
 
 
 
@@ -68,11 +78,19 @@
         <table class="table table-striped table-hover align-middle">
             <thead>
                 <tr>
-                    <th><input type="submit" name="actionButton" value="Name" class="btn btn-link" /></th>
+                        <th>
+                            <a asp-action="Index" asp-route-sortField="Name" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+                                Name @sortOrderIcon("Name")
+                            </a>
+                        </th>
                     <th><input type="submit" value="Email Adderss" class="btn btn-toolbar" /></th>
                     <th><input type="submit" value="Phone Number" class="btn btn-toolbar" /></th>
-                    <th><input type="submit" value="Note" class="btn btn-toolbar" /></th>
-                    <th><input type="submit" name="actionButton" value="Status" class="btn btn-link" /></th>
+                   @*  <th><input type="submit" value="Note" class="btn btn-toolbar" /></th> *@
+                        <th>
+                            <a asp-action="Index" asp-route-sortField="Status" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+                            Status @sortOrderIcon("Status")
+                            </a>
+                        </th>
                     <th><input type="submit" value="Actions" class="btn btn-toolbar" /></th>
                 </tr>
             </thead>
@@ -89,9 +107,9 @@
                         <td>
                             <a href="tel:@item.OpportunityPhone">@item.OpportunityPhone</a>
                         </td>
-                        <td>
+                       @*  <td>
                             @Html.DisplayFor(modelItem => item.OpportunityNote)
-                        </td>
+                        </td> *@
                         <td>
                             @Html.DisplayFor(modelItem => item.OpportunityStatus.Status)
                         </td>

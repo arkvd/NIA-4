@@ -3,6 +3,16 @@
 @{
     ViewData["Title"] = "Index";
 }
+@{
+    string sortOrderIcon(string column)
+    {
+        if (ViewData["sortField"]?.ToString() == column)
+        {
+            return ViewData["sortDirection"]?.ToString() == "asc" ? " ▲" : " ▼";
+        }
+        return "";
+    }
+}
 
 
 <div class="container mt-5">
@@ -66,12 +76,24 @@
             <table class="table table-striped table-hover align-middle">
                 <thead>
                     <tr>
-                        <th><input type="submit" name="actionButton" value="First Name" class="btn btn-link" /></th>
-                        <th><input type="submit" name="actionButton" value="Last Name" class="btn btn-link" /></th>
-                        <th><input type="submit" value="Phone Number" class="btn btn-toolbar" /></th>
+                        <th>
+                            <a asp-action="Index" asp-route-sortField="First Name" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+                                First Name @sortOrderIcon("First Name")
+                            </a>
+                        </th>
+                        <th>
+                            <a asp-action="Index" asp-route-sortField="Last Name" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+                                Last Name @sortOrderIcon("Last Name")
+                            </a>
+                        </th>
+                       @*  <th><input type="submit" value="Phone Number" class="btn btn-toolbar" /></th> *@
                         <th><input type="submit" value="Email Adderss" class="btn btn-toolbar" /></th>
-                        <th><input type="submit" name="actionButton" value="Department" class="btn btn-link" /></th>
-                        <th><input type="submit" value="Email Type" class="btn btn-toolbar" /></th>
+                        <th>
+                            <a asp-action="Index" asp-route-sortField="Department" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+                                Department @sortOrderIcon("Department")
+                            </a>
+                        </th>
+                        @* <th><input type="submit" value="Email Type" class="btn btn-toolbar" /></th> *@
                         <th><input type="submit" value="Member" class="btn btn-toolbar" /></th>
                         <th><input type="submit" value="Actions" class="btn btn-toolbar" /></th>
                     </tr>
@@ -82,14 +104,14 @@
                         <tr>
                             <td>@Html.DisplayFor(modelItem => item.ContactFirstName)</td>
                             <td>@Html.DisplayFor(modelItem => item.ContactLastName)</td>
-                            <td>
+                           @* @*  <td>
                                 <a href="tel:@item.PhoneFormatted">@item.PhoneFormatted</a>
-                            </td>
+                            </td> *@ 
                             <td>
                                 <a href="mailto:@item.ContactEmail">@item.ContactEmail</a>
                             </td>
                             <td>@Html.DisplayFor(modelItem => item.ContactDepartment)</td>
-                            <td>@Html.DisplayFor(modelItem => item.ContactEmailType.ContactEmailTypeName)</td>
+                           @*  <td>@Html.DisplayFor(modelItem => item.ContactEmailType.ContactEmailTypeName)</td> *@
                             <td>
                                 <div class="d-flex align-items-center gap-2">
                                     @{
@@ -122,9 +144,10 @@
                                 </div>
                             <td>
 
-                                    @* <a asp-action="Details" asp-route-id="@item.ID">Details</a> | *@
+                                   
                                 <div class="text-end" style="white-space: nowrap;">
                                     <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
+                                    <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
                                     <a asp-action="Delete" asp-route-id="@item.ID">Archive</a>
                                 </div>
                             </td>

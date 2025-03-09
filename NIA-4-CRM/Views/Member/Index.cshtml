@@ -3,10 +3,22 @@
 @{
 	ViewData["Title"] = "Index";
 }
+@{
+	string sortOrderIcon(string column)
+	{
+		if (ViewData["sortField"]?.ToString() == column)
+		{
+			return ViewData["sortDirection"]?.ToString() == "asc" ? " ▲" : " ▼";
+		}
+		return "";
+	}
+}
+
 
 
 
 <div class="container mt-5">
+	@* https://github.com/BOCH-rVF/NIA-4.git *@
 	<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
 		<h2 class="mb-3 mb-md-0">NIA Members</h2> <!-- Adjusts margin for smaller screens -->
 
@@ -73,12 +85,24 @@
 			<table class="table table-striped table-hover align-middle">
 				<thead>
 					<tr>
-						<th><input type="submit" name="actionButton" value="Member Name" class="btn btn-link" /></th>
-						<th><input type="submit" name="actionButton" value="Join Date" class="btn btn-link" /></th>
+						<th>
+							<a asp-action="Index" asp-route-sortField="MemberName" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+								Member Name @sortOrderIcon("MemberName")
+							</a>
+						</th>
+						<th>
+							<a asp-action="Index" asp-route-sortField="MemberJoinDate" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+								Join Date @sortOrderIcon("MemberJoinDate")
+							</a>
+						</th>
 						@* <th><input type="submit" value="Member Size" class="btn btn-toolbar" /></th> *@
 						@* <th>@Html.DisplayNameFor(model => model.First().MemberLogo)</th> *@
 						@* <th>@Html.DisplayNameFor(model => model.First().MemberWebsite)</th> *@
-						<th><input type="submit" name="actionButton" value="City" class="btn btn-link" /></th>
+						<th>
+							<a asp-action="Index" asp-route-sortField="MemberCity" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+								City @sortOrderIcon("MemberCity")
+							</a>
+						</th>
 						@* <th>@Html.DisplayNameFor(model => model.First().MemberStreet)</th> *@
 						@* <th><input type="submit" value="Postal Code" class="btn btn-toolbar" /></th> *@
 						@* <th>@Html.DisplayNameFor(model => model.First().MemberNote)</th> *@
