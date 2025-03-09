@@ -15,6 +15,15 @@
 }
 
 
+<!-- success message -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
 
 <div class="container mt-5">
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
@@ -105,7 +114,7 @@
                             <a href="mailto:@item.OpportunityEmail">@item.OpportunityEmail</a>
                         </td>
                         <td>
-                            <a href="tel:@item.OpportunityPhone">@item.OpportunityPhone</a>
+                                <a href="tel:@item.PhoneFormat">@item.PhoneFormat</a>
                         </td>
                        @*  <td>
                             @Html.DisplayFor(modelItem => item.OpportunityNote)

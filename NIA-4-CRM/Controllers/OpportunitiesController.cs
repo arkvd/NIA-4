@@ -163,6 +163,8 @@ namespace NIA_4_CRM.Controllers
             {
                 _context.Add(opportunity);
                 await _context.SaveChangesAsync();
+
+                TempData["SuccessMessage"] = "Opportunity successfully created!";
                 return RedirectToAction(nameof(Index));
             }
             ViewData["OpportunityStatusID"] = new SelectList(_context.OpportunityStatuses, "ID", "Status", opportunity.OpportunityStatusID);
@@ -204,6 +206,8 @@ namespace NIA_4_CRM.Controllers
                 {
                     _context.Update(opportunity);
                     await _context.SaveChangesAsync();
+                    TempData["SuccessMessage"] = "Opportunity successfully updated!";
+                    return RedirectToAction(nameof(Index));
                 }
                 catch (DbUpdateConcurrencyException)
                 {
@@ -216,7 +220,6 @@ namespace NIA_4_CRM.Controllers
                         throw;
                     }
                 }
-                return RedirectToAction(nameof(Index));
             }
             ViewData["OpportunityStatusID"] = new SelectList(_context.OpportunityStatuses, "ID", "Status", opportunity.OpportunityStatusID);
             return View(opportunity);
@@ -254,6 +257,7 @@ namespace NIA_4_CRM.Controllers
             }
 
             await _context.SaveChangesAsync();
+            TempData["SuccessMessage"] = "Opportunity successfully archived!";
             return RedirectToAction(nameof(Index));
         }
 

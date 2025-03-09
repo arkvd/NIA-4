@@ -371,6 +371,7 @@ namespace NIA_4_CRM.Controllers
             }
 
             await _context.SaveChangesAsync();
+            TempData["SuccessMessage"] = "Member successfully archived!";
             return RedirectToAction(nameof(Index));
         }
 

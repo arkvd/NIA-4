@@ -117,7 +117,7 @@ namespace NIA_4_CRM.Data
                             {
                                 OpportunityName = "TechNova Solutions",
                                 OpportunityEmail = "contact@technova.com",
-                                OpportunityPhone = "123-456-7890",
+                                OpportunityPhone = "1234567890",
                                 OpportunityNote = "Potential client for software services",
                                 OpportunityStatusID = 1
                             },
@@ -125,7 +125,7 @@ namespace NIA_4_CRM.Data
                             {
                                 OpportunityName = "Greenfield Enterprises",
                                 OpportunityEmail = "info@greenfield.com",
-                                OpportunityPhone = "987-654-3210",
+                                OpportunityPhone = "9876543210",
                                 OpportunityNote = "Interested in partnership opportunities",
                                 OpportunityStatusID = 2
                             },
@@ -133,7 +133,7 @@ namespace NIA_4_CRM.Data
                             {
                                 OpportunityName = "Skyline Builders",
                                 OpportunityEmail = "support@skylinebuilders.com",
-                                OpportunityPhone = "555-789-1234",
+                                OpportunityPhone = "5557891234",
                                 OpportunityNote = "Looking for construction management software",
                                 OpportunityStatusID = 3
                             },
@@ -141,7 +141,7 @@ namespace NIA_4_CRM.Data
                             {
                                 OpportunityName = "BrightPath Consulting",
                                 OpportunityEmail = "hello@brightpath.com",
-                                OpportunityPhone = "444-333-2222",
+                                OpportunityPhone = "4443332222",
                                 OpportunityNote = "Consulting services inquiry",
                                 OpportunityStatusID = 1
                             },
@@ -149,7 +149,7 @@ namespace NIA_4_CRM.Data
                             {
                                 OpportunityName = "OceanWave Logistics",
                                 OpportunityEmail = "sales@oceanwave.com",
-                                OpportunityPhone = "321-123-4567",
+                                OpportunityPhone = "3211234567",
                                 OpportunityNote = "Shipping management software demo",
                                 OpportunityStatusID = 2
                             },
@@ -157,7 +157,7 @@ namespace NIA_4_CRM.Data
                             {
                                 OpportunityName = "Sunrise Tech Hub",
                                 OpportunityEmail = "contact@sunrisetech.com",
-                                OpportunityPhone = "123-789-4560",
+                                OpportunityPhone = "1237894560",
                                 OpportunityNote = "Exploring AI services",
                                 OpportunityStatusID = 3
                             },
@@ -165,7 +165,7 @@ namespace NIA_4_CRM.Data
                             {
                                 OpportunityName = "NextGen Energy",
                                 OpportunityEmail = "info@nextgenenergy.com",
-                                OpportunityPhone = "789-456-1230",
+                                OpportunityPhone = "7894561230",
                                 OpportunityNote = "Renewable energy solutions inquiry",
                                 OpportunityStatusID = 1
                             },
@@ -173,7 +173,7 @@ namespace NIA_4_CRM.Data
                             {
                                 OpportunityName = "ClearView Analytics",
                                 OpportunityEmail = "support@clearview.com",
-                                OpportunityPhone = "456-789-1230",
+                                OpportunityPhone = "4567891230",
                                 OpportunityNote = "Data analytics platform trial",
                                 OpportunityStatusID = 2
                             },
@@ -181,7 +181,7 @@ namespace NIA_4_CRM.Data
                             {
                                 OpportunityName = "NovaCare Health",
                                 OpportunityEmail = "contact@novacare.com",
-                                OpportunityPhone = "333-444-5555",
+                                OpportunityPhone = "3334445555",
                                 OpportunityNote = "Healthcare software demo",
                                 OpportunityStatusID = 3
                             },
@@ -189,7 +189,7 @@ namespace NIA_4_CRM.Data
                             {
                                 OpportunityName = "PrimeFoods Inc.",
                                 OpportunityEmail = "sales@primefoods.com",
-                                OpportunityPhone = "222-333-4444",
+                                OpportunityPhone = "2223334444",
                                 OpportunityNote = "Interested in supply chain solutions",
                                 OpportunityStatusID = 1
                             },
@@ -197,7 +197,7 @@ namespace NIA_4_CRM.Data
                             {
                                 OpportunityName = "BlueSky Airlines",
                                 OpportunityEmail = "info@bluesky.com",
-                                OpportunityPhone = "111-222-3333",
+                                OpportunityPhone = "1112223333",
                                 OpportunityNote = "CRM system inquiry",
                                 OpportunityStatusID = 2
                             },
@@ -205,7 +205,7 @@ namespace NIA_4_CRM.Data
                             {
                                 OpportunityName = "EcoLife Products",
                                 OpportunityEmail = "hello@ecolife.com",
-                                OpportunityPhone = "789-123-4567",
+                                OpportunityPhone = "7891234567",
                                 OpportunityNote = "Sustainability solutions proposal",
                                 OpportunityStatusID = 3
                             },
@@ -213,7 +213,7 @@ namespace NIA_4_CRM.Data
                             {
                                 OpportunityName = "FusionTech Ltd.",
                                 OpportunityEmail = "support@fusiontech.com",
-                                OpportunityPhone = "555-666-7777",
+                                OpportunityPhone = "5556667777",
                                 OpportunityNote = "Cloud services trial request",
                                 OpportunityStatusID = 1
                             },
@@ -221,7 +221,7 @@ namespace NIA_4_CRM.Data
                             {
                                 OpportunityName = "Urban Trends",
                                 OpportunityEmail = "contact@urbantrends.com",
-                                OpportunityPhone = "999-888-7777",
+                                OpportunityPhone = "9998887777",
                                 OpportunityNote = "E-commerce platform inquiry",
                                 OpportunityStatusID = 2
                             },
@@ -229,7 +229,7 @@ namespace NIA_4_CRM.Data
                             {
                                 OpportunityName = "Vista Finance Group",
                                 OpportunityEmail = "info@vistafinance.com",
-                                OpportunityPhone = "666-777-8888",
+                                OpportunityPhone = "6667778888",
                                 OpportunityNote = "Financial software demo",
                                 OpportunityStatusID = 3
                             }

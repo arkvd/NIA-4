@@ -337,6 +337,7 @@ namespace NIA_4_CRM.Controllers
             }
 
             await _context.SaveChangesAsync();
+            TempData["SuccessMessage"] = "Contact successfully archived!";
             return RedirectToAction(nameof(Index));
         }
 

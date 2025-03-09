@@ -6,6 +6,15 @@ namespace NIA_4_CRM.Models
     {
         public int ID { get; set; }
 
+        #region Summary Properties
+
+
+        [Display(Name = "Phone")]
+        public string PhoneFormat => "(" + OpportunityPhone.Substring(0, 3) + ") "
+         + OpportunityPhone.Substring(3, 3) + "-" + OpportunityPhone[6..];
+
+        #endregion
+
         [Display(Name = "Company Name")]
         [Required(ErrorMessage = "Opportunity name is required.")]
         [StringLength(100, ErrorMessage = "Opportunity name cannot exceed 100 characters.")]
