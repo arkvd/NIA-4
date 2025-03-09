@@ -45,6 +45,7 @@ namespace NIA_4_CRM.Models
 		public string ContactEmail { get; set; }
 
         [Display(Name = "Department")]
+        
         public string? ContactDepartment { get; set; }
 
 		[Display(Name = "Email Type")]

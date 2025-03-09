@@ -4,15 +4,9 @@ using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.BlazorIdentity.Pag
 
 namespace NIA_4_CRM.Models
 {
-    public class Member
+    public class Member : IValidatableObject
     {
         public int ID { get; set; }
-
-        #region Summary Properties
-
-
-
-        #endregion
 
         [Display(Name = "Member Name")]
         [Required(ErrorMessage = "You cannot leave the member name blank.")]
@@ -24,7 +18,7 @@ namespace NIA_4_CRM.Models
         //[DisplayFormat(DataFormatString = "{0:MMMM, dd yyyy}", ApplyFormatInEditMode = true)]
         [DisplayFormat(DataFormatString = "{0:yyyy-MM-dd}", ApplyFormatInEditMode = true)]
         [DataType(DataType.Date)]
-        public DateTime MemberJoinDate { get; set; }
+        public DateTime MemberJoinDate { get; set; } = DateTime.Now;
 
         [Display(Name = "Member Size")]
         [Required(ErrorMessage = "Member size is required.")]
@@ -35,6 +29,7 @@ namespace NIA_4_CRM.Models
         public string? MemberLogo { get; set; }
 
         [Display(Name = "Website")]
+        [Url(ErrorMessage = "Please enter a valid website URL (e.g., https://example.com)")]
         public string? MemberWebsite { get; set; }
 
         [Display(Name = "City")]
@@ -46,7 +41,7 @@ namespace NIA_4_CRM.Models
         public string MemberStreet { get; set; }
 
         [Display(Name = "Postal Code")]
-        [Required]
+        [Required(ErrorMessage = "Postal Code is required.")]
         [RegularExpression(@"^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$", ErrorMessage = "Invalid postal code.")]
         public string MemberPostalCode { get; set; }
 
@@ -72,5 +67,13 @@ namespace NIA_4_CRM.Models
 		public ICollection<MemberMembership> MemberMemberships { get; set; } = new HashSet<MemberMembership>();
 
 		public ICollection<CancelledMember> CancelledMembers { get; set; } = new HashSet<CancelledMember>();
-	}
+
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            if (MemberSize <= 0)
+            {
+                yield return new ValidationResult("The member size can't be less than or equal to zero.", new[] { "MemberSize" });
+            }
+        }
+    }
 }
