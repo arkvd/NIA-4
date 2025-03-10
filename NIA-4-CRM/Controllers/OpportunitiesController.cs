@@ -1,17 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Drawing;
-using System.Linq;
-using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using NIA_4_CRM.CustomControllers;
 using NIA_4_CRM.Data;
 using NIA_4_CRM.Models;
-using OfficeOpenXml.Style;
-using OfficeOpenXml;
 using NIA_4_CRM.Utilities;
-using NIA_4_CRM.CustomControllers;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
+using System.Drawing;
 
 namespace NIA_4_CRM.Controllers
 {
@@ -24,14 +20,13 @@ namespace NIA_4_CRM.Controllers
             _context = context;
         }
 
-       // GET: Opportunities
+        // GET: Opportunities
         public async Task<IActionResult> Index(string? SearchString, int? OpportunityStatusID, int? page, int? pageSizeID,
             string? actionButton, string sortDirection = "asc", string sortField = "Name")
-
         {
             //List of sort options.
             //NOTE: make sure this array has matching values to the column headings
-            string[] sortOptions = new[] { "Name", "Status"};
+            string[] sortOptions = new[] { "Name", "Status" };
             // Count the number of filters applied - start by assuming no filters
             ViewData["Filtering"] = "btn-outline-secondary";
             int numberFilters = 0;
@@ -41,16 +36,28 @@ namespace NIA_4_CRM.Controllers
 
             // Start with Includes to ensure related entities are loaded
             var opportunities = _context.Opportunities
-                . Where(c => !c.IsArchived)
                 .Include(o => o.OpportunityStatus)
                 .AsNoTracking();
 
             // Apply filters based on the provided parameters
             if (OpportunityStatusID.HasValue)
             {
-                opportunities = opportunities.Where(o => o.OpportunityStatusID == OpportunityStatusID);
+                if (OpportunityStatusID == -1) // Special value for "Archived"
+                {
+                    opportunities = opportunities.Where(o => o.IsArchived);
+                }
+                else
+                {
+                    opportunities = opportunities.Where(o => o.OpportunityStatusID == OpportunityStatusID && !o.IsArchived);
+                }
                 numberFilters++;
             }
+            else
+            {
+                // Default behavior - only show non-archived opportunities
+                opportunities = opportunities.Where(o => !o.IsArchived);
+            }
+            
             if (!String.IsNullOrEmpty(SearchString))
             {
                 opportunities = opportunities.Where(o => o.OpportunityName.ToUpper().Contains(SearchString.ToUpper()));
@@ -86,8 +93,8 @@ namespace NIA_4_CRM.Controllers
             {
                 if (sortDirection == "asc")
                 {
-                   opportunities=opportunities
-                        .OrderByDescending(p => p.OpportunityStatus);
+                    opportunities = opportunities
+                         .OrderByDescending(p => p.OpportunityStatus);
                 }
                 else
                 {
@@ -95,7 +102,7 @@ namespace NIA_4_CRM.Controllers
                         .OrderBy(p => p.OpportunityStatus);
                 }
             }
-            else 
+            else
             {
                 if (sortDirection == "asc")
                 {
@@ -112,7 +119,7 @@ namespace NIA_4_CRM.Controllers
 
                 }
             }
-           
+
             //Set sort for next time
             ViewData["sortField"] = sortField;
             ViewData["sortDirection"] = sortDirection;
@@ -148,7 +155,11 @@ namespace NIA_4_CRM.Controllers
         // GET: Opportunities/Create
         public IActionResult Create()
         {
-            ViewData["OpportunityStatusID"] = new SelectList(_context.OpportunityStatuses, "ID", "Status");
+            // Filter out the "Closed" status when creating a new opportunity
+            ViewData["OpportunityStatusID"] = new SelectList(
+                _context.OpportunityStatuses.Where(s => s.Status != "Closed"),
+                "ID",
+                "Status");
             return View();
         }
 
@@ -300,17 +311,36 @@ namespace NIA_4_CRM.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> RecoverConfirmed(int id)
         {
-            var opportunitie = await _context.Opportunities.FindAsync(id);
-            if (opportunitie == null)
+            var opportunity = await _context.Opportunities
+                .Include(o => o.OpportunityStatus) // Include the status to check its value
+                .FirstOrDefaultAsync(o => o.ID == id);
+        
+            if (opportunity == null)
             {
                 return NotFound();
             }
 
-            opportunitie.IsArchived = false;
-            _context.Opportunities.Update(opportunitie);
+            // Set IsArchived to false
+            opportunity.IsArchived = false;
+        
+            // Check if the status is "Closed" and change it to "New"
+            if (opportunity.OpportunityStatus?.Status == "Closed")
+            {
+                // Find the ID of the "New" status
+                var newStatusId = await _context.OpportunityStatuses
+                    .Where(s => s.Status == "New")
+                    .Select(s => s.ID)
+                    .FirstOrDefaultAsync();
+            
+                // Set the status to "New"
+                opportunity.OpportunityStatusID = newStatusId;
+            }
+        
+            // Update the opportunity
+            _context.Opportunities.Update(opportunity);
             await _context.SaveChangesAsync();
 
-            TempData["SuccessMessage"] = "Opportunities successfully recovered.";
+            TempData["SuccessMessage"] = "Opportunity successfully recovered.";
             return RedirectToAction(nameof(Index));
         }
 
@@ -376,16 +406,25 @@ namespace NIA_4_CRM.Controllers
             }
         }
 
-        //Added by sandip acharya to create dropdwon list for filter
         private void PopulateDropDownLists()
         {
             // Fetch the list of opportunity statuses from the database
             var opportunityStatuses = _context.OpportunityStatuses
+                .Where(os => os.Status != "Closed")  // Filter out the "Closed" status
                 .OrderBy(os => os.Status)
                 .ToList();
-
-            // Add the list to the ViewBag for use in the view
-            ViewBag.OpportunityStatusID = new SelectList(opportunityStatuses, "ID", "Status");
+            
+            // Create a SelectList with the statuses
+            var statusList = new SelectList(opportunityStatuses, "ID", "Status");
+            
+            // Create a list to hold all options including "Archived"
+            var selectListItems = statusList.ToList();
+            
+            // Add a special option for "Archived" with a value that doesn't conflict with existing IDs
+            selectListItems.Add(new SelectListItem { Text = "Archived", Value = "-1" });
+            
+            // Add the modified list to the ViewBag
+            ViewBag.OpportunityStatusID = new SelectList(selectListItems, "Value", "Text");
         }
         private bool OpportunityExists(int id)
         {
