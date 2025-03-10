@@ -149,7 +149,7 @@ body {
     border-block-color: #AD1414
 }
 
-h3 {
+h3, h2 {
     color: #ad1414
 }
 
@@ -192,4 +192,30 @@ h3 {
         border-color: #333;
         background-color: transparent;
         color: #333;
+    }
+
+.required {
+    color: #AD1414;
+}
+
+.new {
+    background-color: #AD1414;
+    color: white;
+    border-block-color: #AD1414
+}
+
+.custom-red {
+    background-color: #AD1414 !important;
+    color: white !important;
+    border-color: #AD1414 !important;
+}
+
+    .custom-red:hover {
+        background-color: #ad1414;
+        border-color: #ad1414;
+    }
+
+    .custom-red:hover {
+        outline: none !important;
+        box-shadow: none !important;
     }

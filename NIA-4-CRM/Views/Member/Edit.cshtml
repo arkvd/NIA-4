@@ -14,11 +14,11 @@
                 <input type="hidden" asp-for="ID" />
 
                 <div class="row">
-                    <p class="text-danger">* indicates required fields</p>
+                    <p class="required">* indicates required fields</p>
                     <!-- Left Column -->
                     <div class="col-md-6">
                         <div class="form-group mb-3">
-                            <label asp-for="MemberName" class="fw-semibold">Member Name <span class="text-danger">*</span></label>
+                            <label asp-for="MemberName" class="fw-semibold">Member Name <span class="required">*</span></label>
                             <input asp-for="MemberName" class="form-control" />
                             <span asp-validation-for="MemberName" class="text-danger"></span>
                         </div>
@@ -28,7 +28,7 @@
                             <span asp-validation-for="MemberJoinDate" class="text-danger"></span>
                         </div>
                         <div class="form-group mb-3">
-                            <label asp-for="MemberSize" class="fw-semibold">Member Size <span class="text-danger">*</span></label>
+                            <label asp-for="MemberSize" class="fw-semibold">Member Size <span class="required">*</span></label>
                             <input asp-for="MemberSize" class="form-control" />
                             <span asp-validation-for="MemberSize" class="text-danger"></span>
                         </div>
@@ -42,12 +42,12 @@
                     <!-- Right Column -->
                     <div class="col-md-6">
                         <div class="form-group mb-3">
-                            <label asp-for="MemberCity" class="fw-semibold">City <span class="text-danger">*</span></label>
+                            <label asp-for="MemberCity" class="fw-semibold">City <span class="required">*</span></label>
                             <input asp-for="MemberCity" class="form-control" />
                             <span asp-validation-for="MemberCity" class="text-danger"></span>
                         </div>
                         <div class="form-group mb-3">
-                            <label asp-for="MemberStreet" class="fw-semibold">Street <span class="text-danger">*</span></label>
+                            <label asp-for="MemberStreet" class="fw-semibold">Street <span class="required">*</span></label>
                             <input asp-for="MemberStreet" class="form-control" />
                             <span asp-validation-for="MemberStreet" class="text-danger"></span>
                         </div>
@@ -146,7 +146,7 @@
 
                 <!-- Submit Button -->
                 <div class="text-center mt-4">
-                    <input type="submit" id="btnSubmit" value="Save Changes" class="btn btn-danger px-4 py-2" />
+                    <input type="submit" id="btnSubmit" value="Save Changes" class="btn btn-danger px-4 py-2 " style="background-color: #AD1414; color:white;" />
                     <a asp-action="Index" class="btn btn-outline-dark ms-3">
                         <i class="bi bi-arrow-left"></i> Back to Members
                     </a>
