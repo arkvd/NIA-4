@@ -16,18 +16,20 @@
 
 <div class="container mt-5">
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
-        <h2 class="mb-3 mb-md-0">Contact List</h2> <!-- Adjusts margin for smaller screens -->
+        <h1 class="mb-3 mb-md-0">Contact List</h1>
 
-        <div class="d-flex">
-
-
-            <a asp-action="Create" id="new" class="btn p-2 custom-btn-color d-flex align-items-center">
-                <i class="bi bi-plus fs-4"></i><span class="ms-2">Add New Contact</span>
+        <div>
+            <a asp-controller="Contact" asp-action="Download" class="btn btn-outline-dark btn-sm d-flex align-items-center px-2 py-1">
+                <i class="bi bi-download fs-5"></i><span class="ms-1" style="font-size: 0.85rem;">Download Contacts</span>
+            </a>
+            <br />
+            <a asp-action="Create" id="new" class="btn btn-danger btn-sm d-flex align-items-center px-2 py-1">
+                <i class="bi bi-plus fs-5"></i><span class="ms-1" style="font-size: 0.85rem;">Add New Contact</span>
             </a>
         </div>
     </div>
 
-    <!-- success message -->
+    <!-- Success Message -->
     @if (TempData["SuccessMessage"] != null)
     {
         <div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
@@ -36,6 +38,7 @@
         </div>
     }
 
+    <!-- Filter Section -->
     <form asp-action="Index" method="get">
         <input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
         <input type="hidden" name="sortField" value="@ViewData["sortField"]" />
@@ -59,36 +62,38 @@
                             @Html.TextBox("SearchString", null, new { @class = "form-control" })
                         </div>
                         <div class="form-group col-md-4 align-self-end">
-                            <input type="submit" name="actionButton" value="Filter" class="btn btn-outline-primary" />
+                            <input type="submit" name="actionButton" id="new" value="Filter" class="btn btn-outline-primary" />
                             <a asp-action="Index" class="btn btn-outline-dark">Clear</a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+        <br />
 
+        <!-- Responsive Table -->
         <div class="table-responsive">
             <table class="table table-striped table-hover align-middle">
-                <thead>
+                <thead class="align-middle">
                     <tr>
-                        <th>
-                            <a asp-action="Index" asp-route-sortField="First Name" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
-                                First Name @sortOrderIcon("First Name")
+                        <th class="fw-bold">
+                            <a asp-action="Index" asp-route-sortField="ContactFirstName" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+                                First Name @sortOrderIcon("ContactFirstName")
                             </a>
                         </th>
-                        <th>
-                            <a asp-action="Index" asp-route-sortField="Last Name" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
-                                Last Name @sortOrderIcon("Last Name")
+                        <th class="fw-bold">
+                            <a asp-action="Index" asp-route-sortField="ContactLastName" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+                                Last Name @sortOrderIcon("ContactLastName")
                             </a>
                         </th>
-                        <th>Email Address</th>
-                        <th>
-                            <a asp-action="Index" asp-route-sortField="Department" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
-                                Department @sortOrderIcon("Department")
+                        <th class="fw-bold text-center">Email Adderss</th>
+                        <th class="fw-bold">
+                            <a asp-action="Index" asp-route-sortField="ContactDepartment" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
+                                Department @sortOrderIcon("ContactDepartment")
                             </a>
                         </th>
-                        <th>Member</th>
-                        <th>Actions</th>
+                        <th class="fw-bold text-center">Member</th>
+                        <th class="fw-bold text-center">Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -101,45 +106,57 @@
                                 <a href="mailto:@item.ContactEmail">@item.ContactEmail</a>
                             </td>
                             <td>@Html.DisplayFor(modelItem => item.ContactDepartment)</td>
-                            <td>
-                                @{
+                            <td class="text-center">
+                                @if (item.MemberContacts.Any())
+                                {
+                                    var firstMember = item.MemberContacts.First().Member.MemberName;
                                     int specCount = item.MemberContacts.Count;
-                                    if (specCount > 0)
+                                    if (specCount > 1)
                                     {
-                                        string firstSpec = item.MemberContacts.FirstOrDefault().Member.MemberName;
-                                        if (specCount > 1)
-                                        {
-                                            string specList = "";
-                                            var s = item.MemberContacts.ToList();
-                                            for (int i = 1; i < specCount; i++)
+                                        <a class="text-decoration-none text-primary" role="button" data-bs-toggle="collapse" href="#collapseMember@(item.ID)"
+                                           aria-expanded="false" aria-controls="collapseMember@(item.ID)">
+                                            @firstMember <span class="badge bg-info">@specCount</span>
+                                        </a>
+                                        <div class="collapse small" id="collapseMember@(item.ID)">
+                                            @foreach (var mc in item.MemberContacts.Skip(1))
                                             {
-                                                specList += s[i].Member.MemberName + " <br />";
+                                                <div>@mc.Member.MemberName</div>
                                             }
-                                            <a class="" role="button" data-bs-toggle="collapse" href="#collapseSpecalty@(item.ID)"
-                                               aria-expanded="false" aria-controls="collapseSpecalty@(item.ID)">
-                                                @firstSpec <span class="badge bg-info">@specCount</span>
-                                            </a>
-                                            <div class="collapse" id="collapseSpecalty@(item.ID)">
-                                                @Html.Raw(specList)
-                                            </div>
-                                        }
-                                        else
-                                        {
-                                            @firstSpec
-                                        }
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        @firstMember
                                     }
                                 }
+                                else
+                                {
+                                    <span class="text-muted">No Member</span>
+                                }
                             </td>
-                            <td>
-                                <a asp-action="Edit" asp-route-id="@item.ID" class="btn  custom-red btn-sm">Edit</a>
-                                <a asp-action="Details" asp-route-id="@item.ID" class="btn custom-red btn-sm">Details</a>
-                                <a asp-action="Delete" asp-route-id="@item.ID" class="btn custom-red btn-sm">Archive</a>
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.ID" class="btn custom-red btn-sm">Edit</a>
+                                    <a asp-action="Details" asp-route-id="@item.ID" class="btn custom-red btn-sm">Details</a>
+                                    <a asp-action="Delete" asp-route-id="@item.ID" class="btn custom-red btn-sm">Archive</a>
+                                </div>
                             </td>
                         </tr>
                     }
                 </tbody>
             </table>
         </div>
-        <partial name="_PagingNavBar" />
     </form>
+
+    <!-- Pagination -->
+    <partial name="_PagingNavBar" />
 </div>
+
+@section Scripts {
+    <script type="text/javascript">
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+    </script>
+}

@@ -14,8 +14,7 @@
     }
 }
 
-
-<!-- success message -->
+<!-- Success Message -->
 @if (TempData["SuccessMessage"] != null)
 {
     <div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
@@ -24,33 +23,21 @@
     </div>
 }
 
-
 <div class="container mt-5">
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
-        <h2 class="mb-3 mb-md-0">NIA Opportunities</h2>
-
-
-        <a asp-action="Create" id="new" class="btn btn-danger d-flex align-items-center">
-            <i class="bi bi-plus fs-4"></i><span class="ms-1">Add New Opportunity</span>
-        </a>
-
+        <h1 class="mb-3 mb-md-0">NIA Opportunities</h1>
+        <div>
+            <a asp-controller="Opportunities" asp-action="Download" class="btn btn-outline-dark btn-sm d-flex align-items-center px-2 py-1">
+                <i class="bi bi-download fs-5"></i><span class="ms-1" style="font-size: 0.85rem;">Download Opportunity</span>
+            </a>
+            <br />
+            <a asp-action="Create" id="new" class="btn btn-danger btn-sm d-flex align-items-center px-2 py-1">
+                <i class="bi bi-plus fs-5"></i><span class="ms-1" style="font-size: 0.85rem;">Add New Opportunity</span>
+            </a>
+        </div>
     </div>
 
-
-    @*   <p>
-        <a asp-action="Create" id="new" class="btn btn-primary">Add Opportunity</a>
-    </p>
-
-    <a asp-controller="Opportunities" asp-action="Download" class="btn p-2 custom-btn-color d-flex align-items-center">
-        <i class="bi bi-download fs-4"></i><span class="ms-1">Download Opportunities </span>
-    </a> *@
-
-
-    @*  Filter added by Sandip Acharya * *@
-
-    <p>
-
-    </p>
+    <!-- Filter Section -->
     <form asp-action="Index" method="get">
         <input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
         <input type="hidden" name="sortField" value="@ViewData["sortField"]" />
@@ -70,19 +57,15 @@
                             @Html.TextBox("SearchString", null, new { @class = "form-control" })
                         </div>
                         <div class="form-group col-md-4 align-self-end">
-                            <input type="submit" name="actionButton" value="Filter" class="btn btn-outline-primary" />
+                            <input type="submit" name="actionButton" id="new" value="Filter" class="btn btn-outline-primary" />
                             <a asp-action="Index" class="btn btn-outline-dark">Clear</a>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-
-
-
-
-
-
+        <br />
+        <!-- Table Section -->
         <div class="table-responsive">
             <table class="table table-striped table-hover align-middle">
                 <thead>
@@ -92,41 +75,34 @@
                                 Name @sortOrderIcon("Name")
                             </a>
                         </th>
-                        <th><input type="submit" value="Email Adderss" class="btn btn-toolbar" /></th>
-                        <th><input type="submit" value="Phone Number" class="btn btn-toolbar" /></th>
-                        @*  <th><input type="submit" value="Note" class="btn btn-toolbar" /></th> *@
+                        <th class="fw-bold">Email Address</th>
+                        <th class="fw-bold">Phone Number</th>
                         <th>
                             <a asp-action="Index" asp-route-sortField="Status" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
                                 Status @sortOrderIcon("Status")
                             </a>
                         </th>
-                        <th><input type="submit" value="Actions" class="btn btn-toolbar" /></th>
+                        <th class="fw-bold text-center">Actions</th> <!-- Centered Header -->
                     </tr>
                 </thead>
                 <tbody>
                     @foreach (var item in Model)
                     {
                         <tr>
-                            <td>
-                                @Html.DisplayFor(modelItem => item.OpportunityName)
-                            </td>
+                            <td>@Html.DisplayFor(modelItem => item.OpportunityName)</td>
                             <td>
                                 <a href="mailto:@item.OpportunityEmail">@item.OpportunityEmail</a>
                             </td>
                             <td>
                                 <a href="tel:@item.PhoneFormat">@item.PhoneFormat</a>
                             </td>
-                            @*  <td>
-                            @Html.DisplayFor(modelItem => item.OpportunityNote)
-                        </td> *@
-                            <td>
-                                @Html.DisplayFor(modelItem => item.OpportunityStatus.Status)
-                            </td>
+                            <td>@Html.DisplayFor(modelItem => item.OpportunityStatus.Status)</td>
 
-                            <td>
-                                <div class="text-end" style="white-space: nowrap;">
-                                    <a asp-action="Edit" asp-route-id="@item.ID" class="btn custom-red btn-sm">Edit</a> |
-                                    <a asp-action="Details" asp-route-id="@item.ID" class="btn custom-red btn-sm">Details</a> |
+                            <!-- Center aligned actions -->
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a asp-action="Edit" asp-route-id="@item.ID" class="btn custom-red btn-sm">Edit</a>
+                                    <a asp-action="Details" asp-route-id="@item.ID" class="btn custom-red btn-sm">Details</a>
                                     <a asp-action="Delete" asp-route-id="@item.ID" class="btn custom-red btn-sm">Archive</a>
                                 </div>
                             </td>
@@ -134,15 +110,18 @@
                     }
                 </tbody>
             </table>
-            <partial name="_PagingNavBar" />
+        </div>
     </form>
-    @section Scripts {
-        <script type="text/javascript">
-            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-                return new bootstrap.Tooltip(tooltipTriggerEl)
-            })
-        </script>
-    }
+
+    <!-- Pagination -->
+    <partial name="_PagingNavBar" />
 </div>
-</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl)
+        })
+    </script>
+}
