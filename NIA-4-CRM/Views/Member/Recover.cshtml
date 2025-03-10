@@ -1,0 +1,112 @@
+﻿@* 
+ - Created by Sandip Acharya
+ - No restriction for desiging and chnaging fields
+ - i have used fields of delete/archive
+*@
+@model NIA_4_CRM.Models.Member
+
+@{
+    ViewData["Title"] = "Recover Member";
+}
+
+<h2>Recover Member</h2>
+
+<h3>Are you sure you want to recover this member?</h3>
+<div>
+    <h4>Member Details</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MemberName)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MemberName)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MemberJoinDate)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MemberJoinDate)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MemberSize)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MemberSize)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MemberLogo)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MemberLogo)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MemberWebsite)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MemberWebsite)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MemberCity)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MemberCity)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MemberStreet)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MemberStreet)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MemberPostalCode)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MemberPostalCode)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MemberNote)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.MemberNote)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.MemberMemberships)
+        </dt>
+        <dd class="col-sm-10">
+            @{
+                int specCount = Model.MemberMemberships.Count;
+                if (specCount > 0)
+                {
+                    string firstSpec = Model.MemberMemberships.FirstOrDefault().Membership.MembershipType;
+                    if (specCount > 1)
+                    {
+                        string specList = "";//Html string of specialty names separated by <br /> tags
+                        var s = Model.MemberMemberships.ToList();
+                        for (int i = 1; i < specCount; i++)//Skip the first because we have it already
+                        {
+                            specList += s[i].Membership.MembershipType + " <br />";
+                        }
+                        <a class="" role="button" data-bs-toggle="collapse" href="#collapseSpecalty@(Model.ID)"
+                           aria-expanded="false" aria-controls="collapseSpecalty@(Model.ID)">
+                            @firstSpec <span class="badge bg-info">@specCount</span>
+                        </a>
+                        <div class="collapse" id="collapseSpecalty@(Model.ID)">
+                            @Html.Raw(specList)
+                        </div>
+                    }
+                    else
+                    {
+                        @firstSpec
+                    }
+                }
+            }
+        </dd>
+    </dl>
+
+    <form asp-action="Recover" method="post">
+        <input type="hidden" asp-for="ID" />
+        <button type="submit" class="btn btn-danger">Confirm Recovery</button>
+        <a asp-action="Archived" class="btn btn-secondary">Back to List</a>
+    </form>
+</div>
