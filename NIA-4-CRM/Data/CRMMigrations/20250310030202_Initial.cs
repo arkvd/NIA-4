@@ -12,6 +12,20 @@ namespace NIA_4_CRM.Data.CRMMigrations
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
+                name: "CancelledMembers",
+                columns: table => new
+                {
+                    ID = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    CancellationReason = table.Column<string>(type: "TEXT", nullable: false),
+                    CancellationDate = table.Column<DateTime>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_CancelledMembers", x => x.ID);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "ContactEmailTypes",
                 columns: table => new
                 {
@@ -98,11 +112,18 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     ContactEmail = table.Column<string>(type: "TEXT", nullable: false),
                     ContactDepartment = table.Column<string>(type: "TEXT", nullable: true),
                     ContactEmailTypeID = table.Column<int>(type: "INTEGER", nullable: false),
-                    IsArchived = table.Column<bool>(type: "INTEGER", nullable: false)
+                    IsArchived = table.Column<bool>(type: "INTEGER", nullable: false),
+                    CancelledMemberID = table.Column<int>(type: "INTEGER", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Contacts", x => x.ID);
+                    table.ForeignKey(
+                        name: "FK_Contacts_CancelledMembers_CancelledMemberID",
+                        column: x => x.CancelledMemberID,
+                        principalTable: "CancelledMembers",
+                        principalColumn: "ID",
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Contacts_ContactEmailTypes_ContactEmailTypeID",
                         column: x => x.ContactEmailTypeID,
@@ -184,33 +205,6 @@ namespace NIA_4_CRM.Data.CRMMigrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "CancelledMembers",
-                columns: table => new
-                {
-                    ID = table.Column<int>(type: "INTEGER", nullable: false)
-                        .Annotation("Sqlite:Autoincrement", true),
-                    CancellationReason = table.Column<string>(type: "TEXT", nullable: false),
-                    CancellationDate = table.Column<DateTime>(type: "TEXT", nullable: false),
-                    MemberID = table.Column<int>(type: "INTEGER", nullable: false),
-                    ContactID = table.Column<int>(type: "INTEGER", nullable: true)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_CancelledMembers", x => x.ID);
-                    table.ForeignKey(
-                        name: "FK_CancelledMembers_Contacts_ContactID",
-                        column: x => x.ContactID,
-                        principalTable: "Contacts",
-                        principalColumn: "ID");
-                    table.ForeignKey(
-                        name: "FK_CancelledMembers_Members_MemberID",
-                        column: x => x.MemberID,
-                        principalTable: "Members",
-                        principalColumn: "ID",
-                        onDelete: ReferentialAction.Cascade);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "MemberContacts",
                 columns: table => new
                 {
@@ -235,14 +229,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_CancelledMembers_ContactID",
-                table: "CancelledMembers",
-                column: "ContactID");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_CancelledMembers_MemberID",
-                table: "CancelledMembers",
-                column: "MemberID");
+                name: "IX_Contacts_CancelledMemberID",
+                table: "Contacts",
+                column: "CancelledMemberID");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Contacts_ContactEmail",
@@ -280,9 +269,6 @@ namespace NIA_4_CRM.Data.CRMMigrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "CancelledMembers");
-
-            migrationBuilder.DropTable(
                 name: "MemberContacts");
 
             migrationBuilder.DropTable(
@@ -308,6 +294,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
 
             migrationBuilder.DropTable(
                 name: "OpportunityStatuses");
+
+            migrationBuilder.DropTable(
+                name: "CancelledMembers");
 
             migrationBuilder.DropTable(
                 name: "ContactEmailTypes");

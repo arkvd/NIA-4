@@ -313,6 +313,7 @@ namespace NIA_4_CRM.Controllers
 
             var contact = await _context.Contacts
                 .Include(c => c.ContactEmailType)
+                .Include(c => c.CancelledMember)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (contact == null)
             {
@@ -350,6 +351,7 @@ namespace NIA_4_CRM.Controllers
             var archivedContacts = await _context.Contacts
                 .Where(c => c.IsArchived)
                 .Include(c => c.ContactEmailType)
+                .Include(c => c.CancelledMember)
                 .ToListAsync();
             return View(archivedContacts);
         }
@@ -365,6 +367,7 @@ namespace NIA_4_CRM.Controllers
 
             var contact = await _context.Contacts
                 .Include(c => c.ContactEmailType)
+                .Include(c => c.CancelledMember)
                 .FirstOrDefaultAsync(m => m.ID == id);
             if (contact == null)
             {

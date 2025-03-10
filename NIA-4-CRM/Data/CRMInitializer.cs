@@ -67,24 +67,24 @@ namespace NIA_4_CRM.Data
                         context.SaveChanges();
                     }
 
-
+                  
                     // Seed Members
                     if (!context.Members.Any())
                     {
                         context.Members.AddRange(
                             new Member { MemberName = "Abatement Technologies", MemberJoinDate = DateTime.Now.AddYears(-2), MemberSize = 50, MemberCity = "St. Catharines", MemberStreet = "123 Main St", MemberPostalCode = "K1A 0B1", MemberWebsite = "http://abc.com", MemberNote = "Key client, high priority" },
-                            new Member { MemberName = "Accelerated Payments", MemberJoinDate = DateTime.Now.AddYears(-1), MemberSize = 200, MemberCity = "Fort Erie", MemberStreet = "456 Market St", MemberPostalCode = "M5V 3L9", MemberWebsite = "http://xyz.com", MemberNote = "Needs follow-up" },
-                            new Member { MemberName = "Radar Technologies", MemberJoinDate = DateTime.Now.AddMonths(-8), MemberSize = 75, MemberCity = "Lincoln", MemberStreet = "789 Broadway", MemberPostalCode = "V6B 1V2", MemberWebsite = "http://lmn.com", MemberNote = "Onboarding in progress" },
-                            new Member { MemberName = "Advance Security", MemberJoinDate = DateTime.Now.AddMonths(-6), MemberSize = 150, MemberCity = "Grimsby", MemberStreet = "101 Park Ave", MemberPostalCode = "T2P 5H1", MemberWebsite = "http://pqr.com", MemberNote = "Slightly dissatisfied" },
-                            new Member { MemberName = "Air Solutions", MemberJoinDate = DateTime.Now.AddMonths(-3), MemberSize = 25, MemberCity = "Pelham", MemberStreet = "202 Elm St", MemberPostalCode = "R3C 4M8", MemberWebsite = "http://def.com", MemberNote = "Promising lead" },
-                            new Member { MemberName = "Skyline Digital", MemberJoinDate = DateTime.Now.AddMonths(-5), MemberSize = 350, MemberCity = "Pelham", MemberStreet = "1111 Oakdale Rd", MemberPostalCode = "H3B 2Y5", MemberWebsite = "http://skyline.com", MemberNote = "Digital marketing specialists" },
-                            new Member { MemberName = "CyberTech Systems", MemberJoinDate = DateTime.Now.AddMonths(-10), MemberSize = 300, MemberCity = "Grimsby", MemberStreet = "404 Queen St", MemberPostalCode = "B3J 1S5", MemberWebsite = "http://cybertech.com", MemberNote = "High potential for growth" },
-                            new Member { MemberName = "NextGen Robotics", MemberJoinDate = DateTime.Now.AddMonths(-4), MemberSize = 100, MemberCity = "Niagara Falls", MemberStreet = "505 Yonge St", MemberPostalCode = "S7K 1J5", MemberWebsite = "http://nextgen.com", MemberNote = "Looking for new partnerships" },
-                            new Member { MemberName = "Green Power Solutions", MemberJoinDate = DateTime.Now.AddMonths(-2), MemberSize = 40, MemberCity = "Pelham", MemberStreet = "606 Oak St", MemberPostalCode = "E2L 4L8", MemberWebsite = "http://greenpower.com", MemberNote = "Eco-friendly initiatives" },
+                            new Member { MemberName = "Accelerated Payments", MemberJoinDate = DateTime.Now.AddYears(-1), MemberSize = 200, MemberCity = "Fort Erie", MemberStreet = "456 Market St", MemberPostalCode = "M5V 3L9", MemberWebsite = "http://xyz.com", MemberNote = "Needs follow-up"},
+                            new Member { MemberName = "Radar Technologies", MemberJoinDate = DateTime.Now.AddMonths(-8), MemberSize = 75, MemberCity = "Lincoln", MemberStreet = "789 Broadway", MemberPostalCode = "V6B 1V2", MemberWebsite = "http://lmn.com", MemberNote = "Onboarding in progress"},
+                            new Member { MemberName = "Advance Security", MemberJoinDate = DateTime.Now.AddMonths(-6), MemberSize = 150, MemberCity = "Grimsby", MemberStreet = "101 Park Ave", MemberPostalCode = "T2P 5H1", MemberWebsite = "http://pqr.com", MemberNote = "Slightly dissatisfied"},
+                            new Member { MemberName = "Air Solutions", MemberJoinDate = DateTime.Now.AddMonths(-3), MemberSize = 25, MemberCity = "Pelham", MemberStreet = "202 Elm St", MemberPostalCode = "R3C 4M8", MemberWebsite = "http://def.com", MemberNote = "Promising lead"},
+                            new Member { MemberName = "Skyline Digital", MemberJoinDate = DateTime.Now.AddMonths(-5), MemberSize = 350, MemberCity = "Pelham", MemberStreet = "1111 Oakdale Rd", MemberPostalCode = "H3B 2Y5", MemberWebsite = "http://skyline.com", MemberNote = "Digital marketing specialists"},
+                            new Member { MemberName = "CyberTech Systems", MemberJoinDate = DateTime.Now.AddMonths(-10), MemberSize = 300, MemberCity = "Grimsby", MemberStreet = "404 Queen St", MemberPostalCode = "B3J 1S5", MemberWebsite = "http://cybertech.com", MemberNote = "High potential for growth"},
+                            new Member { MemberName = "NextGen Robotics", MemberJoinDate = DateTime.Now.AddMonths(-4), MemberSize = 100, MemberCity = "Niagara Falls", MemberStreet = "505 Yonge St", MemberPostalCode = "S7K 1J5", MemberWebsite = "http://nextgen.com", MemberNote = "Looking for new partnerships"},
+                            new Member { MemberName = "Green Power Solutions", MemberJoinDate = DateTime.Now.AddMonths(-2), MemberSize = 40, MemberCity = "Pelham", MemberStreet = "606 Oak St", MemberPostalCode = "E2L 4L8", MemberWebsite = "http://greenpower.com", MemberNote = "Eco-friendly initiatives"},
                             new Member { MemberName = "TechnoWorks", MemberJoinDate = DateTime.Now.AddYears(-1), MemberSize = 200, MemberCity = "Pelham", MemberStreet = "707 Maple St", MemberPostalCode = "G1R 4P5", MemberWebsite = "http://techno.com", MemberNote = "Innovative startup" },
                             new Member { MemberName = "Quantum Industries", MemberJoinDate = DateTime.Now.AddMonths(-7), MemberSize = 250, MemberCity = "St. Catharines", MemberStreet = "808 Birch St", MemberPostalCode = "P7E 5M7", MemberWebsite = "http://quantum.com", MemberNote = "Tech-savvy and expanding" },
-                            new Member { MemberName = "EcoPro Engineering", MemberJoinDate = DateTime.Now.AddMonths(-9), MemberSize = 90, MemberCity = "St. Catharines", MemberStreet = "909 Pine St", MemberPostalCode = "C1A 7V4", MemberWebsite = "http://ecopro.com", MemberNote = "Sustainable growth" },
-                            new Member { MemberName = "Blue Sky Technologies", MemberJoinDate = DateTime.Now.AddYears(-3), MemberSize = 60, MemberCity = "Grimsby", MemberStreet = "1010 Cedar St", MemberPostalCode = "Y1A 3T2", MemberWebsite = "http://bluesky.com", MemberNote = "Stable and reliable" }
+                            new Member { MemberName = "EcoPro Engineering", MemberJoinDate = DateTime.Now.AddMonths(-9), MemberSize = 90, MemberCity = "St. Catharines", MemberStreet = "909 Pine St", MemberPostalCode = "C1A 7V4", MemberWebsite = "http://ecopro.com", MemberNote = "Sustainable growth"},
+                            new Member { MemberName = "Blue Sky Technologies", MemberJoinDate = DateTime.Now.AddYears(-3), MemberSize = 60, MemberCity = "Grimsby", MemberStreet = "1010 Cedar St", MemberPostalCode = "Y1A 3T2", MemberWebsite = "http://bluesky.com", MemberNote = "Stable and reliable"}
                         );
                         context.SaveChanges();
                     }
@@ -237,21 +237,33 @@ namespace NIA_4_CRM.Data
                         context.SaveChanges();
                     }
 
+                    // Seed Cancelled Members
+                    if (!context.CancelledMembers.Any())
+                    {
+                        context.CancelledMembers.AddRange(
+                            new CancelledMember { ID = 1, CancellationReason = "Moved away", CancellationDate = DateTime.Now.AddMonths(-3) },
+                            new CancelledMember { ID = 2, CancellationReason = "Financial reasons", CancellationDate = DateTime.Now.AddMonths(-2) },
+                            new CancelledMember { ID = 3, CancellationReason = "Dissatisfied", CancellationDate = DateTime.Now.AddMonths(-1) },
+                            new CancelledMember { ID = 4, CancellationReason = "Health issues", CancellationDate = DateTime.Now.AddDays(-20) },
+                            new CancelledMember { ID = 5, CancellationReason = "Other", CancellationDate = DateTime.Now.AddDays(-10) }
+                        );
+                        context.SaveChanges();
+                    }
 
                     // Seed Contacts
                     if (!context.Contacts.Any())
                     {
                         context.Contacts.AddRange(
-                            new Contact { ID = 1, ContactFirstName = "John", ContactLastName = "Doe", ContactPhone = "1234567890", ContactEmail = "john@email.com", ContactDepartment = "Sales", ContactEmailTypeID = 1 },
-                            new Contact { ID = 2, ContactFirstName = "Jane", ContactLastName = "Smith", ContactPhone = "9876543210", ContactEmail = "jane@email.com", ContactDepartment = "Marketing", ContactEmailTypeID = 2 },
-                            new Contact { ID = 3, ContactFirstName = "Alice", ContactLastName = "Brown", ContactPhone = "5551234567", ContactEmail = "alice@email.com", ContactDepartment = "IT", ContactEmailTypeID = 3 },
-                            new Contact { ID = 4, ContactFirstName = "Bob", ContactLastName = "White", ContactPhone = "7778889999", ContactEmail = "bob@email.com", ContactDepartment = "HR", ContactEmailTypeID = 2 },
-                            new Contact { ID = 5, ContactFirstName = "Eve", ContactLastName = "Davis", ContactPhone = "2223334444", ContactEmail = "eve@email.com", ContactDepartment = "Finance", ContactEmailTypeID = 3 },
-                            new Contact { ID = 6, ContactFirstName = "Emma", ContactLastName = "Garcia", ContactPhone = "5556667777", ContactEmail = "emma.garcia@email.com", ContactDepartment = "HR", ContactEmailTypeID = 2 },
-                            new Contact { ID = 7, ContactFirstName = "Lucas", ContactLastName = "Martinez", ContactPhone = "8887776666", ContactEmail = "lucas.martinez@email.com", ContactDepartment = "Operations", ContactEmailTypeID = 3 },
-                            new Contact { ID = 8, ContactFirstName = "Sophia", ContactLastName = "Rodriguez", ContactPhone = "4445556666", ContactEmail = "sophia.rodriguez@email.com", ContactDepartment = "Finance", ContactEmailTypeID = 1 },
-                            new Contact { ID = 9, ContactFirstName = "David", ContactLastName = "Hernandez", ContactPhone = "7776665555", ContactEmail = "david.hernandez@email.com", ContactDepartment = "IT", ContactEmailTypeID = 2 },
-                            new Contact { ID = 10, ContactFirstName = "Mia", ContactLastName = "Lopez", ContactPhone = "9998887777", ContactEmail = "mia.lopez@email.com", ContactDepartment = "Customer Support", ContactEmailTypeID = 3 }
+                            new Contact { ID = 1, ContactFirstName = "John", ContactLastName = "Doe", ContactPhone = "1234567890", ContactEmail = "john@email.com", ContactDepartment = "Sales", ContactEmailTypeID = 1, CancelledMemberID = 1 },
+                            new Contact { ID = 2, ContactFirstName = "Jane", ContactLastName = "Smith", ContactPhone = "9876543210", ContactEmail = "jane@email.com", ContactDepartment = "Marketing", ContactEmailTypeID = 2, CancelledMemberID = 2 },
+                            new Contact { ID = 3, ContactFirstName = "Alice", ContactLastName = "Brown", ContactPhone = "5551234567", ContactEmail = "alice@email.com", ContactDepartment = "IT", ContactEmailTypeID = 3, CancelledMemberID = 3 },
+                            new Contact { ID = 4, ContactFirstName = "Bob", ContactLastName = "White", ContactPhone = "7778889999", ContactEmail = "bob@email.com", ContactDepartment = "HR", ContactEmailTypeID = 2 , CancelledMemberID = 4 },
+                            new Contact { ID = 5, ContactFirstName = "Eve", ContactLastName = "Davis", ContactPhone = "2223334444", ContactEmail = "eve@email.com", ContactDepartment = "Finance", ContactEmailTypeID = 3, CancelledMemberID = 1 },
+                            new Contact { ID = 6, ContactFirstName = "Emma", ContactLastName = "Garcia", ContactPhone = "5556667777", ContactEmail = "emma.garcia@email.com", ContactDepartment = "HR", ContactEmailTypeID = 2, CancelledMemberID = 2},
+                            new Contact { ID = 7, ContactFirstName = "Lucas", ContactLastName = "Martinez", ContactPhone = "8887776666", ContactEmail = "lucas.martinez@email.com", ContactDepartment = "Operations", ContactEmailTypeID = 3, CancelledMemberID = 3 },
+                            new Contact { ID = 8, ContactFirstName = "Sophia", ContactLastName = "Rodriguez", ContactPhone = "4445556666", ContactEmail = "sophia.rodriguez@email.com", ContactDepartment = "Finance", ContactEmailTypeID = 1, CancelledMemberID = 1 },
+                            new Contact { ID = 9, ContactFirstName = "David", ContactLastName = "Hernandez", ContactPhone = "7776665555", ContactEmail = "david.hernandez@email.com", ContactDepartment = "IT", ContactEmailTypeID = 2, CancelledMemberID = 2 },
+                            new Contact { ID = 10, ContactFirstName = "Mia", ContactLastName = "Lopez", ContactPhone = "9998887777", ContactEmail = "mia.lopez@email.com", ContactDepartment = "Customer Support", ContactEmailTypeID = 3, CancelledMemberID = 1 }
                         );
                         context.SaveChanges();
                     }
@@ -279,18 +291,7 @@ namespace NIA_4_CRM.Data
                         context.SaveChanges();
                     }
 
-                    // Seed Cancelled Members
-                    if (!context.CancelledMembers.Any())
-                    {
-                        context.CancelledMembers.AddRange(
-                            new CancelledMember { ID = 1, CancellationReason = "Moved away", CancellationDate = DateTime.Now.AddMonths(-3), MemberID = 1 },
-                            new CancelledMember { ID = 2, CancellationReason = "Financial reasons", CancellationDate = DateTime.Now.AddMonths(-2), MemberID = 2 },
-                            new CancelledMember { ID = 3, CancellationReason = "Dissatisfied", CancellationDate = DateTime.Now.AddMonths(-1), MemberID = 3 },
-                            new CancelledMember { ID = 4, CancellationReason = "Health issues", CancellationDate = DateTime.Now.AddDays(-20), MemberID = 4 },
-                            new CancelledMember { ID = 5, CancellationReason = "Other", CancellationDate = DateTime.Now.AddDays(-10), MemberID = 5 }
-                        );
-                        context.SaveChanges();
-                    }
+                    
 
 					// Seed data for NAICS Code
 					if (!context.NAICSCodes.Any())

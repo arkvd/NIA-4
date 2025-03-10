@@ -66,8 +66,8 @@ namespace NIA_4_CRM.Models
 		[Display(Name = "Membership")]
 		public ICollection<MemberMembership> MemberMemberships { get; set; } = new HashSet<MemberMembership>();
 
-		public ICollection<CancelledMember> CancelledMembers { get; set; } = new HashSet<CancelledMember>();
-
+        //public ICollection<CancelledMember> CancelledMembers { get; set; } = new HashSet<CancelledMember>();
+     
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
         {
             if (MemberSize <= 0)

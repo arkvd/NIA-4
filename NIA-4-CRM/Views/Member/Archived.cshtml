@@ -16,6 +16,7 @@
                     <th>@Html.DisplayNameFor(model => model.First().MemberSize)</th>
                     <th>@Html.DisplayNameFor(model => model.First().MemberCity)</th>
                     <th>@Html.DisplayNameFor(model => model.First().MemberStreet)</th>
+              
                     <th>Membership Type</th>
                     <th class="text-center">Actions</th>
                 </tr>
@@ -29,6 +30,7 @@
                         <td>@Html.DisplayFor(modelItem => item.MemberSize)</td>
                         <td>@Html.DisplayFor(modelItem => item.MemberCity)</td>
                         <td>@Html.DisplayFor(modelItem => item.MemberStreet)</td>
+                        
                         <td>
                             @{
                                 int specCount = item.MemberMemberships.Count;

@@ -11,7 +11,7 @@ using NIA_4_CRM.Data;
 namespace NIA_4_CRM.Data.CRMMigrations
 {
     [DbContext(typeof(CrmContext))]
-    [Migration("20250309211557_Initial")]
+    [Migration("20250310030202_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -33,17 +33,7 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
-                    b.Property<int?>("ContactID")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("MemberID")
-                        .HasColumnType("INTEGER");
-
                     b.HasKey("ID");
-
-                    b.HasIndex("ContactID");
-
-                    b.HasIndex("MemberID");
 
                     b.ToTable("CancelledMembers");
                 });
@@ -52,6 +42,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CancelledMemberID")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("ContactDepartment")
@@ -82,6 +75,8 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .HasColumnType("INTEGER");
 
                     b.HasKey("ID");
+
+                    b.HasIndex("CancelledMemberID");
 
                     b.HasIndex("ContactEmail")
                         .IsUnique();
@@ -282,28 +277,21 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     b.ToTable("OpportunityStatuses");
                 });
 
-            modelBuilder.Entity("NIA_4_CRM.Models.CancelledMember", b =>
+            modelBuilder.Entity("NIA_4_CRM.Models.Contact", b =>
                 {
-                    b.HasOne("NIA_4_CRM.Models.Contact", null)
-                        .WithMany("Workouts")
-                        .HasForeignKey("ContactID");
-
-                    b.HasOne("NIA_4_CRM.Models.Member", "Member")
-                        .WithMany("CancelledMembers")
-                        .HasForeignKey("MemberID")
+                    b.HasOne("NIA_4_CRM.Models.CancelledMember", "CancelledMember")
+                        .WithMany()
+                        .HasForeignKey("CancelledMemberID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Member");
-                });
-
-            modelBuilder.Entity("NIA_4_CRM.Models.Contact", b =>
-                {
                     b.HasOne("NIA_4_CRM.Models.ContactEmailType", "ContactEmailType")
                         .WithMany()
                         .HasForeignKey("ContactEmailTypeID")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("CancelledMember");
 
                     b.Navigation("ContactEmailType");
                 });
@@ -379,14 +367,10 @@ namespace NIA_4_CRM.Data.CRMMigrations
             modelBuilder.Entity("NIA_4_CRM.Models.Contact", b =>
                 {
                     b.Navigation("MemberContacts");
-
-                    b.Navigation("Workouts");
                 });
 
             modelBuilder.Entity("NIA_4_CRM.Models.Member", b =>
                 {
-                    b.Navigation("CancelledMembers");
-
                     b.Navigation("MemberContacts");
 
                     b.Navigation("MemberMemberships");

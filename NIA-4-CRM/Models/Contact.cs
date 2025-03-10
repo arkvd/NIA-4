@@ -59,7 +59,8 @@ namespace NIA_4_CRM.Models
         [Display(Name = "Archived")]
         public bool IsArchived { get; set; } = false;
 
-        public ICollection<CancelledMember> Workouts { get; set; } = new HashSet<CancelledMember>();
+        public int CancelledMemberID { get; set; }
+        public CancelledMember? CancelledMember { get; set; }
 
     }
 }

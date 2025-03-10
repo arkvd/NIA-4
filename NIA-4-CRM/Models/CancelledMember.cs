@@ -13,10 +13,7 @@ namespace NIA_4_CRM.Models
 
         [Display(Name = "Cancellation Date")]
         [Required(ErrorMessage = "Cancellation date is required.")]
-        public DateTime CancellationDate { get; set; }
+        public DateTime CancellationDate { get; set; } 
 
-        [Display(Name = "Member")]
-        public int MemberID { get; set; }
-        public Member Member { get; set; }
     }
 }
