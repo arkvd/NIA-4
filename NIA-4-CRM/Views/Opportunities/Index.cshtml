@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Index";
 }
+
 @{
     string sortOrderIcon(string column)
     {
@@ -106,7 +107,7 @@
             <tbody>
                 @foreach (var item in Model)
                 {
-                    <tr>
+                    <tr class="@(item.IsArchived ? "archived-row" : "")">
                         <td>
                             @Html.DisplayFor(modelItem => item.OpportunityName)
                         </td>
@@ -122,24 +123,38 @@
                         <td>
                             @Html.DisplayFor(modelItem => item.OpportunityStatus.Status)
                         </td>
-                        <td>
-                            <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
-                            <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
-                            <a asp-action="Delete" asp-route-id="@item.ID">Archive</a>
-                        </td>
+                            @if (item.IsArchived)
+                            {
+                                <td>
+                                    <!-- Actions for archived opportunities -->
+                                    <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                                    <a asp-action="Recover" asp-route-id="@item.ID">Recover</a>
+                                </td>
+
+                            }
+                            else
+                            {
+                                <td>
+                                    <!-- Actions for active opportunities -->
+                                    <a asp-action="Edit" asp-route-id="@item.ID">Edit</a> |
+                                    <a asp-action="Details" asp-route-id="@item.ID">Details</a> |
+                                    <a asp-action="Delete" asp-route-id="@item.ID">Archive</a>
+                                </td>
+
+                            }
                     </tr>
                 }
             </tbody>
         </table>
             <partial name="_PagingNavBar" />
-    </form>
-    @section Scripts {
-        <script type="text/javascript">
-            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
-            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
-                return new bootstrap.Tooltip(tooltipTriggerEl)
-            })
-        </script>
-    }
+        </form>
+        @section Scripts {
+            <script type="text/javascript">
+                var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+                var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                    return new bootstrap.Tooltip(tooltipTriggerEl)
+                })
+            </script>
+        }
+        </div>
     </div>
-</div>
