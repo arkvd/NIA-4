@@ -196,6 +196,7 @@ namespace NIA_4_CRM.Controllers
             {
                 UpdateMemberContacts(selectedOptions, member);
                 UpdateMemberNAICSCode(selectedNAICSOptions, member);
+                //UpdateMemberMembership(selectedMembershipOptions, member);
 
                 //Add the selected Membership
                 if (selectedMembershipOptions != null)
@@ -207,6 +208,9 @@ namespace NIA_4_CRM.Controllers
                     }
                 }
 
+                // CLEAR OLD ERRORS FOR DYNAMIC VALIDATION BEFORE RECHECKING
+                ModelState.Clear();
+                TryValidateModel(member); // Revalidate after updating data
 
                 if (ModelState.IsValid)
 				{
@@ -293,7 +297,9 @@ namespace NIA_4_CRM.Controllers
             //update the member Membership
             UpdateMemberMembership(selectedMemberships, memberToUpdate);
 
-
+            // CLEAR OLD ERRORS FOR MEMBERSHIP VALIDATION
+            ModelState.Clear();
+            TryValidateModel(memberToUpdate);
 
 
             //Try updating it with the values posted
@@ -652,7 +658,7 @@ namespace NIA_4_CRM.Controllers
 
         private void UpdateMemberNAICSCode(string[] selectedOptions, Member memberToUpdate)
         {
-            if (selectedOptions == null)
+            if (selectedOptions == null || selectedOptions.Length == 0)
             {
                 memberToUpdate.MemberNAICSCodes = new List<MemberNAICSCode>();
                 return;
@@ -690,7 +696,7 @@ namespace NIA_4_CRM.Controllers
         //edit for MemberMembership
         private void UpdateMemberMembership(string[] selectedOptions, Member memberToUpdate)
         {
-            if (selectedOptions == null)
+            if (selectedOptions == null || selectedOptions.Length == 0)
             {
                 //replace with a new empty collection
                 memberToUpdate.MemberMemberships = new List<MemberMembership>();

@@ -74,6 +74,16 @@ namespace NIA_4_CRM.Models
             {
                 yield return new ValidationResult("The member size can't be less than or equal to zero.", new[] { "MemberSize" });
             }
+
+            if (MemberNAICSCodes.Count == 0)
+            {
+                yield return new ValidationResult("At least one NAICS Code is required.", new[] { nameof(MemberNAICSCodes) });
+            }
+
+            if (MemberMemberships.Count == 0)
+            {
+                yield return new ValidationResult("At least one Membership is required.", new[] { nameof(MemberMemberships) });
+            }
         }
     }
 }

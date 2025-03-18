@@ -89,7 +89,7 @@
 
                 <!-- NAICS Codes Section -->
                 <div class="row mt-4">
-                    <h5 class="mb-3">Assign NAICS Codes</h5>
+                    <h5 class="mb-3">Assign NAICS Codes <span class="required">*</span></h5>
                     <div class="col-md-6">
                         <div class="form-group">
                             <label class="fw-semibold">Selected NAICS Codes</label>
@@ -108,11 +108,12 @@
                             @Html.ListBox("availNAICSOptions", (MultiSelectList)ViewBag.availNAICSOpts, new { @size = 10, @class = "form-control" })
                         </div>
                     </div>
+                    <span class="text-danger">@Html.ValidationMessageFor(model => model.MemberNAICSCodes)</span>
                 </div>
 
                 <!-- Membership Selection Section -->
                 <div class="row mt-4">
-                    <h5 class="mb-3">Select Memberships</h5>
+                    <h5 class="mb-3">Select Memberships<span class="required">*</span></h5>
                     <div class="col-md-12">
                         <div class="form-group">
                             <label class="fw-semibold">@Html.DisplayNameFor(model => model.MemberMemberships)</label>
@@ -140,6 +141,7 @@
                                         }
                                     </tr>
                                 </table>
+                                <span class="text-danger">@Html.ValidationMessageFor(model => model.MemberMemberships)</span>
                             </div>
                         </div>
                     </div>
