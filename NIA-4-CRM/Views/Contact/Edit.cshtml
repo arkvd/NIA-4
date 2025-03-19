@@ -4,6 +4,15 @@
     ViewData["Title"] = "Edit Contact";
 }
 
+<!-- Success Message -->
+@if (TempData["SuccessMessage"] != null)
+{
+	<div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
+		@TempData["SuccessMessage"]
+		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+	</div>
+}
+
 <h3 class="my-5">Edit Contact Information</h3>
 
 <div class="container my-5">
@@ -46,9 +55,14 @@
 
                         <div class="form-group mb-3">
                             <label asp-for="ContactDepartment" class="fw-semibold"></label>
-                            <select asp-for="ContactDepartment" class="form-control" asp-items="@(ViewData["Departments"] as SelectList)">
-                                <option value="">Select Department</option> <!-- Optional default option -->
-                            </select>
+                            <div class="input-group">
+                                <select asp-for="ContactDepartment" class="form-control" asp-items="@(ViewData["Departments"] as SelectList)">
+                                    <option value="">Select Department</option> <!-- Optional default option -->
+                                </select>
+                                <button type="button" class="btn btn-outline-secondary" id="addDepartmentBtn">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
                             <span asp-validation-for="ContactDepartment" class="text-danger"></span>
                         </div>
 
@@ -73,3 +87,84 @@
         </div>
     </div>
 </div>
+
+<!-- Modal for adding new department -->
+<div class="modal fade" id="addDepartmentModal" tabindex="-1" aria-labelledby="addDepartmentModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addDepartmentModalLabel">Add New Department</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="newDepartment" class="form-label">Department Name</label>
+                    <input type="text" class="form-control" id="newDepartment" required>
+                    <div class="invalid-feedback" id="departmentFeedback"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveDepartmentBtn">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        // Auto-hide success alert after 5 seconds
+        $(document).ready(function() {
+            setTimeout(function() {
+                $("#alert-container").alert('close');
+            }, 5000);
+        });
+        
+        // Department on-the-fly creation
+        $(document).ready(function() {
+            $("#addDepartmentBtn").click(function() {
+                $("#addDepartmentModal").modal("show");
+            });
+
+            $("#saveDepartmentBtn").click(function() {
+                var department = $("#newDepartment").val();
+                if (!department) {
+                    $("#departmentFeedback").text("Department name is required");
+                    $("#newDepartment").addClass("is-invalid");
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("AddDepartment", "Contact")',
+                    type: 'POST',
+                    data: { department: department },
+                    success: function(response) {
+                        if (response.success) {
+                            // Add new option to the department dropdown
+                            $("#ContactDepartment").append(new Option(response.text, response.text, true, true));
+                            
+                            $("#addDepartmentModal").modal("hide");
+                            $("#newDepartment").val("").removeClass("is-invalid");
+                            
+                            // Show success message
+                            alert("Department added successfully!");
+                        } else {
+                            $("#departmentFeedback").text(response.message);
+                            $("#newDepartment").addClass("is-invalid");
+                        }
+                    },
+                    error: function() {
+                        $("#departmentFeedback").text("An error occurred while saving the department");
+                        $("#newDepartment").addClass("is-invalid");
+                    }
+                });
+            });
+            
+            $("#newDepartment").on("input", function() {
+                $(this).removeClass("is-invalid");
+            });
+        });
+    </script>
+}

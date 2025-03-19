@@ -4,6 +4,15 @@
     ViewData["Title"] = "Edit Opportunity";
 }
 
+<!-- Success Message -->
+@if (TempData["SuccessMessage"] != null)
+{
+	<div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
+		@TempData["SuccessMessage"]
+		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+	</div>
+}
+
 <h3 class="my-5">Edit Opportunity</h3>
 
 <div class="container my-5">
@@ -46,7 +55,12 @@
 
                         <div class="form-group mb-3">
                             <label asp-for="OpportunityStatusID" class="fw-semibold">Opportunity Status <span class="required">*</span></label>
-                            <select asp-for="OpportunityStatusID" class="form-select" asp-items="ViewBag.OpportunityStatusID"></select>
+                            <div class="input-group">
+                                <select asp-for="OpportunityStatusID" class="form-select" asp-items="ViewBag.OpportunityStatusID"></select>
+                                <button type="button" class="btn btn-outline-secondary" id="addStatusBtn">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
                             <span asp-validation-for="OpportunityStatusID" class="text-danger"></span>
                         </div>
                     </div>
@@ -65,3 +79,84 @@
         </div>
     </div>
 </div>
+
+<!-- Modal for adding new status -->
+<div class="modal fade" id="addStatusModal" tabindex="-1" aria-labelledby="addStatusModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addStatusModalLabel">Add New Status</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="newStatus" class="form-label">Status Name</label>
+                    <input type="text" class="form-control" id="newStatus" required>
+                    <div class="invalid-feedback" id="statusFeedback"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveStatusBtn">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    
+    <script>
+        // Auto-hide success alert after 5 seconds
+        $(document).ready(function() {
+            setTimeout(function() {
+                $("#alert-container").alert('close');
+            }, 5000);
+        });
+        
+        // Status on-the-fly creation
+        $(document).ready(function() {
+            $("#addStatusBtn").click(function() {
+                $("#addStatusModal").modal("show");
+            });
+
+            $("#saveStatusBtn").click(function() {
+                var status = $("#newStatus").val();
+                if (!status) {
+                    $("#statusFeedback").text("Status name is required");
+                    $("#newStatus").addClass("is-invalid");
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("AddStatus", "Opportunities")',
+                    type: 'POST',
+                    data: { status: status },
+                    success: function(response) {
+                        if (response.success) {
+                            // Add new option to the status dropdown
+                            $("#OpportunityStatusID").append(new Option(response.text, response.id, true, true));
+                            
+                            $("#addStatusModal").modal("hide");
+                            $("#newStatus").val("").removeClass("is-invalid");
+                            
+                            // Show success message
+                            alert("Status added successfully!");
+                        } else {
+                            $("#statusFeedback").text(response.message);
+                            $("#newStatus").addClass("is-invalid");
+                        }
+                    },
+                    error: function() {
+                        $("#statusFeedback").text("An error occurred while saving the status");
+                        $("#newStatus").addClass("is-invalid");
+                    }
+                });
+            });
+            
+            $("#newStatus").on("input", function() {
+                $(this).removeClass("is-invalid");
+            });
+        });
+    </script>
+}
