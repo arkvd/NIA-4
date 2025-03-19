@@ -488,5 +488,29 @@ namespace NIA_4_CRM.Controllers
         {
             return _context.Contacts.Any(e => e.ID == id);
         }
+
+        [HttpPost]
+        public async Task<IActionResult> AddDepartment(string department)
+        {
+            if (string.IsNullOrEmpty(department))
+            {
+                return Json(new { success = false, message = "Department name is required." });
+            }
+            
+            // Check if department already exists in any contact
+            bool exists = await _context.Contacts.AnyAsync(c => c.ContactDepartment == department);
+            if (exists)
+            {
+                return Json(new { success = false, message = "This department already exists." });
+            }
+
+            // No need to create a record since departments are stored as strings directly on Contact objects,
+            // but return success response with the department name
+            return Json(new { 
+                success = true, 
+                message = "Department added successfully.", 
+                text = department 
+            });
+        }
     }
 }

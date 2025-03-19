@@ -180,6 +180,9 @@ namespace NIA_4_CRM.Controllers
             PopulateAssignedContactData(member);
             PopulateAssignedNAICSCODEData(member);
             PopulateAssignedMembershipData(member);
+            
+            // Add MembershipID SelectList for the new dropdown
+            ViewBag.MembershipID = new SelectList(_context.Memberships, "ID", "MembershipType");
 
             return View(member);
         }
@@ -255,15 +258,21 @@ namespace NIA_4_CRM.Controllers
                 .Include(m => m.MemberMemberships)
                     .ThenInclude(m => m.Membership)
                 .FirstOrDefaultAsync(m => m.ID == id);
-
+                
             if (member == null)
             {
                 return NotFound();
             }
-            //ViewData["MembershipID"] = new SelectList(_context.Memberships, "ID", "MembershipType");
+
             PopulateAssignedContactData(member);
             PopulateAssignedNAICSCODEData(member);
             PopulateAssignedMembershipData(member);
+            
+            // Add MembershipID SelectList for the new dropdown
+            // Get the current membership ID if it exists
+            int? currentMembershipId = member.MemberMemberships.FirstOrDefault()?.MembershipID;
+            ViewBag.MembershipID = new SelectList(_context.Memberships, "ID", "MembershipType", currentMembershipId);
+
             return View(member);
         }
 
@@ -731,6 +740,34 @@ namespace NIA_4_CRM.Controllers
         private bool MemberExists(int id)
         {
             return _context.Members.Any(e => e.ID == id);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AddMembershipType(string membershipType)
+        {
+            if (string.IsNullOrEmpty(membershipType))
+            {
+                return Json(new { success = false, message = "Membership type is required." });
+            }
+
+            // Check if membership type already exists
+            bool exists = await _context.Memberships.AnyAsync(m => m.MembershipType == membershipType);
+            if (exists)
+            {
+                return Json(new { success = false, message = "This membership type already exists." });
+            }
+
+            // Create new membership type
+            var membership = new Membership { MembershipType = membershipType };
+            _context.Memberships.Add(membership);
+            await _context.SaveChangesAsync();
+
+            return Json(new { 
+                success = true, 
+                message = "Membership type added successfully.", 
+                id = membership.ID, 
+                text = membership.MembershipType 
+            });
         }
     }
 }

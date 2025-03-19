@@ -6,6 +6,15 @@
 
 <h3 class="my-4 text-center">Create a New Member</h3>
 
+<!-- Success Message -->
+@if (TempData["SuccessMessage"] != null)
+{
+	<div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
+		@TempData["SuccessMessage"]
+		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+	</div>
+}
+
 <div class="container my-4">
     
     <div class="row mb-3 p-4 rounded-3 shadow-sm" style="background-color: #F6F7F9; max-width: 85%; margin: auto;">
@@ -116,32 +125,38 @@
                     <h5 class="mb-3">Select Memberships<span class="required">*</span></h5>
                     <div class="col-md-12">
                         <div class="form-group">
-                            <label class="fw-semibold">@Html.DisplayNameFor(model => model.MemberMemberships)</label>
-                            <div class="m-2">
-                                <table>
-                                    <tr>
-                                        @{
-                                            int cntMembership = 0;
-                                            List<NIA_4_CRM.ViewModels.CheckOptionVM> checkboxesMembership = ViewBag.MembershipOptions;
-                                            foreach (var checkbox in checkboxesMembership)
-                                            {
-                                                if (cntMembership++ % 2 == 0)
-                                                {
-                                                    @:</tr><tr>
-                                                }
-                                                @:<td>
-                                                    <input type="checkbox"
-                                                           name="selectedMembershipOptions"
-                                                           value="@checkbox.ID"
-                                                           @(Html.Raw(checkbox.Assigned ? "checked=\"checked\"" : "")) />
-                                                    @checkbox.DisplayText @:&nbsp;&nbsp;
-                                                @:</td>
-                                            }
-                                        @:</tr>
-                                        }
-                                    </tr>
-                                </table>
-                                <span class="text-danger">@Html.ValidationMessageFor(model => model.MemberMemberships)</span>
+                            <label asp-for="MemberMemberships" class="fw-semibold"></label>
+                            <div class="input-group">
+                                <select name="selectedMembershipOptions" class="form-select" asp-items="ViewBag.MembershipID">
+                                    <option value="">Select Membership Type</option>
+                                </select>
+                                <button type="button" class="btn btn-outline-secondary" id="addMembershipBtn">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
+                            <span class="text-danger">@Html.ValidationMessageFor(model => model.MemberMemberships)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal for adding new membership type -->
+                <div class="modal fade" id="addMembershipModal" tabindex="-1" aria-labelledby="addMembershipModalLabel" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="addMembershipModalLabel">Add New Membership Type</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                            </div>
+                            <div class="modal-body">
+                                <div class="form-group">
+                                    <label for="newMembershipType" class="form-label">Membership Type</label>
+                                    <input type="text" class="form-control" id="newMembershipType" required>
+                                    <div class="invalid-feedback" id="membershipFeedback"></div>
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-primary" id="saveMembershipBtn">Save</button>
                             </div>
                         </div>
                     </div>
@@ -162,4 +177,57 @@
 @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
     <script src="~/js/multiselect.js"></script>
+
+    <script>
+        $(document).ready(function() {
+            // Auto-hide success alert after 5 seconds
+            setTimeout(function() {
+                $("#alert-container").alert('close');
+            }, 5000);
+            
+            // Add new membership type on button click
+            $("#addMembershipBtn").click(function() {
+                $("#addMembershipModal").modal("show");
+            });
+
+            // Save new membership type
+            $("#saveMembershipBtn").click(function() {
+                var membershipType = $("#newMembershipType").val();
+                if (!membershipType) {
+                    $("#membershipFeedback").text("Membership type is required");
+                    $("#newMembershipType").addClass("is-invalid");
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("AddMembershipType", "Member")',
+                    type: 'POST',
+                    data: { membershipType: membershipType },
+                    success: function(response) {
+                        if (response.success) {
+                            // Add new option to the membership dropdown
+                            $("select[name='selectedMembershipOptions']").append(new Option(response.text, response.id, true, true));
+                            
+                            $("#addMembershipModal").modal("hide");
+                            $("#newMembershipType").val("").removeClass("is-invalid");
+                            
+                            // Show success message
+                            alert("Membership type added successfully!");
+                        } else {
+                            $("#membershipFeedback").text(response.message);
+                            $("#newMembershipType").addClass("is-invalid");
+                        }
+                    },
+                    error: function() {
+                        $("#membershipFeedback").text("An error occurred while saving the membership type");
+                        $("#newMembershipType").addClass("is-invalid");
+                    }
+                });
+            });
+            
+            $("#newMembershipType").on("input", function() {
+                $(this).removeClass("is-invalid");
+            });
+        });
+    </script>
 }
