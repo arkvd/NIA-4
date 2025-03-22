@@ -378,6 +378,8 @@ namespace NIA_4_CRM.Controllers
 
             await _context.SaveChangesAsync();
             TempData["SuccessMessage"] = "Member successfully archived!";
+
+            // Redirect to the dashboard to refresh the count
             return RedirectToAction(nameof(Index));
         }
 
@@ -432,6 +434,13 @@ namespace NIA_4_CRM.Controllers
 
             TempData["SuccessMessage"] = "Member successfully recovered.";
             return RedirectToAction(nameof(Index));
+        }
+
+        [HttpGet]
+        public JsonResult GetMemberCount()
+        {
+            int count = _context.Members.Count(m => !m.IsArchived);
+            return Json(new { memberCount = count });
         }
 
         //PopulateDropDownLists is created by Sandip

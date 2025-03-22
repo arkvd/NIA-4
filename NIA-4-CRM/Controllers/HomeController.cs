@@ -18,14 +18,20 @@ namespace NIA_4_CRM.Controllers
 
         public IActionResult Index()
         {
-            var opportunities = _context.Opportunities.ToList();
-            ViewBag.OpportunitiesCount = opportunities.Count;
+            ViewBag.MemberCount = _context.Members.Count(m => !m.IsArchived);
 
-            var activeBusinesses = _context.Members.ToList();
-            ViewBag.BusinessCount = activeBusinesses.Count;
+            ViewBag.OpportunitiesCount = _context.Opportunities.Count(o => !o.IsArchived);
 
-            var cancellations = _context.CancelledMembers.ToList();
-            ViewBag.CancellationsCount = cancellations.Count;
+            ViewBag.CancellationsCount = _context.Members.Count(m => m.IsArchived);
+
+            //var opportunities = _context.Opportunities.ToList();
+            //ViewBag.OpportunitiesCount = opportunities.Count;
+
+            //var activeBusinesses = _context.Members.ToList();
+            //ViewBag.BusinessCount = activeBusinesses.Count;
+
+            //var cancellations = _context.CancelledMembers.ToList();
+            //ViewBag.CancellationsCount = cancellations.Count;
 
             return View();
         }
@@ -44,3 +50,4 @@ namespace NIA_4_CRM.Controllers
 
     }
 }
+

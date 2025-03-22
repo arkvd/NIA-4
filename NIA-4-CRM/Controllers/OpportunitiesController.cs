@@ -346,6 +346,16 @@ namespace NIA_4_CRM.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        //opportunities count
+        [HttpGet]
+        public JsonResult GetOpportunityCount()
+        {
+            int activeCount = _context.Opportunities.Count(o => !o.IsArchived);
+
+            return Json(new { active = activeCount});
+        }
+
+
         // Download opportunites 
         [HttpGet]
         public IActionResult Download(string? SearchString, int? OpportunityStatusID)
