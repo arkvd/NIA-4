@@ -36,16 +36,16 @@ namespace NIA_4_CRM.Controllers
             int numberFilters = 0;
             //List of sort options.
             //NOTE: make sure this array has matching values to the column headings
-            string[] sortOptions = new[] { "Member Name", "Join Date", "City"};
+            string[] sortOptions = new[] { "Member Name", "Join Date", "City" };
             //Filter is Created by Sandip Acharya
             // Data for City and Membership Filter Dropdown List
             PopulateDropDownLists();
-             
+
             // Start with Includes but make sure your expression returns an
             // IQueryable<Member> so we can add filter and sort options later.
             var members = from m in _context.Members
-				    .Include(mn => mn.MemberMemberships)
-					    .ThenInclude(mn => mn.Membership)
+                    .Include(mn => mn.MemberMemberships)
+                        .ThenInclude(mn => mn.Membership)
                           .Where(c => !c.IsArchived) // added by sandip to remove archived members from list
                           .AsNoTracking()
                           select m;
@@ -84,8 +84,8 @@ namespace NIA_4_CRM.Controllers
             {
                 if (sortDirection == "asc")
                 {
-                         members=members
-                        .OrderByDescending(p => p.MemberJoinDate);
+                    members = members
+                   .OrderByDescending(p => p.MemberJoinDate);
                 }
                 else
                 {
@@ -110,29 +110,29 @@ namespace NIA_4_CRM.Controllers
                         .ThenBy(p => p.MemberJoinDate);
                 }
             }
-          
-            else 
+
+            else
             {
                 if (sortDirection == "asc")
                 {
                     members = members
                        .OrderBy(p => p.MemberName);
-                        
+
                 }
                 else
                 {
                     members = members
                         .OrderByDescending(p => p.MemberName);
-                      
+
                 }
             }
 
-           
+
             //Set sort for next time
             ViewData["sortField"] = sortField;
             ViewData["sortDirection"] = sortDirection;
             //Handle Paging
-            int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID,ControllerName());
+            int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
             ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
             var pagedData = await PaginatedList<Member>.CreateAsync(members.AsNoTracking(), page ?? 1, pageSize);
 
@@ -160,7 +160,7 @@ namespace NIA_4_CRM.Controllers
                 .Include(m => m.MemberContacts)
                     .ThenInclude(mc => mc.Contact)
                         .ThenInclude(mc => mc.ContactEmailType)
-				.Include(mn => mn.MemberNAICSCodes)
+                .Include(mn => mn.MemberNAICSCodes)
                     .ThenInclude(mn => mn.NAICSCode)
                 .Include(mn => mn.MemberMemberships)
                     .ThenInclude(mn => mn.Membership)
@@ -176,13 +176,10 @@ namespace NIA_4_CRM.Controllers
         // GET: Member/Create
         public IActionResult Create()
         {
-			Member member = new Member();
+            Member member = new Member();
             PopulateAssignedContactData(member);
             PopulateAssignedNAICSCODEData(member);
             PopulateAssignedMembershipData(member);
-            
-            // Add MembershipID SelectList for the new dropdown
-            ViewBag.MembershipID = new SelectList(_context.Memberships, "ID", "MembershipType");
 
             return View(member);
         }
@@ -192,7 +189,7 @@ namespace NIA_4_CRM.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,MemberName,MemberJoinDate,MemberSize,MemberLogo,MemberWebsite,MemberCity,MemberStreet,MemberPostalCode,MemberNote")] Member member, 
+        public async Task<IActionResult> Create([Bind("ID,MemberName,MemberJoinDate,MemberSize,MemberLogo,MemberWebsite,MemberCity,MemberStreet,MemberPostalCode,MemberNote")] Member member,
             string[] selectedOptions, string[] selectedNAICSOptions, string[] selectedMembershipOptions)
         {
             try
@@ -216,27 +213,27 @@ namespace NIA_4_CRM.Controllers
                 TryValidateModel(member); // Revalidate after updating data
 
                 if (ModelState.IsValid)
-				{
+                {
                     _context.Add(member);
-					await _context.SaveChangesAsync();
+                    await _context.SaveChangesAsync();
 
                     TempData["SuccessMessage"] = "Member successfully created!";
                     return RedirectToAction(nameof(Index));
-				}
-			}
-			catch (RetryLimitExceededException /* dex */)//This is a Transaction in the Database!
-			{
-				ModelState.AddModelError("", "Unable to save changes after multiple attempts. " +
-					"Try again, and if the problem persists, see your system administrator.");
-			}
-			catch (DbUpdateException dex)
-			{
-				ModelState.AddModelError("", "Unable to save changes. Try again, and if the problem persists see your system administrator.");
-			}
+                }
+            }
+            catch (RetryLimitExceededException /* dex */)//This is a Transaction in the Database!
+            {
+                ModelState.AddModelError("", "Unable to save changes after multiple attempts. " +
+                    "Try again, and if the problem persists, see your system administrator.");
+            }
+            catch (DbUpdateException dex)
+            {
+                ModelState.AddModelError("", "Unable to save changes. Try again, and if the problem persists see your system administrator.");
+            }
 
-			//ViewData["MembershipID"] = new SelectList(_context.Memberships, "ID", "MembershipType");
+            //ViewData["MembershipID"] = new SelectList(_context.Memberships, "ID", "MembershipType");
 
-			PopulateAssignedContactData(member);
+            PopulateAssignedContactData(member);
             PopulateAssignedNAICSCODEData(member);
             PopulateAssignedMembershipData(member);
             return View(member);
@@ -258,21 +255,15 @@ namespace NIA_4_CRM.Controllers
                 .Include(m => m.MemberMemberships)
                     .ThenInclude(m => m.Membership)
                 .FirstOrDefaultAsync(m => m.ID == id);
-                
+
             if (member == null)
             {
                 return NotFound();
             }
-
+            //ViewData["MembershipID"] = new SelectList(_context.Memberships, "ID", "MembershipType");
             PopulateAssignedContactData(member);
             PopulateAssignedNAICSCODEData(member);
             PopulateAssignedMembershipData(member);
-            
-            // Add MembershipID SelectList for the new dropdown
-            // Get the current membership ID if it exists
-            int? currentMembershipId = member.MemberMemberships.FirstOrDefault()?.MembershipID;
-            ViewBag.MembershipID = new SelectList(_context.Memberships, "ID", "MembershipType", currentMembershipId);
-
             return View(member);
         }
 
@@ -283,8 +274,8 @@ namespace NIA_4_CRM.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, string[] selectedOptions, string[] selectedNAICSOptions, string[] selectedMemberships)
         {
-			//Go get the Member to update
-			var memberToUpdate = await _context.Members
+            //Go get the Member to update
+            var memberToUpdate = await _context.Members
                  .Include(m => m.MemberContacts)
                     .ThenInclude(mc => mc.Contact)
                 .Include(m => m.MemberNAICSCodes)
@@ -293,8 +284,8 @@ namespace NIA_4_CRM.Controllers
                     .ThenInclude(m => m.Membership)
                 .FirstOrDefaultAsync(p => p.ID == id);
 
-			//Check that you got it or exit with a not found error
-			if (id != memberToUpdate.ID)
+            //Check that you got it or exit with a not found error
+            if (id != memberToUpdate.ID)
             {
                 return NotFound();
             }
@@ -316,36 +307,36 @@ namespace NIA_4_CRM.Controllers
                 p => p.MemberName, p => p.MemberJoinDate, p => p.MemberSize, p => p.MemberLogo, p => p.MemberWebsite,
                 p => p.MemberCity, p => p.MemberStreet, p => p.MemberPostalCode, p => p.MemberNote))
             {
-				try
-				{
-					await _context.SaveChangesAsync();
+                try
+                {
+                    await _context.SaveChangesAsync();
                     TempData["SuccessMessage"] = "Member successfully updated!";
                     return RedirectToAction(nameof(Index));
-				}
-				catch (DbUpdateConcurrencyException)
-				{
-					if (!MemberExists(memberToUpdate.ID))
-					{
-						return NotFound();
-					}
-					else
-					{
-						throw;
-					}
-				}
-				catch (DbUpdateException dex)
-				{
-					if (dex.GetBaseException().Message.Contains("UNIQUE constraint failed: Members.MemberPostalCode"))
-					{
-						ModelState.AddModelError("MemberPostalCode", "Unable to save changes. Remember, " +
-							"you cannot have duplicate MemberPostalCode numbers.");
-					}
-					else
-					{
-						ModelState.AddModelError("", "Unable to save changes. Try again, and if the problem persists see your system administrator.");
-					}
-				}
-			}
+                }
+                catch (DbUpdateConcurrencyException)
+                {
+                    if (!MemberExists(memberToUpdate.ID))
+                    {
+                        return NotFound();
+                    }
+                    else
+                    {
+                        throw;
+                    }
+                }
+                catch (DbUpdateException dex)
+                {
+                    if (dex.GetBaseException().Message.Contains("UNIQUE constraint failed: Members.MemberPostalCode"))
+                    {
+                        ModelState.AddModelError("MemberPostalCode", "Unable to save changes. Remember, " +
+                            "you cannot have duplicate MemberPostalCode numbers.");
+                    }
+                    else
+                    {
+                        ModelState.AddModelError("", "Unable to save changes. Try again, and if the problem persists see your system administrator.");
+                    }
+                }
+            }
             //ViewData["MembershipID"] = new SelectList(_context.Memberships, "ID", "MembershipType");
             PopulateAssignedContactData(memberToUpdate);
             PopulateAssignedNAICSCODEData(memberToUpdate);
@@ -396,9 +387,9 @@ namespace NIA_4_CRM.Controllers
         {
             var archivedMembers = await _context.Members
                 .Where(m => m.IsArchived)
-				.Include(mn => mn.MemberMemberships)
-					.ThenInclude(mn => mn.Membership)
-				.ToListAsync();
+                .Include(mn => mn.MemberMemberships)
+                    .ThenInclude(mn => mn.Membership)
+                .ToListAsync();
             return View(archivedMembers);
         }
 
@@ -412,9 +403,9 @@ namespace NIA_4_CRM.Controllers
             }
 
             var member = await _context.Members
-				.Include(mn => mn.MemberMemberships)
-					.ThenInclude(mn => mn.Membership)
-				.FirstOrDefaultAsync(m => m.ID == id);
+                .Include(mn => mn.MemberMemberships)
+                    .ThenInclude(mn => mn.Membership)
+                .FirstOrDefaultAsync(m => m.ID == id);
             if (member == null)
             {
                 return NotFound();
@@ -548,87 +539,77 @@ namespace NIA_4_CRM.Controllers
         }
 
 
-		//Download the members list 
+        //Download the members list 
 
-		public IActionResult Download()
-		{
-			// Get the members from the database
-			var members = _context.Members
-				.Include(m => m.MemberMemberships)
-				.ThenInclude(mm => mm.Membership)
-				.Select(m => new
-				{
-					Name = m.MemberName,
-					JoinDate = m.MemberJoinDate.ToString("yyyy-MM-dd"),
-					Size = m.MemberSize,
-					City = m.MemberCity,
-					PostalCode = m.MemberPostalCode,
-					MembershipType = string.Join(", ", m.MemberMemberships.Select(mm => mm.Membership.MembershipType))
-				})
-				.ToList();
+        [HttpGet]
+        public IActionResult Download(string? SearchString, string? MemberCity, string? MembershipType)
+        {
+            var members = _context.Members
+                .Include(m => m.MemberMemberships)
+                .ThenInclude(mm => mm.Membership)
+                .AsQueryable();
 
-			int numRows = members.Count();
-			if (numRows > 0)
-			{
-				using (ExcelPackage excel = new ExcelPackage())
-				{
-					var workSheet = excel.Workbook.Worksheets.Add("Members");
+            if (!string.IsNullOrWhiteSpace(SearchString))
+                members = members.Where(m => m.MemberName.Contains(SearchString));
 
-					// Load data into worksheet
-					workSheet.Cells[3, 1].LoadFromCollection(members, true);
+            if (!string.IsNullOrWhiteSpace(MemberCity))
+                members = members.Where(m => m.MemberCity == MemberCity);
 
-					// Format columns
-					workSheet.Column(2).Style.Numberformat.Format = "yyyy-mm-dd"; // Date format
-					workSheet.Column(3).Style.Numberformat.Format = "#,##0"; // Member size as number
+            if (!string.IsNullOrWhiteSpace(MembershipType))
+                members = members.Where(m => m.MemberMemberships.Any(mm => mm.Membership.MembershipType == MembershipType));
 
-					// Style headers
-					using (ExcelRange headings = workSheet.Cells[3, 1, 3, 6])
-					{
-						headings.Style.Font.Bold = true;
-						var fill = headings.Style.Fill;
-						fill.PatternType = ExcelFillStyle.Solid;
-						fill.BackgroundColor.SetColor(Color.LightBlue);
-					}
+            var filtered = members.Select(m => new
+            {
+                Name = m.MemberName,
+                JoinDate = m.MemberJoinDate.ToString("yyyy-MM-dd"),
+                Size = m.MemberSize,
+                City = m.MemberCity,
+                PostalCode = m.MemberPostalCode,
+                MembershipType = string.Join(", ", m.MemberMemberships.Select(mm => mm.Membership.MembershipType))
+            }).ToList();
 
-					// Autofit columns
-					workSheet.Cells.AutoFitColumns();
+            if (filtered.Count == 0)
+                return NotFound("No members found with the applied filters.");
 
-					// Add title and timestamp
-					workSheet.Cells[1, 1].Value = "NIA Members Report";
-					using (ExcelRange Rng = workSheet.Cells[1, 1, 1, 6])
-					{
-						Rng.Merge = true;
-						Rng.Style.Font.Bold = true;
-						Rng.Style.Font.Size = 18;
-						Rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-					}
+            using (var excel = new ExcelPackage())
+            {
+                var ws = excel.Workbook.Worksheets.Add("Filtered Members");
 
-					DateTime utcDate = DateTime.UtcNow;
-					TimeZoneInfo estZone = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
-					DateTime localDate = TimeZoneInfo.ConvertTimeFromUtc(utcDate, estZone);
-					workSheet.Cells[2, 6].Value = "Generated: " + localDate.ToString("yyyy-MM-dd HH:mm");
-					workSheet.Cells[2, 6].Style.Font.Size = 12;
-					workSheet.Cells[2, 6].Style.Font.Bold = true;
-					workSheet.Cells[2, 6].Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
+                ws.Cells[3, 1].LoadFromCollection(filtered, true);
+                ws.Column(2).Style.Numberformat.Format = "yyyy-mm-dd";
+                ws.Column(3).Style.Numberformat.Format = "#,##0";
 
-					// Return Excel file
-					try
-					{
-						Byte[] fileBytes = excel.GetAsByteArray();
-						return File(fileBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Members.xlsx");
-					}
-					catch (Exception)
-					{
-						return BadRequest("Could not generate the Excel file.");
-					}
-				}
-			}
-			return NotFound("No members found.");
-		}
+                using (var headings = ws.Cells[3, 1, 3, 6])
+                {
+                    headings.Style.Font.Bold = true;
+                    headings.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                    headings.Style.Fill.BackgroundColor.SetColor(Color.LightBlue);
+                }
 
+                ws.Cells.AutoFitColumns();
+                ws.Cells[1, 1].Value = "NIA Filtered Members Report";
+                using (var rng = ws.Cells[1, 1, 1, 6])
+                {
+                    rng.Merge = true;
+                    rng.Style.Font.Bold = true;
+                    rng.Style.Font.Size = 18;
+                    rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                }
 
-		//updates Population M:M Method
-		private void UpdateMemberContacts(string[] selectedOptions, Member memberToUpdate)
+                var now = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time"));
+                ws.Cells[2, 6].Value = "Generated: " + now.ToString("yyyy-MM-dd HH:mm");
+                ws.Cells[2, 6].Style.Font.Bold = true;
+                ws.Cells[2, 6].Style.Font.Size = 12;
+                ws.Cells[2, 6].Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
+
+                return File(excel.GetAsByteArray(),
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    "FilteredMembers.xlsx");
+            }
+        }
+
+        //updates Population M:M Method
+        private void UpdateMemberContacts(string[] selectedOptions, Member memberToUpdate)
         {
             if (selectedOptions == null)
             {
@@ -740,34 +721,6 @@ namespace NIA_4_CRM.Controllers
         private bool MemberExists(int id)
         {
             return _context.Members.Any(e => e.ID == id);
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> AddMembershipType(string membershipType)
-        {
-            if (string.IsNullOrEmpty(membershipType))
-            {
-                return Json(new { success = false, message = "Membership type is required." });
-            }
-
-            // Check if membership type already exists
-            bool exists = await _context.Memberships.AnyAsync(m => m.MembershipType == membershipType);
-            if (exists)
-            {
-                return Json(new { success = false, message = "This membership type already exists." });
-            }
-
-            // Create new membership type
-            var membership = new Membership { MembershipType = membershipType };
-            _context.Memberships.Add(membership);
-            await _context.SaveChangesAsync();
-
-            return Json(new { 
-                success = true, 
-                message = "Membership type added successfully.", 
-                id = membership.ID, 
-                text = membership.MembershipType 
-            });
         }
     }
 }

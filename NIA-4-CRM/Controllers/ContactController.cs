@@ -84,30 +84,30 @@ namespace NIA_4_CRM.Controllers
             {
                 if (sortDirection == "asc")
                 {
-                    contacts=contacts
+                    contacts = contacts
                    .OrderByDescending(p => p.ContactDepartment);
                 }
                 else
                 {
-                          contacts = contacts
-                         .OrderBy(p => p.ContactDepartment);
+                    contacts = contacts
+                   .OrderBy(p => p.ContactDepartment);
                 }
             }
             else if (sortField == "Last Name")
             {
                 if (sortDirection == "asc")
                 {
-                        contacts = contacts
-                        .OrderBy(p => p.ContactLastName)
-                        .ThenBy(p => p.ContactFirstName)
-                        .ThenBy(p => p.ContactDepartment);
+                    contacts = contacts
+                    .OrderBy(p => p.ContactLastName)
+                    .ThenBy(p => p.ContactFirstName)
+                    .ThenBy(p => p.ContactDepartment);
                 }
                 else
                 {
-                         contacts = contacts
-                        .OrderByDescending(p => p.ContactLastName)
-                        .ThenBy(p => p.ContactFirstName)
-                        .ThenBy(p => p.ContactDepartment);
+                    contacts = contacts
+                   .OrderByDescending(p => p.ContactLastName)
+                   .ThenBy(p => p.ContactFirstName)
+                   .ThenBy(p => p.ContactDepartment);
                 }
             }
 
@@ -117,13 +117,13 @@ namespace NIA_4_CRM.Controllers
                 {
                     contacts = contacts
                         .OrderBy(p => p.ContactFirstName);
-                        
+
                 }
                 else
                 {
                     contacts = contacts
                         .OrderByDescending(p => p.ContactFirstName);
-                        
+
                 }
             }
 
@@ -141,13 +141,13 @@ namespace NIA_4_CRM.Controllers
             ViewData["sortDirection"] = sortDirection;
 
             //Handle Paging
-            int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID,ControllerName());
+            int pageSize = PageSizeHelper.SetPageSize(HttpContext, pageSizeID, ControllerName());
             ViewData["pageSizeID"] = PageSizeHelper.PageSizeList(pageSize);
             var pagedData = await PaginatedList<Contact>.CreateAsync(contacts.AsNoTracking(), page ?? 1, pageSize);
 
             return View(pagedData);
         }
-         
+
         // GET: Contact/Details/5
         public async Task<IActionResult> Details(int? id)
         {
@@ -235,7 +235,7 @@ namespace NIA_4_CRM.Controllers
             }
 
             // Re-populate the department list for the dropdown
-            var departments = new[] {"HR", "Sales", "IT", "Finance", "Marketing", "Operations", "Customer Support" };
+            var departments = new[] { "HR", "Sales", "IT", "Finance", "Marketing", "Operations", "Customer Support" };
             ViewData["Departments"] = new SelectList(departments, contact.ContactDepartment);
 
             ViewData["ContactEmailTypeID"] = new SelectList(_context.ContactEmailTypes, "ID", "ContactEmailTypeName", contact.ContactEmailTypeID);
@@ -293,7 +293,7 @@ namespace NIA_4_CRM.Controllers
             }
 
             // Re-populate the department list for the dropdown
-            var departments = new[] {"HR", "Sales", "IT", "Finance", "Marketing", "Operations", "Customer Support" };
+            var departments = new[] { "HR", "Sales", "IT", "Finance", "Marketing", "Operations", "Customer Support" };
             ViewData["Departments"] = new SelectList(departments, contactToUpdate.ContactDepartment);
 
 
@@ -415,39 +415,58 @@ namespace NIA_4_CRM.Controllers
             ViewBag.ContactEmailTypeID = new SelectList(emailTypes, "ID", "ContactEmailTypeName");
         }
 
-        //Download Contacts 
+        /// export to excel - Navjot Kaur  <summary>
 
-        public IActionResult Download()
+        public IActionResult Download(string? SearchString, string? ContactDepartment, int? ContactEmailTypeID)
         {
-            // Fetch contacts from the database
             var contacts = _context.Contacts
-                .Include(c => c.MemberContacts) 
-                .ThenInclude(mc => mc.Member)
-                .Select(c => new
-                {
-                    FirstName = c.ContactFirstName,
-                    LastName = c.ContactLastName,
-                    PhoneNumber = c.ContactPhone,
-                    EmailAddress = c.ContactEmail,
-                    Department = c.ContactDepartment,
-                    EmailType = c.ContactEmailType != null ? c.ContactEmailType.ContactEmailTypeName : "N/A", // Extract meaningful data
-                    Member = c.MemberContacts.Any()
-                ? string.Join(", ", c.MemberContacts.Select(m => m.Member.MemberName))
-                : "None" // Extract only the names
-                })
-                .ToList();
+                .Include(c => c.ContactEmailType)
+                .Include(c => c.MemberContacts)
+                    .ThenInclude(mc => mc.Member)
+                .AsQueryable();
 
-            if (contacts.Count == 0)
+            if (!string.IsNullOrEmpty(SearchString))
             {
-                return NotFound("No contacts found.");
+                contacts = contacts.Where(c =>
+                    c.ContactFirstName.Contains(SearchString) ||
+                    c.ContactLastName.Contains(SearchString) ||
+                    c.ContactPhone.Contains(SearchString) ||
+                    c.ContactEmail.Contains(SearchString));
+            }
+
+            if (!string.IsNullOrEmpty(ContactDepartment))
+            {
+                contacts = contacts.Where(c => c.ContactDepartment == ContactDepartment);
+            }
+
+            if (ContactEmailTypeID.HasValue)
+            {
+                contacts = contacts.Where(c => c.ContactEmailTypeID == ContactEmailTypeID.Value);
+            }
+
+            var filteredContacts = contacts.Select(c => new
+            {
+                FirstName = c.ContactFirstName,
+                LastName = c.ContactLastName,
+                PhoneNumber = c.ContactPhone,
+                EmailAddress = c.ContactEmail,
+                Department = c.ContactDepartment,
+                EmailType = c.ContactEmailType != null ? c.ContactEmailType.ContactEmailTypeName : "N/A",
+                Member = c.MemberContacts.Any()
+                    ? string.Join(", ", c.MemberContacts.Select(m => m.Member.MemberName))
+                    : "None"
+            }).ToList();
+
+            if (filteredContacts.Count == 0)
+            {
+                return NotFound("No contacts found with the applied filters.");
             }
 
             using (var excel = new ExcelPackage())
             {
-                var workSheet = excel.Workbook.Worksheets.Add("Contacts");
+                var workSheet = excel.Workbook.Worksheets.Add("Filtered Contacts");
 
-                // Add Title
-                workSheet.Cells[1, 1].Value = "Contacts Report";
+                workSheet.Cells[1, 1].Value = "Filtered Contacts Report";
                 using (var titleRange = workSheet.Cells[1, 1, 1, 7])
                 {
                     titleRange.Merge = true;
@@ -456,19 +475,8 @@ namespace NIA_4_CRM.Controllers
                     titleRange.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
                 }
 
-                // Add Timestamp
-                DateTime utcDate = DateTime.UtcNow;
-                TimeZoneInfo estZone = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
-                DateTime localDate = TimeZoneInfo.ConvertTimeFromUtc(utcDate, estZone);
-                workSheet.Cells[2, 7].Value = "Generated: " + localDate.ToString("yyyy-MM-dd HH:mm");
-                workSheet.Cells[2, 7].Style.Font.Size = 12;
-                workSheet.Cells[2, 7].Style.Font.Bold = true;
-                workSheet.Cells[2, 7].Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
+                workSheet.Cells[3, 1].LoadFromCollection(filteredContacts, true);
 
-                // Load data into worksheet starting from row 3
-                workSheet.Cells[3, 1].LoadFromCollection(contacts, true);
-
-                // Style headers (row 3, columns 1 to 7)
                 using (var headings = workSheet.Cells[3, 1, 3, 7])
                 {
                     headings.Style.Font.Bold = true;
@@ -476,41 +484,15 @@ namespace NIA_4_CRM.Controllers
                     headings.Style.Fill.BackgroundColor.SetColor(Color.LightBlue);
                 }
 
-                // Autofit columns
                 workSheet.Cells.AutoFitColumns();
 
-                // Convert the Excel file to byte array and return it
                 byte[] fileBytes = excel.GetAsByteArray();
-                return File(fileBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Contacts.xlsx");
+                return File(fileBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Filtered_Contacts.xlsx");
             }
         }
         private bool ContactExists(int id)
         {
             return _context.Contacts.Any(e => e.ID == id);
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> AddDepartment(string department)
-        {
-            if (string.IsNullOrEmpty(department))
-            {
-                return Json(new { success = false, message = "Department name is required." });
-            }
-            
-            // Check if department already exists in any contact
-            bool exists = await _context.Contacts.AnyAsync(c => c.ContactDepartment == department);
-            if (exists)
-            {
-                return Json(new { success = false, message = "This department already exists." });
-            }
-
-            // No need to create a record since departments are stored as strings directly on Contact objects,
-            // but return success response with the department name
-            return Json(new { 
-                success = true, 
-                message = "Department added successfully.", 
-                text = department 
-            });
         }
     }
 }

@@ -14,22 +14,22 @@
 	}
 }
 
-<!-- Success Message -->
-@if (TempData["SuccessMessage"] != null)
-{
-	<div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
-		@TempData["SuccessMessage"]
-		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-	</div>
-}
-
 <div class="container mt-5">
 	<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
-		<h1 class="mb-3 mb-md-0">NIA Members List</h1>
+		<h1 class="mb-3 mb-md-0">NIA Members</h1>
 		<a asp-action="Create" id="new" class="btn btn-danger btn-sm d-flex align-items-center px-2 py-1">
 			<i class="bi bi-plus fs-5"></i><span class="ms-1" style="font-size: 0.85rem;">Add New Member</span>
 		</a>
 	</div>
+
+	<!-- Success Message -->
+	@if (TempData["SuccessMessage"] != null)
+	{
+		<div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
+			@TempData["SuccessMessage"]
+			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+		</div>
+	}
 
 	<!-- Filter Section -->
 	<form asp-action="Index" method="get">
@@ -40,9 +40,16 @@
 				<button class="btn @ViewData["Filtering"]" type="button" data-bs-toggle="collapse" id="filterToggle" data-bs-target="#collapseFilter" aria-expanded="false" aria-controls="collapseFilter">
 					Filter/Search @ViewData["numberFilters"]
 				</button>
-				<a asp-controller="Member" asp-action="Download" class="btn btn-outline-dark btn-sm d-flex align-items-center px-2 py-1">
-					<i class="bi bi-file-earmark-excel fs-5"></i><span class="ms-1" style="font-size: 0.85rem;">Excel</span>
+				<a href="@Url.Action("Download", "Member", new {
+	SearchString = ViewContext.HttpContext.Request.Query["SearchString"],
+	MemberCity = ViewContext.HttpContext.Request.Query["MemberCity"],
+	MembershipType = ViewContext.HttpContext.Request.Query["MembershipType"]
+})"
+				   class="btn btn-outline-dark btn-sm d-flex align-items-center px-2 py-1">
+					<i class="bi bi-file-earmark-excel fs-5"></i>
+					<span class="ms-1" style="font-size: 0.85rem;">Excel</span>
 				</a>
+
 				<button id="btnPrint" class="btn btn-outline-dark btn-sm d-flex align-items-center px-2 py-1" onclick="PrintView()">
 					<i class="bi bi-file-earmark-pdf fs-5"></i><span class="ms-1" style="font-size: 0.85rem;">PDF</span>
 				</button>
@@ -227,14 +234,5 @@
 			// Close the new window after printing
 			printWindow.close();
 		}
-	</script>
-
-	<script>
-		// Auto-hide success alert after 5 seconds
-		$(document).ready(function() {
-			setTimeout(function() {
-				$("#alert-container").alert('close');
-			}, 5000);
-		});
 	</script>
 }

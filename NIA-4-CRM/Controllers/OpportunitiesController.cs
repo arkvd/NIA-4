@@ -57,7 +57,7 @@ namespace NIA_4_CRM.Controllers
                 // Default behavior - only show non-archived opportunities
                 opportunities = opportunities.Where(o => !o.IsArchived);
             }
-            
+
             if (!String.IsNullOrEmpty(SearchString))
             {
                 opportunities = opportunities.Where(o => o.OpportunityName.ToUpper().Contains(SearchString.ToUpper()));
@@ -314,7 +314,7 @@ namespace NIA_4_CRM.Controllers
             var opportunity = await _context.Opportunities
                 .Include(o => o.OpportunityStatus) // Include the status to check its value
                 .FirstOrDefaultAsync(o => o.ID == id);
-        
+
             if (opportunity == null)
             {
                 return NotFound();
@@ -322,7 +322,7 @@ namespace NIA_4_CRM.Controllers
 
             // Set IsArchived to false
             opportunity.IsArchived = false;
-        
+
             // Check if the status is "Closed" and change it to "New"
             if (opportunity.OpportunityStatus?.Status == "Closed")
             {
@@ -331,11 +331,11 @@ namespace NIA_4_CRM.Controllers
                     .Where(s => s.Status == "New")
                     .Select(s => s.ID)
                     .FirstOrDefaultAsync();
-            
+
                 // Set the status to "New"
                 opportunity.OpportunityStatusID = newStatusId;
             }
-        
+
             // Update the opportunity
             _context.Opportunities.Update(opportunity);
             await _context.SaveChangesAsync();
@@ -345,67 +345,75 @@ namespace NIA_4_CRM.Controllers
         }
 
         // Download opportunites 
-        public IActionResult Download()
+        [HttpGet]
+        public IActionResult Download(string? SearchString, int? OpportunityStatusID)
         {
-            // Fetch opportunities from the database
             var opportunities = _context.Opportunities
-                .Select(o => new
-                {
-                    Name = o.OpportunityName,
-                    Status = o.OpportunityStatusID,
-                    Email = o.OpportunityEmail,
-                    Phone = o.OpportunityPhone,
-                    Note = o.OpportunityNote
-                })
-                .ToList();
+                .Include(o => o.OpportunityStatus)
+                .AsQueryable();
 
-            if (opportunities.Count == 0)
+            if (!string.IsNullOrWhiteSpace(SearchString))
             {
-                return NotFound("No opportunities found.");
+                opportunities = opportunities.Where(o =>
+                    o.OpportunityName.Contains(SearchString) ||
+                    o.OpportunityEmail.Contains(SearchString) ||
+                    o.OpportunityPhone.Contains(SearchString));
             }
 
-            using (ExcelPackage excel = new ExcelPackage())
+            if (OpportunityStatusID.HasValue)
             {
-                var workSheet = excel.Workbook.Worksheets.Add("Opportunities");
+                opportunities = opportunities.Where(o => o.OpportunityStatusID == OpportunityStatusID);
+            }
 
-                // Load data into worksheet
-                workSheet.Cells[3, 1].LoadFromCollection(opportunities, true);
+            var filtered = opportunities.Select(o => new
+            {
+                Company = o.OpportunityName,
+                Email = o.OpportunityEmail ?? "N/A",
+                Phone = o.PhoneFormat,
 
-                // Style headers
-                using (ExcelRange headings = workSheet.Cells[3, 1, 3, 5])
+                Notes = o.OpportunityNote ?? "None"
+            }).ToList();
+
+            if (filtered.Count == 0)
+            {
+                return NotFound("No opportunities match the selected filters.");
+            }
+
+            using (var excel = new ExcelPackage())
+            {
+                var ws = excel.Workbook.Worksheets.Add("Filtered Opportunities");
+
+                ws.Cells[3, 1].LoadFromCollection(filtered, true);
+
+                using (var header = ws.Cells[3, 1, 3, 5])
                 {
-                    headings.Style.Font.Bold = true;
-                    headings.Style.Fill.PatternType = ExcelFillStyle.Solid;
-                    headings.Style.Fill.BackgroundColor.SetColor(Color.LightBlue);
+                    header.Style.Font.Bold = true;
+                    header.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                    header.Style.Fill.BackgroundColor.SetColor(Color.LightBlue);
                 }
 
-                // Autofit columns
-                workSheet.Cells.AutoFitColumns();
+                ws.Cells.AutoFitColumns();
+                ws.Cells[1, 1].Value = "Filtered Opportunity Report";
 
-                // Add Title and Timestamp
-                workSheet.Cells[1, 1].Value = "Opportunities Report";
-                using (ExcelRange Rng = workSheet.Cells[1, 1, 1, 5])
+                using (var title = ws.Cells[1, 1, 1, 5])
                 {
-                    Rng.Merge = true;
-                    Rng.Style.Font.Bold = true;
-                    Rng.Style.Font.Size = 18;
-                    Rng.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    title.Merge = true;
+                    title.Style.Font.Size = 18;
+                    title.Style.Font.Bold = true;
+                    title.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
                 }
 
-                DateTime utcDate = DateTime.UtcNow;
-                TimeZoneInfo estZone = TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time");
-                DateTime localDate = TimeZoneInfo.ConvertTimeFromUtc(utcDate, estZone);
-                workSheet.Cells[2, 5].Value = "Generated: " + localDate.ToString("yyyy-MM-dd HH:mm");
-                workSheet.Cells[2, 5].Style.Font.Size = 12;
-                workSheet.Cells[2, 5].Style.Font.Bold = true;
-                workSheet.Cells[2, 5].Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
+                var now = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time"));
+                ws.Cells[2, 5].Value = "Generated: " + now.ToString("yyyy-MM-dd HH:mm");
+                ws.Cells[2, 5].Style.Font.Size = 12;
+                ws.Cells[2, 5].Style.Font.Bold = true;
+                ws.Cells[2, 5].Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
 
-                // Return Excel File
-                Byte[] fileBytes = excel.GetAsByteArray();
-                return File(fileBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Opportunities.xlsx");
+                return File(excel.GetAsByteArray(),
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    "FilteredOpportunities.xlsx");
             }
         }
-
         private void PopulateDropDownLists()
         {
             // Fetch the list of opportunity statuses from the database
@@ -413,50 +421,22 @@ namespace NIA_4_CRM.Controllers
                 .Where(os => os.Status != "Closed")  // Filter out the "Closed" status
                 .OrderBy(os => os.Status)
                 .ToList();
-            
+
             // Create a SelectList with the statuses
             var statusList = new SelectList(opportunityStatuses, "ID", "Status");
-            
+
             // Create a list to hold all options including "Archived"
             var selectListItems = statusList.ToList();
-            
+
             // Add a special option for "Archived" with a value that doesn't conflict with existing IDs
             selectListItems.Add(new SelectListItem { Text = "Archived", Value = "-1" });
-            
+
             // Add the modified list to the ViewBag
             ViewBag.OpportunityStatusID = new SelectList(selectListItems, "Value", "Text");
         }
         private bool OpportunityExists(int id)
         {
             return _context.Opportunities.Any(e => e.ID == id);
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> AddStatus(string status)
-        {
-            if (string.IsNullOrEmpty(status))
-            {
-                return Json(new { success = false, message = "Status is required." });
-            }
-
-            // Check if status already exists
-            bool exists = await _context.OpportunityStatuses.AnyAsync(s => s.Status == status);
-            if (exists)
-            {
-                return Json(new { success = false, message = "This status already exists." });
-            }
-
-            // Create new status
-            var opportunityStatus = new OpportunityStatus { Status = status };
-            _context.OpportunityStatuses.Add(opportunityStatus);
-            await _context.SaveChangesAsync();
-
-            return Json(new { 
-                success = true, 
-                message = "Status added successfully.", 
-                id = opportunityStatus.ID, 
-                text = opportunityStatus.Status 
-            });
         }
     }
 }

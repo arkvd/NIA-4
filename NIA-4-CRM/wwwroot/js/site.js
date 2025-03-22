@@ -28,5 +28,40 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 });
 
+function exportFilteredData() {
+    console.log("Export button clicked! ✅");
+
+    // ✅ Get values from filter inputs
+    var searchQuery = document.querySelector('[name="SearchString"]')?.value.trim() || '';
+    var department = document.querySelector('[name="ContactDepartment"]')?.value.trim() || '';
+    var emailType = document.querySelector('[name="ContactEmailTypeID"]')?.value.trim() || '';
+
+    // ✅ Build correct query string (matching controller parameters)
+    var queryParams = new URLSearchParams({
+        SearchString: searchQuery,
+        ContactDepartment: department,
+        ContactEmailTypeID: emailType
+    });
+
+    var exportUrl = `/Contact/Download?${queryParams.toString()}`;
+    console.log("Redirecting to:", exportUrl);
+
+    window.location.href = exportUrl;
+}
+
+// ✅ Attach event listener to Excel Button
+document.addEventListener("DOMContentLoaded", function () {
+    var exportBtn = document.getElementById('exportExcelBtn');
+    if (exportBtn) {
+        console.log("Export Button Found! ✅");
+        exportBtn.addEventListener('click', function (event) {
+            event.preventDefault();
+            exportFilteredData();
+        });
+    } else {
+        console.error("❌ Export Button NOT Found!");
+    }
+});
+
 
 
