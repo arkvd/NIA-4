@@ -15,9 +15,11 @@ using NIA_4_CRM.Utilities;
 using OfficeOpenXml.Style;
 using OfficeOpenXml;
 using System.Drawing;
+using Microsoft.AspNetCore.Authorization;
 
 namespace NIA_4_CRM.Controllers
 {
+    [Authorize]
     public class MemberController : CognizantController
     {
         private readonly CrmContext _context;

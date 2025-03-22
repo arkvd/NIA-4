@@ -12,9 +12,11 @@ using NIA_4_CRM.Models;
 using NIA_4_CRM.Utilities;
 using OfficeOpenXml.Style;
 using OfficeOpenXml;
+using Microsoft.AspNetCore.Authorization;
 
 namespace NIA_4_CRM.Controllers
 {
+    [Authorize]
     public class ContactController : CognizantController
     {
         private readonly CrmContext _context;

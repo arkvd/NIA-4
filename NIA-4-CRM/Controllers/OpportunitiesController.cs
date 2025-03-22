@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using NIA_4_CRM.CustomControllers;
@@ -11,6 +12,7 @@ using System.Drawing;
 
 namespace NIA_4_CRM.Controllers
 {
+    [Authorize]
     public class OpportunitiesController : CognizantController
     {
         private readonly CrmContext _context;
