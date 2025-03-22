@@ -299,9 +299,7 @@ namespace NIA_4_CRM.Controllers
             //update the member Membership
             UpdateMemberMembership(selectedMemberships, memberToUpdate);
 
-            // CLEAR OLD ERRORS FOR MEMBERSHIP VALIDATION
-            ModelState.Clear();
-            TryValidateModel(memberToUpdate);
+
 
 
             //Try updating it with the values posted

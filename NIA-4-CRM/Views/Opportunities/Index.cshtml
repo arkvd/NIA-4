@@ -90,7 +90,7 @@
                                     Status
                                 </a>
                             </th>
-                            <th class="fw-bold text-center">Actions</th>
+                            <th class="fw-bold text-left">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -102,11 +102,11 @@
                                     <a href="mailto:@item.OpportunityEmail">@item.OpportunityEmail</a>
                                 </td>
                                 <td>
-                                    <a href="tel:@item.PhoneFormat">@item.PhoneFormat</a>
+                                    <a href="tel:@item.PhoneFormat" style="text-decoration: none;">@item.PhoneFormat</a>
                                 </td>
                                 <td>@Html.DisplayFor(modelItem => item.OpportunityStatus.Status)</td>
                                 <td class="text-center">
-                                    <div class="d-flex justify-content-center gap-2">
+                                    <div class="d-flex justify-content-left gap-2">
                                         <a asp-action="Edit" asp-route-id="@item.ID" class="btn custom-red btn-sm">Edit</a>
                                         <a asp-action="Details" asp-route-id="@item.ID" class="btn custom-red btn-sm">Details</a>
                                         <a asp-action="Delete" asp-route-id="@item.ID" class="btn custom-red btn-sm">Archive</a>

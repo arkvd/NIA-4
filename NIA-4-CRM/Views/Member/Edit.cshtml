@@ -121,7 +121,7 @@
                 </div>
 
                 <!-- Membership Selection Section -->
-                <div class="row mt-4">
+@*                 <div class="row mt-4">
                     <h5 class="mb-3">Select Memberships <span class="required">*</span></h5>
                     <div class="col-md-12">
                         <div class="form-group">
@@ -133,6 +133,42 @@
                                 </button>
                             </div>
                             <span class="text-danger">@Html.ValidationMessageFor(model => model.MemberMemberships)</span>
+                        </div>
+                    </div>
+                </div> *@
+
+                <!-- Membership multiple selection -->
+                <div class="row mt-4">
+                    <h5 class="mb-3">Select Memberships <span class="required">*</span></h5>
+                    <div class="col-md-12">
+                        <div class="form-group">
+                            <label class="fw-semibold">@Html.DisplayNameFor(model => model.MemberMemberships)</label>
+                            <div class="m-2">
+                                <table>
+                                    <tr>
+                            @{
+                                int cntMembership = 0;
+                                List<NIA_4_CRM.ViewModels.CheckOptionVM> checkboxesMembership = ViewBag.MembershipOptions;
+                                foreach (var checkbox in checkboxesMembership)
+                                {
+                                    if (cntMembership++ % 2 == 0)
+                                    {
+                                    @:</tr><tr>
+                                    }
+                                    @:<td>
+                                        <input type="checkbox"
+                                               name="selectedMemberships"
+                                               value="@checkbox.ID"
+                                               @(Html.Raw(checkbox.Assigned ? "checked=\"checked\"" : "")) />
+                                        @checkbox.DisplayText @:&nbsp;&nbsp;
+                                    @:</td>
+                                }
+                            @:</tr>
+                            }
+                                </table>
+                                <span class="text-danger">@Html.ValidationMessageFor(model => model.MemberMemberships)</span>
+
+                            </div>
                         </div>
                     </div>
                 </div>

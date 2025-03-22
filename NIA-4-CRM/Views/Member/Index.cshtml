@@ -101,7 +101,7 @@
 								</a>
 							</th>
 							<th class="fw-bold text-left">Membership Type</th>
-							<th class="fw-bold text-center">Actions</th>
+							<th class="fw-bold text-left">Actions</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -123,10 +123,10 @@
 												   aria-expanded="false" aria-controls="collapseSpecalty@(item.ID)">
 													@firstSpec <span class="badge bg-info">@specCount</span>
 												</a>
-												<div class="collapse small" id="collapseSpecalty@(item.ID)">
+												<div class="collapse mt-2" id="collapseSpecalty@(item.ID)">
 													@foreach (var ms in item.MemberMemberships.Skip(1))
 													{
-														<div>@ms.Membership.MembershipType</div>
+														<div class="fw-normal">@ms.Membership.MembershipType</div>
 													}
 												</div>
 											}
@@ -137,8 +137,9 @@
 										}
 									}
 								</td>
+
 								<td class="text-center">
-									<div class="d-flex justify-content-center gap-2">
+									<div class="d-flex justify-content-left gap-2">
 										<a asp-action="Edit" asp-route-id="@item.ID" class="btn custom-red btn-sm">Edit</a>
 										<a asp-action="Details" asp-route-id="@item.ID" class="btn custom-red btn-sm">Details</a>
 										<a asp-action="Delete" asp-route-id="@item.ID" class="btn custom-red btn-sm">Archive</a>

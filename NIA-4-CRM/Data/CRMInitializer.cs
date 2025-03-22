@@ -62,8 +62,8 @@ namespace NIA_4_CRM.Data
                             new Membership { MembershipType = "Industrial" },
                             new Membership { MembershipType = "Associate" },
                             new Membership { MembershipType = "Non-local Industrial" }
-                            //, new Membership { MembershipType = "Government & Education" },
-                            //new Membership { MembershipType = "Chamber" }
+                            , new Membership { MembershipType = "Government & Education" },
+                            new Membership { MembershipType = "Chamber" }
 
                         );
                         context.SaveChanges();

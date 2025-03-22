@@ -98,8 +98,8 @@
 									Department @sortOrderIcon("ContactDepartment")
 								</a>
 							</th>
-							<th class="fw-bold text-center">Member</th>
-							<th class="fw-bold text-center">Actions</th>
+							<th class="fw-bold text-left">Member</th>
+							<th class="fw-bold text-left">Actions</th>
 						</tr>
 					</thead>
 					<tbody>
@@ -112,7 +112,7 @@
 									<a href="mailto:@item.ContactEmail">@item.ContactEmail</a>
 								</td>
 								<td>@Html.DisplayFor(modelItem => item.ContactDepartment)</td>
-								<td class="text-center">
+								<td class="text-left">
 									@if (item.MemberContacts.Any())
 									{
 										var firstMember = item.MemberContacts.First().Member.MemberName;
@@ -123,10 +123,10 @@
 											   aria-expanded="false" aria-controls="collapseMember@(item.ID)">
 												@firstMember <span class="badge bg-info">@specCount</span>
 											</a>
-											<div class="collapse small" id="collapseMember@(item.ID)">
+											<div class="collapse mt-2" id="collapseMember@(item.ID)">
 												@foreach (var mc in item.MemberContacts.Skip(1))
 												{
-													<div>@mc.Member.MemberName</div>
+													<div class="fw-normal">@mc.Member.MemberName</div>
 												}
 											</div>
 										}
@@ -140,8 +140,9 @@
 										<span class="text-muted">No Member</span>
 									}
 								</td>
-								<td class="text-center">
-									<div class="d-flex justify-content-center gap-2">
+
+								<td class="text-left">
+									<div class="d-flex justify-content-left gap-2">
 										<a asp-action="Edit" asp-route-id="@item.ID" class="btn custom-red btn-sm">Edit</a>
 										<a asp-action="Details" asp-route-id="@item.ID" class="btn custom-red btn-sm">Details</a>
 										<a asp-action="Delete" asp-route-id="@item.ID" class="btn custom-red btn-sm">Archive</a>

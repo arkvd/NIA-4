@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\aenkhjargal1\\OneDrive - NC\\Documents\\GitHub\\NIA-4\\NIA-4-CRM\\NIA-4-CRM.csproj": {}
+    "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\NIA-4-CRM.csproj": {}
   },
   "projects": {
-    "C:\\Users\\aenkhjargal1\\OneDrive - NC\\Documents\\GitHub\\NIA-4\\NIA-4-CRM\\NIA-4-CRM.csproj": {
+    "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\NIA-4-CRM.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\aenkhjargal1\\OneDrive - NC\\Documents\\GitHub\\NIA-4\\NIA-4-CRM\\NIA-4-CRM.csproj",
+        "projectUniqueName": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\NIA-4-CRM.csproj",
         "projectName": "NIA-4-CRM",
-        "projectPath": "C:\\Users\\aenkhjargal1\\OneDrive - NC\\Documents\\GitHub\\NIA-4\\NIA-4-CRM\\NIA-4-CRM.csproj",
-        "packagesPath": "C:\\Users\\aenkhjargal1\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\aenkhjargal1\\OneDrive - NC\\Documents\\GitHub\\NIA-4\\NIA-4-CRM\\obj\\",
+        "projectPath": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\NIA-4-CRM.csproj",
+        "packagesPath": "C:\\Users\\GS66\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\GS66\\Source\\Repos\\NIA-4\\NIA-4-CRM\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\aenkhjargal1\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\GS66\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -102,7 +102,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.304/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\8.0.400/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
