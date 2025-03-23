@@ -36,7 +36,7 @@ namespace NIA_4_CRM.Data
                 {
                     try
                     {
-                        string[] roleNames = { "Admin", "Supervisor" };
+                        string[] roleNames = { "Admin", "Manager" };
 
                         IdentityResult roleResult;
                         foreach (var roleName in roleNames)
@@ -77,12 +77,12 @@ namespace NIA_4_CRM.Data
                                 userManager.AddToRoleAsync(user, "Admin").Wait();
                             }
                         }
-                        if (userManager.FindByEmailAsync("super@outlook.com").Result == null)
+                        if (userManager.FindByEmailAsync("manager@outlook.com").Result == null)
                         {
                             IdentityUser user = new IdentityUser
                             {
-                                UserName = "super@outlook.com",
-                                Email = "super@outlook.com",
+                                UserName = "manager@outlook.com",
+                                Email = "manager@outlook.com",
                                 EmailConfirmed = true
                             };
 
@@ -90,7 +90,7 @@ namespace NIA_4_CRM.Data
 
                             if (result.Succeeded)
                             {
-                                userManager.AddToRoleAsync(user, "Supervisor").Wait();
+                                userManager.AddToRoleAsync(user, "Manager").Wait();
                             }
                         }
                         if (userManager.FindByEmailAsync("user@outlook.com").Result == null)
