@@ -138,8 +138,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>o2z2vkjq1q</Fingerprint>
-      <Integrity>EB3rEgzQqeR+c7YT79SCyS3LD8F6/scn1ghuhe+nA/U=</Integrity>
+      <Fingerprint>x7s6fof8tb</Fingerprint>
+      <Integrity>XZPBI5XAk+p57QNJxViKUeIkhGByeVBTEI2F3kFfIAM=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\site.js'))</OriginalItemSpec>

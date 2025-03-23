@@ -15,6 +15,8 @@
 	</div>
 }
 
+<partial name="_addContactModal" />
+
 <div class="container my-4">
     
     <div class="row mb-3 p-4 rounded-3 shadow-sm" style="background-color: #F6F7F9; max-width: 85%; margin: auto;">
@@ -55,22 +57,22 @@
                             <span asp-validation-for="MemberCity" class="text-danger"></span>
                         </div>
                          <div class="form-group mb-3">
-    <label asp-for="Province" class="fw-semibold">Province <span class="required">*</span></label>
-    <select asp-for="Province" class="form-control">
-        <option value="">Select a Province</option>
-        <option value="Alberta">Alberta</option>
-        <option value="British Columbia">British Columbia</option>
-        <option value="Manitoba">Manitoba</option>
-        <option value="New Brunswick">New Brunswick</option>
-        <option value="Newfoundland and Labrador">Newfoundland and Labrador</option>
-        <option value="Nova Scotia">Nova Scotia</option>
-        <option value="Ontario">Ontario</option>
-        <option value="Prince Edward Island">Prince Edward Island</option>
-        <option value="Quebec">Quebec</option>
-        <option value="Saskatchewan">Saskatchewan</option>
-    </select>
-    <span asp-validation-for="Province" class="text-danger"></span>
-</div>
+                            <label asp-for="Province" class="fw-semibold">Province <span class="required">*</span></label>
+                            <select asp-for="Province" class="form-control">
+                                <option value="">Select a Province</option>
+                                <option value="Alberta">Alberta</option>
+                                <option value="British Columbia">British Columbia</option>
+                                <option value="Manitoba">Manitoba</option>
+                                <option value="New Brunswick">New Brunswick</option>
+                                <option value="Newfoundland and Labrador">Newfoundland and Labrador</option>
+                                <option value="Nova Scotia">Nova Scotia</option>
+                                <option value="Ontario">Ontario</option>
+                                <option value="Prince Edward Island">Prince Edward Island</option>
+                                <option value="Quebec">Quebec</option>
+                                <option value="Saskatchewan">Saskatchewan</option>
+                            </select>
+                            <span asp-validation-for="Province" class="text-danger"></span>
+                        </div>
                         <div class="form-group mb-3">
                             <label asp-for="MemberStreet" class="fw-semibold">Street <span class="required">*</span></label>
                             <input asp-for="MemberStreet" class="form-control" placeholder="Enter street address"/>
@@ -90,7 +92,7 @@
                     </div>
                 </div>
 
-                <!-- Contact Selection Section -->
+              @*   <!-- Contact Selection Section -->
                 <div class="row mt-4">
                     <h5 class="mb-3">Assign Contacts</h5>
                     <div class="col-md-6">
@@ -111,7 +113,36 @@
                             @Html.ListBox("availOptions", (MultiSelectList)ViewBag.availOpts, new { @size = 10, @class = "form-control" })
                         </div>
                     </div>
+                </div> *@
+
+                 <!-- Contact Selection Section -->
+                <div class="row mt-4">
+                    <h5 class="mb-3">Assign Contacts</h5>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="fw-semibold">Selected Contacts</label>
+                            <button type="button" id="btnRight" class="btn btn-danger btn-sm ms-2">
+                                <strong>-</strong>
+                            </button>
+                            @Html.ListBox("selectedOptions", (MultiSelectList)ViewBag.selOpts, new { @size = 10, @class = "form-control" }) 
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="fw-semibold">Choose Contact</label>
+                            <button type="button" id="btnLeft" class="btn btn-success btn-sm ms-2">
+                                <strong>+</strong>
+                            </button>
+                            <button class="btn btn-sm btn-outline-secondary" id="nowAddContact"
+                                    data-bs-toggle="modal" data-bs-target="#addContactModal"
+                                    type="button">
+                                <strong>Add Contact</strong>
+                            </button>
+                            @Html.ListBox("availOptions", (MultiSelectList)ViewBag.availOpts, new { @size = 10, @class = "form-control" })
+                        </div>
+                    </div>
                 </div>
+
 
                 <!-- NAICS Codes Section -->
                 <div class="row mt-4">
@@ -227,60 +258,138 @@
     </div>
 </div>
 
-@section Scripts {
+    @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
     <script src="~/js/multiselect.js"></script>
 
     <script>
-        $(document).ready(function() {
-            // Auto-hide success alert after 5 seconds
-            setTimeout(function() {
-                $("#alert-container").alert('close');
-            }, 5000);
-            
-            // Add new membership type on button click
-            $("#addMembershipBtn").click(function() {
-                $("#addMembershipModal").modal("show");
-            });
+    $(document).ready(function () {
+        // Auto-hide success alert after 5 seconds
+        setTimeout(function () {
+            $("#alert-container").alert('close');
+        }, 5000);
 
-            // Save new membership type
-            $("#saveMembershipBtn").click(function() {
-                var membershipType = $("#newMembershipType").val();
-                if (!membershipType) {
-                    $("#membershipFeedback").text("Membership type is required");
-                    $("#newMembershipType").addClass("is-invalid");
-                    return;
-                }
+        // Show Membership Modal
+        $("#addMembershipBtn").click(function () {
+            $("#addMembershipModal").modal("show");
+        });
 
-                $.ajax({
-                    url: '@Url.Action("AddMembershipType", "Member")',
-                    type: 'POST',
-                    data: { membershipType: membershipType },
-                    success: function(response) {
-                        if (response.success) {
-                            // Add new option to the membership dropdown
-                            $("select[name='selectedMembershipOptions']").append(new Option(response.text, response.id, true, true));
-                            
-                            $("#addMembershipModal").modal("hide");
-                            $("#newMembershipType").val("").removeClass("is-invalid");
-                            
-                            // Show success message
-                            alert("Membership type added successfully!");
-                        } else {
-                            $("#membershipFeedback").text(response.message);
-                            $("#newMembershipType").addClass("is-invalid");
-                        }
-                    },
-                    error: function() {
-                        $("#membershipFeedback").text("An error occurred while saving the membership type");
+        // Save new membership type
+        $("#saveMembershipBtn").click(function () {
+            console.log("Save button clicked!"); // Debugging log
+            var membershipType = $("#newMembershipType").val().trim();
+
+            if (!membershipType) {
+                $("#membershipFeedback").text("Membership type is required").show();
+                $("#newMembershipType").addClass("is-invalid");
+                return;
+            }
+
+            $.ajax({
+                url: '@Url.Action("AddMembershipType", "Member")',
+                type: 'POST',
+                data: { membershipType: membershipType },
+                success: function (response) {
+                    console.log("AJAX success:", response); // Debugging log
+
+                    if (response.success) {
+                        $("select[name='selectedMembershipOptions']").append(
+                            new Option(response.text, response.id, true, true)
+                        );
+
+                        $("#addMembershipModal").modal("hide");
+                        $("#newMembershipType").val("").removeClass("is-invalid");
+                        $("#membershipFeedback").hide();
+
+                        alert("Membership type added successfully!");
+                    } else {
+                        $("#membershipFeedback").text(response.message).show();
                         $("#newMembershipType").addClass("is-invalid");
                     }
-                });
-            });
-            
-            $("#newMembershipType").on("input", function() {
-                $(this).removeClass("is-invalid");
+                },
+                error: function (xhr) {
+                    console.log("AJAX error:", xhr); // Debugging log
+                    $("#membershipFeedback").text("An error occurred while saving the membership type").show();
+                    $("#newMembershipType").addClass("is-invalid");
+                }
             });
         });
-    </script>
+
+        $("#newMembershipType").on("input", function () {
+            $(this).removeClass("is-invalid");
+            $("#membershipFeedback").hide();
+        });
+
+        // Submit Contact Form
+        $("#submitContactCreate").click(function (event) {
+            event.preventDefault();
+            ClearErrors();
+            var form = $('#createContactForm');
+
+            if (form.valid()) {
+                $.ajax({
+                    type: "POST",
+                    url: form.attr('action'),
+                    data: form.serialize(),
+                    success: function (response) {
+                        $('#addContactModal').modal('hide');
+                        $("#createContactForm")[0].reset();
+                        var newOption = new Option(response.text, response.id, true, true);
+                        $("#selectedOptions").append(newOption);
+                        refreshAvailableOptions();
+                    },
+                    error: function (xhr) {
+                        handleAjaxError(xhr);
+                    }
+                });
+            }
+        });
+
+        // Handle modal close
+        $('#addContactModal').on('hidden.bs.modal', function () {
+            $("#createContactForm")[0].reset();
+            ClearErrors();
+            refreshAvailableOptions();
+        });
+
+        function refreshAvailableOptions() {
+            var selectedValues = $("#selectedOptions option").map(function () {
+                return $(this).val();
+            }).get().join("|");
+
+            var URI = "/Member/GetContacts?skip=" + selectedValues;
+            refreshDDL("availOptions", URI, true, "No Data Available", false, null, false);
+        }
+
+        function ClearErrors() {
+            $("#ErrorList").empty();
+        }
+
+        function handleAjaxError(xhr) {
+            var errorMessages = [];
+            switch (xhr.status) {
+                case 401:
+                    errorMessages.push("You must be logged in first.");
+                    break;
+                case 403:
+                    errorMessages.push("You are not authorized for this action.");
+                    break;
+                default:
+                    errorMessages = xhr.responseText.split("|").slice(0, -1);
+            }
+
+            if (!errorMessages.some((str) => str !== "")) {
+                errorMessages.push("Error: Unable to complete operation");
+            }
+
+            var ul = $("#ErrorList");
+            errorMessages.forEach(msg => ul.append("<li>" + msg + "</li>"));
+        }
+    });
+</script>
+
+
+    
+
+   
 }

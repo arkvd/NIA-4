@@ -16,6 +16,8 @@ using OfficeOpenXml.Style;
 using OfficeOpenXml;
 using System.Drawing;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.Blazor;
+using OfficeOpenXml.Packaging.Ionic.Zlib;
 
 namespace NIA_4_CRM.Controllers
 {
@@ -443,8 +445,9 @@ namespace NIA_4_CRM.Controllers
             TempData["SuccessMessage"] = "Member successfully recovered.";
             return RedirectToAction(nameof(Index));
         }
-
-        [HttpGet]
+        
+        
+       [HttpGet]
         public JsonResult GetMemberCount()
         {
             int count = _context.Members.Count(m => !m.IsArchived);
@@ -502,6 +505,7 @@ namespace NIA_4_CRM.Controllers
             ViewData["selOpts"] = new MultiSelectList(selected.OrderBy(s => s.DisplayText), "ID", "DisplayText");
             ViewData["availOpts"] = new MultiSelectList(available.OrderBy(s => s.DisplayText), "ID", "DisplayText");
         }
+
 
 
         private void PopulateAssignedNAICSCODEData(Member member)
@@ -665,6 +669,28 @@ namespace NIA_4_CRM.Controllers
                 }
             }
         }
+
+        //added by sandip to create contacts on member create page
+        private SelectList ContactSelectList(string skip)
+        {
+            var contactsQuery = _context.Contacts.AsNoTracking();
+
+            if (!string.IsNullOrEmpty(skip))
+            {
+                string[] avoidStrings = skip.Split('|');
+                int[] skipKeys = Array.ConvertAll(avoidStrings, s => int.Parse(s));
+                contactsQuery = contactsQuery.Where(c => !skipKeys.Contains(c.ID));
+            }
+
+            return new SelectList(contactsQuery.OrderBy(c => c.FullFormalName), "ID", "FullFormalName");
+        }
+
+        [HttpGet]
+        public JsonResult GetContacts(string skip)
+        {
+            return Json(ContactSelectList(skip));
+        }
+
         [Authorize(Roles = "Admin,Manager")]
         private void UpdateMemberNAICSCode(string[] selectedOptions, Member memberToUpdate)
         {
@@ -738,6 +764,7 @@ namespace NIA_4_CRM.Controllers
                 }
             }
         }
+
 
         private bool MemberExists(int id)
         {

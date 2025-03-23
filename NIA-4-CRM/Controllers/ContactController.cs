@@ -173,6 +173,7 @@ namespace NIA_4_CRM.Controllers
         [Authorize(Roles = "Admin,Manager")]
         public IActionResult Create()
         {
+
             // Populate the department list (example with predefined departments)
             var departments = new[] { "HR", "Sales", "IT", "Finance", "Marketing", "Operations", "Customer Support" };
             ViewData["Departments"] = new SelectList(departments);
@@ -213,6 +214,13 @@ namespace NIA_4_CRM.Controllers
                     ModelState.AddModelError("", "Unable to save changes. Try again, and if the problem persists see your system administrator.");
                 }
             }
+
+            if (Request.Headers["X-Requested-With"] == "XMLHttpRequest")
+            {
+                string errorMessage = string.Join("|", ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage));
+                return BadRequest(errorMessage);
+            }
+
 
             // Populate the department list (example with predefined departments)
             var departments = new[] { "HR", "Sales", "IT", "Finance", "Marketing", "Operations", "Customer Support" };
@@ -411,6 +419,7 @@ namespace NIA_4_CRM.Controllers
         //PopulateDropDownLists  
         private void PopulateDropDownLists()
         {
+            // Fetching distinct departments from the database
             var departments = _context.Contacts
                 .Select(c => c.ContactDepartment)
                 .Distinct()
@@ -419,6 +428,7 @@ namespace NIA_4_CRM.Controllers
 
             ViewBag.ContactDepartment = new SelectList(departments);
 
+            // Fetching email types from the database
             var emailTypes = _context.ContactEmailTypes
                 .OrderBy(e => e.ContactEmailTypeName)
                 .ToList();
@@ -502,6 +512,30 @@ namespace NIA_4_CRM.Controllers
                 return File(fileBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Filtered_Contacts.xlsx");
             }
         }
+
+
+        //Added by sandip to create contact in create member
+        private SelectList ContactSelectList(string skip)
+        {
+
+            var contactsQuery = _context.Contacts.AsNoTracking();
+
+            if (!string.IsNullOrEmpty(skip))
+            {
+                string[] avoidStrings = skip.Split('|');
+                int[] skipKeys = Array.ConvertAll(avoidStrings, s => int.Parse(s));
+                contactsQuery = contactsQuery.Where(c => !skipKeys.Contains(c.ID));
+            }
+
+            return new SelectList(contactsQuery.OrderBy(c => c.FullFormalName), "ID", "FullFormalName");
+        }
+
+        [HttpGet]
+        public JsonResult GetContacts(string skip)
+        {
+            return Json(ContactSelectList(skip));
+        }
+
         private bool ContactExists(int id)
         {
             return _context.Contacts.Any(e => e.ID == id);
