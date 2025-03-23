@@ -80,14 +80,14 @@
                         <tr>
                             <th class="fw-bold">
                                 <a asp-action="Index" asp-route-sortField="Name" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
-                                    Name
+                                    Name @sortOrderIcon("Name")
                                 </a>
                             </th>
                             <th class="fw-bold text-left">Email Address</th>
                             <th class="fw-bold text-left">Phone Number</th>
                             <th class="fw-bold">
                                 <a asp-action="Index" asp-route-sortField="Status" asp-route-sortDirection="@(ViewData["sortDirection"]?.ToString() == "asc" ? "desc" : "asc")">
-                                    Status
+                                    Status  @sortOrderIcon("Status")
                                 </a>
                             </th>
                             <th class="fw-bold text-left">Actions</th>
