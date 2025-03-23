@@ -11,7 +11,7 @@ using NIA_4_CRM.Data;
 namespace NIA_4_CRM.Data.CRMMigrations
 {
     [DbContext(typeof(CrmContext))]
-    [Migration("20250309211557_Initial")]
+    [Migration("20250323092711_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -146,6 +146,10 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .HasColumnType("TEXT");
 
                     b.Property<string>("MemberWebsite")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Province")
+                        .IsRequired()
                         .HasColumnType("TEXT");
 
                     b.HasKey("ID");

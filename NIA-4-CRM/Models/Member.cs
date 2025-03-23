@@ -36,6 +36,9 @@ namespace NIA_4_CRM.Models
         [Required(ErrorMessage = "City is required.")]
         public string MemberCity { get; set; }
 
+        [Display(Name = "Province")]
+        [Required(ErrorMessage = "Province is required.")]
+        public string Province { get; set; }
         [Display(Name = "Street")]
         [Required(ErrorMessage = "Street is required.")]
         public string MemberStreet { get; set; }
@@ -68,8 +71,12 @@ namespace NIA_4_CRM.Models
 
 		public ICollection<CancelledMember> CancelledMembers { get; set; } = new HashSet<CancelledMember>();
 
+
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+           
         {
+       
+          
             if (MemberSize <= 0)
             {
                 yield return new ValidationResult("The member size can't be less than or equal to zero.", new[] { "MemberSize" });
@@ -84,6 +91,11 @@ namespace NIA_4_CRM.Models
             {
                 yield return new ValidationResult("At least one Membership is required.", new[] { nameof(MemberMemberships) });
             }
+            if(Province.Length <= 0)
+            {
+                yield return new ValidationResult("Please Select the proper name of province", new[] { nameof(Province) });
+            }
+            
         }
     }
 }

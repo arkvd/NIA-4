@@ -192,7 +192,7 @@ namespace NIA_4_CRM.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("ID,MemberName,MemberJoinDate,MemberSize,MemberLogo,MemberWebsite,MemberCity,MemberStreet,MemberPostalCode,MemberNote")] Member member,
+        public async Task<IActionResult> Create([Bind("ID,MemberName,MemberJoinDate,MemberSize,MemberLogo,MemberWebsite,MemberCity,Province,MemberStreet,MemberPostalCode,MemberNote")] Member member,
             string[] selectedOptions, string[] selectedNAICSOptions, string[] selectedMembershipOptions)
         {
             try
@@ -308,7 +308,7 @@ namespace NIA_4_CRM.Controllers
             //Try updating it with the values posted
             if (await TryUpdateModelAsync<Member>(memberToUpdate, "",
                 p => p.MemberName, p => p.MemberJoinDate, p => p.MemberSize, p => p.MemberLogo, p => p.MemberWebsite,
-                p => p.MemberCity, p => p.MemberStreet, p => p.MemberPostalCode, p => p.MemberNote))
+                p => p.MemberCity, p => p.Province, p => p.MemberStreet, p => p.MemberPostalCode, p => p.MemberNote))
             {
                 try
                 {
@@ -582,6 +582,7 @@ namespace NIA_4_CRM.Controllers
                 JoinDate = m.MemberJoinDate.ToString("yyyy-MM-dd"),
                 Size = m.MemberSize,
                 City = m.MemberCity,
+                Province = m.Province,
                 PostalCode = m.MemberPostalCode,
                 MembershipType = string.Join(", ", m.MemberMemberships.Select(mm => mm.Membership.MembershipType))
             }).ToList();

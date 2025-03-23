@@ -20,7 +20,7 @@
                             <th>Member Name</th>
                             <th>Join Date</th>
                             <th>Size</th>
-                            <th>City</th>
+                            <th>City</th>                     
                             <th>Street</th>
                             <th>Membership Type</th>
                             <th class="text-center">Actions</th>
@@ -36,6 +36,7 @@
                                     <td>@Html.DisplayFor(modelItem => item.MemberJoinDate)</td>
                                     <td>@Html.DisplayFor(modelItem => item.MemberSize)</td>
                                     <td>@Html.DisplayFor(modelItem => item.MemberCity)</td>
+                                   
                                     <td>@Html.DisplayFor(modelItem => item.MemberStreet)</td>
                                     <td>
                                         @if (item.MemberMemberships.Any())

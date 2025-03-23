@@ -36,6 +36,7 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     MemberLogo = table.Column<string>(type: "TEXT", nullable: true),
                     MemberWebsite = table.Column<string>(type: "TEXT", nullable: true),
                     MemberCity = table.Column<string>(type: "TEXT", nullable: false),
+                    Province = table.Column<string>(type: "TEXT", nullable: false),
                     MemberStreet = table.Column<string>(type: "TEXT", nullable: false),
                     MemberPostalCode = table.Column<string>(type: "TEXT", nullable: false),
                     MemberNote = table.Column<string>(type: "TEXT", nullable: true),

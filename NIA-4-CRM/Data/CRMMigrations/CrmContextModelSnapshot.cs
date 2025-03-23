@@ -145,6 +145,10 @@ namespace NIA_4_CRM.Data.CRMMigrations
                     b.Property<string>("MemberWebsite")
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("Province")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.HasKey("ID");
 
                     b.ToTable("Members");
