@@ -155,6 +155,7 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Opportunities/Create
+        [Authorize(Roles = "Admin,Manager")]
         public IActionResult Create()
         {
             // Filter out the "Closed" status when creating a new opportunity
@@ -170,6 +171,7 @@ namespace NIA_4_CRM.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Create([Bind("ID,OpportunityName,OpportunityEmail,OpportunityPhone,OpportunityNote,OpportunityStatusID")] Opportunity opportunity)
         {
             if (ModelState.IsValid)
@@ -185,6 +187,7 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Opportunities/Edit/5
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -206,6 +209,7 @@ namespace NIA_4_CRM.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Edit(int id, [Bind("ID,OpportunityName,OpportunityEmail,OpportunityPhone,OpportunityNote,OpportunityStatusID")] Opportunity opportunity)
         {
             if (id != opportunity.ID)
@@ -239,6 +243,7 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Opportunities/Delete/5
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -260,6 +265,7 @@ namespace NIA_4_CRM.Controllers
         // POST: Opportunities/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var opportunity = await _context.Opportunities.FindAsync(id);
@@ -276,6 +282,7 @@ namespace NIA_4_CRM.Controllers
 
         //Created by Sandip Acharya
         // GET: Opportunities/Archived
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Archived()
         {
             var archivedOpportunitie = await _context.Opportunities
@@ -288,6 +295,7 @@ namespace NIA_4_CRM.Controllers
         //Created by Sandip Acharya
         //Recover
         // GET: Opportunities/Recover/5
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Recover(int? id)
         {
             if (id == null)
@@ -311,6 +319,7 @@ namespace NIA_4_CRM.Controllers
         // POST: Opportunitie/Recover/5 
         [HttpPost, ActionName("Recover")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> RecoverConfirmed(int id)
         {
             var opportunity = await _context.Opportunities
@@ -358,6 +367,7 @@ namespace NIA_4_CRM.Controllers
 
         // Download opportunites 
         [HttpGet]
+        [Authorize(Roles = "Admin,Manager")]
         public IActionResult Download(string? SearchString, int? OpportunityStatusID)
         {
             var opportunities = _context.Opportunities

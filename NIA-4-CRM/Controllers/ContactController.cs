@@ -170,6 +170,7 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Contact/Create
+        [Authorize(Roles = "Admin,Manager")]
         public IActionResult Create()
         {
             // Populate the department list (example with predefined departments)
@@ -187,6 +188,7 @@ namespace NIA_4_CRM.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Create([Bind("ID,ContactFirstName,ContactLastName,ContactPhone,ContactEmail,ContactDepartment,ContactEmailTypeID")] Contact contact)
         {
             try
@@ -223,6 +225,7 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Contact/Edit/5
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -249,6 +252,7 @@ namespace NIA_4_CRM.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Edit(int id)
         {
             //Go get the contact to update
@@ -306,6 +310,7 @@ namespace NIA_4_CRM.Controllers
         //Created by Sandip Acharya
         //converted to archived
         // GET: Contact/Delete/5
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -329,6 +334,7 @@ namespace NIA_4_CRM.Controllers
         // POST: Contact/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var contact = await _context.Contacts.FindAsync(id);
@@ -347,6 +353,7 @@ namespace NIA_4_CRM.Controllers
 
         //Created by Sandip Acharya
         // GET: Contact/Archived
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Archived()
         {
             var archivedContacts = await _context.Contacts
@@ -358,6 +365,7 @@ namespace NIA_4_CRM.Controllers
         //Created by Sandip Acharya
         //Recover
         // GET: Contact/Recover/5
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Recover(int? id)
         {
             if (id == null)
@@ -381,6 +389,7 @@ namespace NIA_4_CRM.Controllers
         // POST: Contact/Recover/5 
         [HttpPost, ActionName("Recover")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> RecoverConfirmed(int id)
         {
             var contact = await _context.Contacts.FindAsync(id);
@@ -418,6 +427,7 @@ namespace NIA_4_CRM.Controllers
         }
 
         /// export to excel - Navjot Kaur  <summary>
+        [Authorize(Roles = "Admin,Manager")]
 
         public IActionResult Download(string? SearchString, string? ContactDepartment, int? ContactEmailTypeID)
         {

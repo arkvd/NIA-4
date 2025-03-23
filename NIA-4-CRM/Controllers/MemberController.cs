@@ -176,6 +176,7 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Member/Create
+        [Authorize(Roles ="Admin,Manager")]
         public IActionResult Create()
         {
             Member member = new Member();
@@ -242,6 +243,7 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Member/Edit/5
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -274,6 +276,7 @@ namespace NIA_4_CRM.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Edit(int id, string[] selectedOptions, string[] selectedNAICSOptions, string[] selectedMemberships)
         {
             //Go get the Member to update
@@ -345,6 +348,7 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Member/Delete/5
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -367,6 +371,7 @@ namespace NIA_4_CRM.Controllers
         // POST: Member/Delete/5
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var member = await _context.Members.FindAsync(id);
@@ -385,6 +390,7 @@ namespace NIA_4_CRM.Controllers
 
         //Added by Sandip Acharya
         // GET: Member/Archived
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Archived()
         {
             var archivedMembers = await _context.Members
@@ -397,6 +403,7 @@ namespace NIA_4_CRM.Controllers
 
         //Added by Sandip Acharya
         // GET: Member/Recover/5
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> Recover(int? id)
         {
             if (id == null)
@@ -420,6 +427,7 @@ namespace NIA_4_CRM.Controllers
         // POST: Member/Recover/5
         [HttpPost, ActionName("Recover")]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> RecoverConfirmed(int id)
         {
             var member = await _context.Members.FindAsync(id);
@@ -551,6 +559,7 @@ namespace NIA_4_CRM.Controllers
         //Download the members list 
 
         [HttpGet]
+        [Authorize(Roles = "Admin,Manager")]
         public IActionResult Download(string? SearchString, string? MemberCity, string? MembershipType)
         {
             var members = _context.Members
@@ -618,6 +627,7 @@ namespace NIA_4_CRM.Controllers
         }
 
         //updates Population M:M Method
+        [Authorize(Roles = "Admin,Manager")]
         private void UpdateMemberContacts(string[] selectedOptions, Member memberToUpdate)
         {
             if (selectedOptions == null)
@@ -654,7 +664,7 @@ namespace NIA_4_CRM.Controllers
                 }
             }
         }
-
+        [Authorize(Roles = "Admin,Manager")]
         private void UpdateMemberNAICSCode(string[] selectedOptions, Member memberToUpdate)
         {
             if (selectedOptions == null || selectedOptions.Length == 0)
@@ -693,6 +703,7 @@ namespace NIA_4_CRM.Controllers
         }
 
         //edit for MemberMembership
+        [Authorize(Roles = "Admin,Manager")]
         private void UpdateMemberMembership(string[] selectedOptions, Member memberToUpdate)
         {
             if (selectedOptions == null || selectedOptions.Length == 0)
