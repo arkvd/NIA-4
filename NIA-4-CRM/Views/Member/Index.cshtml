@@ -16,49 +16,50 @@
 		return "";
 	}
 }
+<div class="container mb-5">
 
-<div class="container mt-5">
-	<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
-		<h1 class="mb-3 mb-md-0">NIA Members</h1>
-		<a asp-action="Create" id="new" class="btn btn-danger btn-sm d-flex align-items-center px-2 py-1">
-			<i class="bi bi-plus fs-5"></i><span class="ms-1" style="font-size: 0.85rem;">Add New Member</span>
-		</a>
-	</div>
+	<div class="row justify-content-center">
+		<div class="col-12 p-4 rounded-3 border shadow-sm" style="background-color: #ffffff;">
+			<div class="d-flex justify-content-between align-items-center mb-4">
+				<h4 class="mb-0 fw-semibold"><i class="bi bi-file-earmark-excel me-2 text-success"></i>Import Members from Excel</h4>
+			</div>
 
-	<!-- Success Message -->
-	@if (TempData["SuccessMessage"] != null)
-	{
-		<div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
-			@TempData["SuccessMessage"]
-			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-		</div>
-	}
-	<div class="card mb-sm-3" style="min-width: 18rem;">
-		<h4 class="card-header">Import Members from Excel</h4>
-		<div class="card-body">
-			<div class="text-danger">@Html.Raw(TempData["Feedback"])</div>
+			@if (TempData["SuccessMessage"] != null)
+			{
+				<div class="alert alert-danger">@Html.Raw(TempData["SuccessMessage"])</div>
+			}
 
 			<form asp-action="InsertFromExcel" asp-controller="Member" method="post" enctype="multipart/form-data">
 				<div class="row">
-					<div class="col-md-4">
-						<label class="control-label">Upload Excel File:</label>
-						<input type="file" class="form-control" name="theExcel" />
-						<input type="submit" value="Upload Members" class="btn btn-primary mt-2" />
+					<!-- Upload Input -->
+					<div class="col-md-5">
+						<div class="mb-3">
+							<label class="form-label fw-semibold">Upload Excel File</label>
+							<input type="file" class="form-control" name="theExcel" />
+						</div>
+						<button type="submit" class="btn btn-success px-4">
+							<i class="bi bi-upload"></i> Upload Members
+						</button>
 					</div>
 
-					<div class="col-md-8">
-						<p>
-							Prepare your Excel file with the following columns:<br />
-							<b>Name, JoinDate, Size, City, PostalCode, MembershipType</b><br />
-							- Data should start from <b>row 3</b><br />
-							- <b>Row 2 must contain headers</b><br />
-							- A fake NAICS code of <code>999999</code> will be added if none is provided
-						</p>
+					<!-- Instructions -->
+					<div class="col-md-7">
+						<div class="border rounded p-3" style="background-color: #f9f9f9;">
+							<p class="fw-semibold mb-2" style="color: black;">Prepare your Excel file as follows:</p>
+							<ul class="mb-0" style="color: black;">
+								<li><strong>Required Columns:</strong> Name, JoinDate, Size, City, PostalCode, MembershipType</li>
+								<li><strong>Row 2</strong> must contain headers</li>
+								<li><strong>Data must begin from row 3</strong></li>
+								<li>If NAICS Code is missing, a default <code>999999</code> will be applied</li>
+							</ul>
+						</div>
 					</div>
 				</div>
 			</form>
 		</div>
 	</div>
+</div>
+
 	<!-- Filter Section -->
 	<form asp-action="Index" method="get">
 		<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
@@ -68,45 +69,48 @@
 				<button class="btn @ViewData["Filtering"]" type="button" data-bs-toggle="collapse" id="filterToggle" data-bs-target="#collapseFilter" aria-expanded="false" aria-controls="collapseFilter">
 					Filter/Search @ViewData["numberFilters"]
 				</button>
+		</div>
+		<div class="d-none">
+			<a href="@Url.Action("Download", "Member", new {
+		SearchString = ViewContext.HttpContext.Request.Query["SearchString"],
+		MemberCity = ViewContext.HttpContext.Request.Query["MemberCity"],
+		MembershipType = ViewContext.HttpContext.Request.Query["MembershipType"]
+	})"
+			   class="btn btn-outline-dark btn-sm d-flex align-items-center px-2 py-1">
+				<i class="bi bi-file-earmark-excel fs-5"></i>
+				<span class="ms-1" style="font-size: 0.85rem;">Excel</span>
+			</a>
+
+			<button id="btnPrint" class="btn btn-outline-dark btn-sm d-flex align-items-center px-2 py-1" onclick="PrintView()">
+				<i class="bi bi-file-earmark-pdf fs-5"></i>
+				<span class="ms-1" style="font-size: 0.85rem;">PDF</span>
+			</button>
+		</div>
+
+
+		<div class="btn-group">
+			<button type="button" class="btn btn-outline-dark btn-sm dropdown-toggle d-flex align-items-center px-2 py-1" data-bs-toggle="dropdown" aria-expanded="false">
+				<i class="bi bi-download me-1"></i> Export
+			</button>
+			<ul class="dropdown-menu dropdown-menu-end shadow-sm">
+				<li>
 				<a href="@Url.Action("Download", "Member", new {
 	SearchString = ViewContext.HttpContext.Request.Query["SearchString"],
 	MemberCity = ViewContext.HttpContext.Request.Query["MemberCity"],
 	MembershipType = ViewContext.HttpContext.Request.Query["MembershipType"]
-})"
-				   class="btn btn-outline-dark btn-sm d-flex align-items-center px-2 py-1">
-					<i class="bi bi-file-earmark-excel fs-5"></i>
-					<span class="ms-1" style="font-size: 0.85rem;">Excel</span>
-				</a>
+				})">
+						<i class="bi bi-file-earmark-excel me-2 text-success fs-5"></i> Excel
+					</a>
+				</li>
+				<li>
+				<button id="btnPrin" class="dropdown-item d-flex align-items-center" onclick="PrintView()">
+						<i class="bi bi-file-earmark-pdf me-2 text-danger fs-5"></i> PDF
 
-				<button id="btnPrint" class="btn btn-outline-dark btn-sm d-flex align-items-center px-2 py-1" onclick="PrintView()">
-					<i class="bi bi-file-earmark-pdf fs-5"></i><span class="ms-1" style="font-size: 0.85rem;">PDF</span>
-				</button>
-			</div>
-
-			<div class="collapse" id="collapseFilter">
-				<div class="card card-body bg-light">
-					<div class="row">
-						<div class="form-group col-md-4">
-							<label class="control-label">Filter by City:</label>
-							@Html.DropDownList("MemberCity", null, "All Cities", htmlAttributes: new { @class = "form-control" })
-						</div>
-						<div class="form-group col-md-4">
-							<label class="control-label">Filter by Membership:</label>
-							@Html.DropDownList("MembershipID", null, "All Memberships", htmlAttributes: new { @class = "form-control" })
-						</div>
-						<div class="form-group col-md-4">
-							<label class="control-label">Search by Member Name:</label>
-							@Html.TextBox("SearchString", null, new { @class = "form-control" })
-						</div>
-						<div class="form-group col-md-4 align-self-end">
-							<input type="submit" name="actionButton" value="Filter" class="btn btn-outline-primary" />
-							<a asp-action="Index" class="btn btn-outline-dark">Clear</a>
-						</div>
-					</div>
-				</div>
-			</div>
+					</button>
+				</li>
+			</ul>
 		</div>
-		<br />
+	</div>
 		<!-- Table Section -->
 		<div class="table-responsive">
 			<div id="printArea">
@@ -263,5 +267,8 @@
 			// Close the new window after printing
 			printWindow.close();
 		}
+		
+
+
 	</script>
 }

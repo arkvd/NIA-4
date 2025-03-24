@@ -16,7 +16,47 @@
 		return "";
 	}
 }
+<div class="container mb-5">
+	<div class="row justify-content-center">
+		<div class="col-12 p-4 rounded-3 border shadow-sm" style="background-color: #ffffff;">
+			<div class="d-flex justify-content-between align-items-center mb-4">
+				<h4 class="mb-0 fw-semibold">
+					<i class="bi bi-file-earmark-excel me-2 text-success"></i>Import Contacts from Excel
+				</h4>
+			</div>
 
+			<div class="text-danger">@Html.Raw(TempData["Feedback"])</div>
+
+
+			<form asp-action="InsertFromExcel" asp-controller="Contact" method="post" enctype="multipart/form-data">
+				<div class="row">
+					<!-- Upload Column -->
+					<div class="col-md-4">
+						<div class="mb-3">
+							<label class="form-label fw-semibold">Upload Excel File:</label>
+							<input type="file" class="form-control" name="theExcel" id="theExcel" />
+						</div>
+						<input type="submit" value="Upload Contacts" class="btn btn-success px-4" />
+					</div>
+
+					<!-- Instructions Column -->
+					<div class="col-md-8">
+						<div class="border rounded p-3" style="background-color: #f9f9f9;">
+							<p class="fw-semibold mb-2" style="color: black;">Required Excel Format:</p>
+							<ul class="mb-0" style="color: black;">
+								<li>Use the **first 6 columns** only</li>
+								<li><strong>Columns:</strong> First Name, Last Name, Email, Phone, Department, Email Type</li>
+								<li><strong>Row 1</strong> must contain headers</li>
+								<li><strong>Row 2</strong> begins your data</li>
+								<li>The first column header must be: <b>First Name</b></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
 <div class="container mt-5">
 	<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
 		<h1 class="mb-3 mb-md-0">Contact List</h1>
@@ -33,46 +73,44 @@
 			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 		</div>
 	}
-	<div class="card mb-sm-3" style="min-width: 18rem;">
-		<h4 class="card-header">Import Contacts from Excel</h4>
-		<div class="card-body">
-			<div class="text-danger">@Html.Raw(TempData["Feedback"])</div>
-			<form asp-action="InsertFromExcel" asp-controller="Contact" method="post" enctype="multipart/form-data">
-				<div class="row">
-					<div class="col-md-4">
-						<label class="control-label">Upload Excel File:</label>
-						<input type="file" class="form-control" name="theExcel" id="theExcel" />
-						<input type="submit" value="Upload Contacts" class="btn btn-primary mt-2" />
-					</div>
-					<div class="col-md-8">
-						<p>
-							Put your data into the first 6 columns of the Excel spreadsheet:<br />
-							<b>First Name, Last Name, Email, Phone, Department, Email Type</b><br />
-							Start the data in the second row. The first row should have column headers.<br />
-							The program checks that the first column header is: <b>First Name</b>
-						</p>
-					</div>
-				</div>
-			</form>
-		</div>
-	</div>
+</div>
 	<!-- Filter Section -->
 	<form asp-action="Index" method="get">
 		<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
 		<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
-		<div class="form-horizontal">
-			<div class="d-flex gap-2 mb-4">
-				<button class="btn @ViewData["Filtering"]" type="button" data-bs-toggle="collapse" id="filterToggle" data-bs-target="#collapseFilter" aria-expanded="false" aria-controls="collapseFilter">
-					Filter/Search @ViewData["numberFilters"]
-				</button>
-				<a href="javascript:void(0);" id="exportExcelBtn" class="btn btn-outline-dark btn-sm d-flex align-items-center px-2 py-1">
-					<i class="bi bi-file-earmark-excel fs-5"></i>
-					<span class="ms-1" style="font-size: 0.85rem;">Excel</span>
-				</a>
-				<button id="btnPrint" class="btn btn-outline-dark btn-sm d-flex align-items-center px-2 py-1" onclick="PrintView()">
-					<i class="bi bi-file-earmark-pdf fs-5"></i><span class="ms-1" style="font-size: 0.85rem;">PDF</span>
-				</button>
-			</div>
+	<div class="d-flex justify-content-between flex-wrap mb-4">
+		<!-- Filter Button -->
+		<div class="mb-2 mb-sm-0">
+			<button class="btn @ViewData["Filtering"]" type="button" data-bs-toggle="collapse" id="filterToggle" data-bs-target="#collapseFilter" aria-expanded="false" aria-controls="collapseFilter">
+				Filter/Search @ViewData["numberFilters"]
+			</button>
+		</div>
+
+		<!-- Export Dropdown -->
+		<div class="btn-group">
+			<button type="button" class="btn btn-outline-dark btn-sm dropdown-toggle d-flex align-items-center px-2 py-1" data-bs-toggle="dropdown" aria-expanded="false">
+				<i class="bi bi-download me-1"></i> Export
+			</button>
+			<ul class="dropdown-menu dropdown-menu-end shadow-sm">
+				<li>
+					<a class="dropdown-item d-flex align-items-center" href="@Url.Action("Download", "Contact", new {
+					ContactDepartment = ViewContext.HttpContext.Request.Query["ContactDepartment"],
+					ContactEmailTypeID = ViewContext.HttpContext.Request.Query["ContactEmailTypeID"],
+					SearchString = ViewContext.HttpContext.Request.Query["SearchString"]
+				})">
+						<i class="bi bi-file-earmark-excel me-2 text-success fs-5"></i> Excel
+					</a>
+				</li>
+				<li>
+					<button id="btnPrint" class="dropdown-item d-flex align-items-center" onclick="PrintView()">
+						<i class="bi bi-file-earmark-pdf me-2 text-danger fs-5"></i> PDF
+						
+					</button>
+				</li>
+			</ul>
+		</div>
+	</div>
+
 
 			<div class="collapse" id="collapseFilter">
 				<div class="card card-body bg-light">

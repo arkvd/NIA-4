@@ -3,41 +3,47 @@
 @{
     ViewBag.Title = "User Roles";
 }
-<ol>
-    <a href="@Url.Action("Index", "Home")">Dashboard</a> > User Roles
+
+<ol class="breadcrumb my-3">
+    <li class="breadcrumb-item">
+        <a class="text-decoration-none" href="@Url.Action("Index", "Home")">Dashboard</a>
+    </li>
+    <li class="breadcrumb-item active" aria-current="page">User Roles</li>
 </ol>
-<h2>User Role Assignments</h2>
 
-<table class="table">
-    <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.UserName)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.UserRoles)
-        </th>
-        <th></th>
-    </tr>
+<h3 class="my-4">User Role Assignments</h3>
 
-    @foreach (var item in Model)
-    {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.UserName)
-            </td>
-            <td>
-                @{
-                    foreach (var r in item.UserRoles)
+<div class="container my-4">
+    <div class="row justify-content-center">
+        <div class="p-4 rounded-3 mx-auto" style="background-color: #F6F7F9; width: 95%; max-width: 1200px;">
+            <table class="table table-bordered table-striped align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.First().UserName)</th>
+                        <th>@Html.DisplayNameFor(model => model.First().UserRoles)</th>
+                        <th class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
                     {
-                        @:  @r <br />
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.UserName)</td>
+                            <td>
+                                @foreach (var r in item.UserRoles)
+                                {
+                                    <span class="badge bg-secondary me-1">@r</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                <a class="btn btn-sm btn-outline-primary" href="@Url.Action("Edit", "UserRole", new { id = item.Id })">
+                                    <i class="edit" id="new"></i> Edit
+                                </a>
+                            </td>
+                        </tr>
                     }
-                }
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new { id = item.Id })
-            </td>
-        </tr>
-    }
-
-</table>
-
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
