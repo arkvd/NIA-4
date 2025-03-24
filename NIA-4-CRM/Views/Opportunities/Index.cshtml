@@ -78,13 +78,14 @@
 
 
         <!-- Filter Section -->
+    <!-- Filter Section -->
     <div class="d-flex gap-2 mb-4">
         <button class="btn @ViewData["Filtering"]" type="button" data-bs-toggle="collapse" id="filterToggle"
                 data-bs-target="#collapseFilter" aria-expanded="false" aria-controls="collapseFilter">
             Filter/Search @ViewData["numberFilters"]
         </button>
 
-        <!-- ✅ Export Dropdown -->
+        <!--  Export Dropdown -->
         <div class="btn-group">
             <button type="button" class="btn btn-outline-dark btn-sm dropdown-toggle d-flex align-items-center px-2 py-1"
                     data-bs-toggle="dropdown" aria-expanded="false">
@@ -94,8 +95,9 @@
                 <li>
                     <a class="dropdown-item d-flex align-items-center"
                        href="@Url.Action("Download", "Opportunities", new {
-                   SearchString = ViewContext.HttpContext.Request.Query["SearchString"]
-               })">
+                       SearchString = ViewContext.HttpContext.Request.Query["SearchString"],
+                       OpportunityStatusID = ViewContext.HttpContext.Request.Query["OpportunityStatusID"]
+                   })">
                         <i class="bi bi-file-earmark-excel text-success fs-5 me-2"></i>
                         <span style="font-size: 0.85rem;">Excel</span>
                     </a>
@@ -108,27 +110,32 @@
                 </li>
             </ul>
         </div>
+    </div>
 
-
-            <div class="collapse" id="collapseFilter">
-                <div class="card card-body bg-light">
-                    <div class="row">
-                        <div class="form-group col-md-4">
-                            <label class="control-label">Select by Status:</label>
-                            @Html.DropDownList("OpportunityStatusID", null, "All Statuses", htmlAttributes: new { @class = "form-control" })
-                        </div>
-                        <div class="form-group col-md-4">
-                            <label class="control-label">Search by Company Name:</label>
-                            @Html.TextBox("SearchString", null, new { @class = "form-control" })
-                        </div>
-                        <div class="form-group col-md-4 align-self-end">
-                            <input type="submit" name="actionButton" value="Filter" class="btn btn-outline-primary" />
-                            <a asp-action="Index" class="btn btn-outline-dark">Clear</a>
-                        </div>
+    <!--  Properly wrapped filter form -->
+    <form asp-action="Index" method="get">
+        <div class="collapse" id="collapseFilter">
+            <div class="card card-body bg-light">
+                <div class="row">
+                    <div class="form-group col-md-4">
+                        <label class="control-label">Select by Status:</label>
+                        @Html.DropDownList("OpportunityStatusID", null, "All Statuses", htmlAttributes: new { @class = "form-control" })
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label class="control-label">Search by Company Name:</label>
+                        @Html.TextBox("SearchString", ViewContext.HttpContext.Request.Query["SearchString"], new { @class = "form-control" })
+                    </div>
+                    <div class="form-group col-md-4 align-self-end">
+                        <input type="submit" name="actionButton" value="Filter" class="btn btn-outline-primary" />
+                        <a asp-action="Index" class="btn btn-outline-dark">Clear</a>
                     </div>
                 </div>
             </div>
         </div>
+    </form>
+
+
+
         <br />
 
         <!-- Table Section -->
