@@ -1,7 +1,7 @@
 ﻿@model NIA_4_CRM.Models.Member
 
 @{
-    ViewData["Title"] = "Edit Member";
+	ViewData["Title"] = "Edit Member";
 }
 
 <h3 class="my-4 text-center">Edit Member</h3>
@@ -16,246 +16,279 @@
 }
 
 <div class="container my-4">
-    <div class="row mb-3 p-4 rounded-3 shadow-sm" style="background-color: #F6F7F9; max-width: 85%; margin: auto;">
-        <div class="col-md-12">
-            <form asp-action="Edit">
-                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                <input type="hidden" asp-for="ID" />
+	<div class="row mb-3 p-4 rounded-3 shadow-sm" style="background-color: #F6F7F9; max-width: 85%; margin: auto;">
+		<div class="col-md-12">
+			<form asp-action="Edit">
+				<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+				<input type="hidden" asp-for="ID" />
 
-                <div class="row">
-                    <p class="required">* indicates required fields</p>
-                    <!-- Left Column -->
-                    <div class="col-md-6">
-                        <div class="form-group mb-3">
-                            <label asp-for="MemberName" class="fw-semibold">Member Name <span class="required">*</span></label>
-                            <input asp-for="MemberName" class="form-control" />
-                            <span asp-validation-for="MemberName" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mb-3">
-                            <label asp-for="MemberJoinDate" class="fw-semibold"></label>
-                            <input asp-for="MemberJoinDate" class="form-control" />
-                            <span asp-validation-for="MemberJoinDate" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mb-3">
-                            <label asp-for="MemberSize" class="fw-semibold">Member Size <span class="required">*</span></label>
-                            <input asp-for="MemberSize" class="form-control" />
-                            <span asp-validation-for="MemberSize" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mb-3">
-                            <label asp-for="MemberWebsite" class="fw-semibold"></label>
-                            <input asp-for="MemberWebsite" class="form-control" />
-                            <span asp-validation-for="MemberWebsite" class="text-danger"></span>
-                        </div>
-                    </div>
+				<div class="row">
+					<p class="required">* indicates required fields</p>
+					<!-- Left Column -->
+					<div class="col-md-6">
+						<div class="form-group mb-3">
+							<label asp-for="MemberName" class="fw-semibold">Member Name <span class="required">*</span></label>
+							<input asp-for="MemberName" class="form-control" />
+							<span asp-validation-for="MemberName" class="text-danger"></span>
+						</div>
+						<div class="form-group mb-3">
+							<label asp-for="MemberJoinDate" class="fw-semibold"></label>
+							<input asp-for="MemberJoinDate" class="form-control" />
+							<span asp-validation-for="MemberJoinDate" class="text-danger"></span>
+						</div>
+						<div class="form-group mb-3">
+							<label asp-for="MemberSize" class="fw-semibold">Member Size <span class="required">*</span></label>
+							<input asp-for="MemberSize" class="form-control" />
+							<span asp-validation-for="MemberSize" class="text-danger"></span>
+						</div>
+						<div class="form-group mb-3">
+							<label asp-for="MemberWebsite" class="fw-semibold"></label>
+							<input asp-for="MemberWebsite" class="form-control" />
+							<span asp-validation-for="MemberWebsite" class="text-danger"></span>
+						</div>
+						<div class="form-group mb-3">
+							<label asp-for="MemberMemberships" class="fw-semibold">Membership Type<span class="required">*</span></label>
+							<div class="input-group">
+								<select name="selectedMembershipOptions" class="form-select" asp-items="ViewBag.MembershipOptions"></select>
+								<button type="button" class="btn btn-outline-secondary" id="addMembershipBtn">
+									<i class="bi bi-plus"></i>
+								</button>
+							</div>
+							<span asp-validation-for="MemberMemberships" class="text-danger"></span>
+						</div>
 
-                    <!-- Right Column -->
-                    <div class="col-md-6">
-                        <div class="form-group mb-3">
-                            <label asp-for="MemberCity" class="fw-semibold">City <span class="required">*</span></label>
-                            <input asp-for="MemberCity" class="form-control" />
-                            <span asp-validation-for="MemberCity" class="text-danger"></span>
-                        </div>
-                         <div class="form-group mb-3">
-    <label asp-for="Province" class="fw-semibold">Province <span class="required">*</span></label>
-    <select asp-for="Province" class="form-control">
-        <option value="">Select a Province</option>
-        <option value="Alberta">Alberta</option>
-        <option value="British Columbia">British Columbia</option>
-        <option value="Manitoba">Manitoba</option>
-        <option value="New Brunswick">New Brunswick</option>
-        <option value="Newfoundland and Labrador">Newfoundland and Labrador</option>
-        <option value="Nova Scotia">Nova Scotia</option>
-        <option value="Ontario">Ontario</option>
-        <option value="Prince Edward Island">Prince Edward Island</option>
-        <option value="Quebec">Quebec</option>
-        <option value="Saskatchewan">Saskatchewan</option>
-    </select>
-    <span asp-validation-for="Province" class="text-danger"></span>
+						<!-- Membership multiple selection -->
+						@*  <div class="row mt-4">
+						<h5 class="mb-3">Select Memberships <span class="required">*</span></h5>
+						<div class="col-md-12">
+						<div class="form-group">
+						<label class="fw-semibold">@Html.DisplayNameFor(model => model.MemberMemberships)</label>
+						<div class="m-2">
+						<table>
+						<tr>
+						@{
+						int cntMembership = 0;
+						List<NIA_4_CRM.ViewModels.CheckOptionVM> checkboxesMembership = ViewBag.MembershipOptions;
+						foreach (var checkbox in checkboxesMembership)
+						{
+						if (cntMembership++ % 2 == 0)
+						{
+						@:</tr><tr>
+						}
+						@:<td>
+						<input type="checkbox"
+						name="selectedMemberships"
+						value="@checkbox.ID"
+						@(Html.Raw(checkbox.Assigned ? "checked=\"checked\"" : "")) />
+						@checkbox.DisplayText @:&nbsp;&nbsp;
+						@:</td>
+						}
+						@:</tr>
+						}
+						</table>
+						<span class="text-danger">@Html.ValidationMessageFor(model => model.MemberMemberships)</span>
+
+						</div>
+						</div>
+						</div>
+						</div> *@
+					</div>
+
+					<!-- Right Column -->
+					<div class="col-md-6">
+						<div class="form-group mb-3">
+							<label asp-for="MemberCity" class="fw-semibold">City <span class="required">*</span></label>
+							<input asp-for="MemberCity" class="form-control" />
+							<span asp-validation-for="MemberCity" class="text-danger"></span>
+						</div>
+						<div class="form-group mb-3">
+							<label asp-for="Province" class="fw-semibold">Province <span class="required">*</span></label>
+							<select asp-for="Province" class="form-control">
+								<option value="">Select a Province</option>
+								<option value="Alberta">Alberta</option>
+								<option value="British Columbia">British Columbia</option>
+								<option value="Manitoba">Manitoba</option>
+								<option value="New Brunswick">New Brunswick</option>
+								<option value="Newfoundland and Labrador">Newfoundland and Labrador</option>
+								<option value="Nova Scotia">Nova Scotia</option>
+								<option value="Ontario">Ontario</option>
+								<option value="Prince Edward Island">Prince Edward Island</option>
+								<option value="Quebec">Quebec</option>
+								<option value="Saskatchewan">Saskatchewan</option>
+							</select>
+							<span asp-validation-for="Province" class="text-danger"></span>
+						</div>
+						<div class="form-group mb-3">
+							<label asp-for="MemberStreet" class="fw-semibold">Street <span class="required">*</span></label>
+							<input asp-for="MemberStreet" class="form-control" />
+							<span asp-validation-for="MemberStreet" class="text-danger"></span>
+						</div>
+						<div class="form-group mb-3">
+							<label asp-for="MemberPostalCode" class="fw-semibold"></label>
+							<input asp-for="MemberPostalCode" class="form-control" />
+							<span asp-validation-for="MemberPostalCode" class="text-danger"></span>
+						</div>
+						<div class="form-group mb-3">
+							<label asp-for="MemberNote" class="fw-semibold"></label>
+							<textarea asp-for="MemberNote" class="form-control" rows="4"></textarea>
+							<span asp-validation-for="MemberNote" class="text-danger"></span>
+						</div>
+					</div>
+				</div>
+
+				<!-- Contact Selection Section -->
+				<div class="row mt-4">
+					<h5 class="mb-3">Assign Contacts</h5>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label class="fw-semibold">Selected Contacts</label>
+							<button type="button" id="btnRight" class="btn btn-danger btn-sm ms-2">
+								<strong>-</strong>
+							</button>
+							@Html.ListBox("selectedOptions", (MultiSelectList)ViewBag.selOpts, new { @size = 10, @class = "form-control" })
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label class="fw-semibold">Choose Contact</label>
+							<button type="button" id="btnLeft" class="btn btn-success btn-sm ms-2">
+								<strong>+</strong>
+							</button>
+							@Html.ListBox("availOptions", (MultiSelectList)ViewBag.availOpts, new { @size = 10, @class = "form-control" })
+						</div>
+					</div>
+				</div>
+
+				<!-- NAICS Codes Section -->
+				<div class="row mt-4">
+					<h5 class="mb-3">Assign NAICS Codes <span class="required">*</span></h5>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label class="fw-semibold">Selected NAICS Codes</label>
+							<button type="button" id="btnRightNAICS" class="btn btn-danger btn-sm ms-2">
+								<strong>-</strong>
+							</button>
+							@Html.ListBox("selectedNAICSOptions", (MultiSelectList)ViewBag.selNAICSOpts, new { @size = 10, @class = "form-control" })
+						</div>
+					</div>
+					<div class="col-md-6">
+						<div class="form-group">
+							<label class="fw-semibold">Choose NAICS Codes</label>
+							<button type="button" id="btnLeftNAICS" class="btn btn-success btn-sm ms-2">
+								<strong>+</strong>
+							</button>
+							@Html.ListBox("availNAICSOptions", (MultiSelectList)ViewBag.availNAICSOpts, new { @size = 10, @class = "form-control" })
+						</div>
+					</div>
+					<span class="text-danger">@Html.ValidationMessageFor(model => model.MemberNAICSCodes)</span>
+				</div>
+
+
+
+				<!-- Submit Button -->
+				<div class="text-center mt-4">
+					<input type="submit" id="btnSubmit" value="Save Changes" class="btn btn-danger px-4 py-2 " style="background-color: #AD1414; color:white;" />
+					<a asp-action="Index" class="btn btn-outline-dark ms-3">
+						<i class="bi bi-arrow-left"></i> Back to Members
+					</a>
+				</div>
+			</form>
+		</div>
+	</div>
 </div>
-                        <div class="form-group mb-3">
-                            <label asp-for="MemberStreet" class="fw-semibold">Street <span class="required">*</span></label>
-                            <input asp-for="MemberStreet" class="form-control" />
-                            <span asp-validation-for="MemberStreet" class="text-danger"></span>
-                        </div>
-                        <div class="form-group mb-3">
-                            <label asp-for="MemberPostalCode" class="fw-semibold"></label>
-                            <input asp-for="MemberPostalCode" class="form-control" />
-                            <span asp-validation-for="MemberPostalCode" class="text-danger"></span>
-                        </div>
-                      <div class="form-group mb-3">
-    <label asp-for="MemberNote" class="fw-semibold"></label>
-    <textarea asp-for="MemberNote" class="form-control" rows="4"></textarea>
-    <span asp-validation-for="MemberNote" class="text-danger"></span>
-</div>
-                    </div>
-                </div>
 
-                <!-- Contact Selection Section -->
-                <div class="row mt-4">
-                    <h5 class="mb-3">Assign Contacts</h5>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="fw-semibold">Selected Contacts</label>
-                            <button type="button" id="btnRight" class="btn btn-danger btn-sm ms-2">
-                                <strong>-</strong>
-                            </button>
-                            @Html.ListBox("selectedOptions", (MultiSelectList)ViewBag.selOpts, new { @size = 10, @class = "form-control" })
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="fw-semibold">Choose Contact</label>
-                            <button type="button" id="btnLeft" class="btn btn-success btn-sm ms-2">
-                                <strong>+</strong>
-                            </button>
-                            @Html.ListBox("availOptions", (MultiSelectList)ViewBag.availOpts, new { @size = 10, @class = "form-control" })
-                        </div>
-                    </div>
-                </div>
-
-                <!-- NAICS Codes Section -->
-                <div class="row mt-4">
-                    <h5 class="mb-3">Assign NAICS Codes <span class="required">*</span></h5>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="fw-semibold">Selected NAICS Codes</label>
-                            <button type="button" id="btnRightNAICS" class="btn btn-danger btn-sm ms-2">
-                                <strong>-</strong>
-                            </button>
-                            @Html.ListBox("selectedNAICSOptions", (MultiSelectList)ViewBag.selNAICSOpts, new { @size = 10, @class = "form-control" })
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label class="fw-semibold">Choose NAICS Codes</label>
-                            <button type="button" id="btnLeftNAICS" class="btn btn-success btn-sm ms-2">
-                                <strong>+</strong>
-                            </button>
-                            @Html.ListBox("availNAICSOptions", (MultiSelectList)ViewBag.availNAICSOpts, new { @size = 10, @class = "form-control" })
-                        </div>
-                    </div>
-                    <span class="text-danger">@Html.ValidationMessageFor(model => model.MemberNAICSCodes)</span>
-                </div>
-
-                <!-- Membership Selection Section -->
-@*                 <div class="row mt-4">
-                    <h5 class="mb-3">Select Memberships <span class="required">*</span></h5>
-                    <div class="col-md-12">
-                        <div class="form-group">
-                            <label asp-for="MemberMemberships" class="fw-semibold"></label>
-                            <div class="input-group">
-                                <select name="selectedMemberships" class="form-select" asp-items="ViewBag.MembershipID"></select>
-                                <button type="button" class="btn btn-outline-secondary" id="addMembershipBtn">
-                                    <i class="bi bi-plus"></i>
-                                </button>
-                            </div>
-                            <span class="text-danger">@Html.ValidationMessageFor(model => model.MemberMemberships)</span>
-                        </div>
-                    </div>
-                </div> *@
-
-                <!-- Membership multiple selection -->
-                <div class="row mt-4">
-                    <h5 class="mb-3">Select Memberships <span class="required">*</span></h5>
-                    <div class="col-md-12">
-                        <div class="form-group">
-                            <label class="fw-semibold">@Html.DisplayNameFor(model => model.MemberMemberships)</label>
-                            <div class="m-2">
-                                <table>
-                                    <tr>
-                            @{
-                                int cntMembership = 0;
-                                List<NIA_4_CRM.ViewModels.CheckOptionVM> checkboxesMembership = ViewBag.MembershipOptions;
-                                foreach (var checkbox in checkboxesMembership)
-                                {
-                                    if (cntMembership++ % 2 == 0)
-                                    {
-                                    @:</tr><tr>
-                                    }
-                                    @:<td>
-                                        <input type="checkbox"
-                                               name="selectedMemberships"
-                                               value="@checkbox.ID"
-                                               @(Html.Raw(checkbox.Assigned ? "checked=\"checked\"" : "")) />
-                                        @checkbox.DisplayText @:&nbsp;&nbsp;
-                                    @:</td>
-                                }
-                            @:</tr>
-                            }
-                                </table>
-                                <span class="text-danger">@Html.ValidationMessageFor(model => model.MemberMemberships)</span>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Submit Button -->
-                <div class="text-center mt-4">
-                    <input type="submit" id="btnSubmit" value="Save Changes" class="btn btn-danger px-4 py-2 " style="background-color: #AD1414; color:white;" />
-                    <a asp-action="Index" class="btn btn-outline-dark ms-3">
-                        <i class="bi bi-arrow-left"></i> Back to Members
-                    </a>
-                </div>
-            </form>
-        </div>
-    </div>
+<!-- Modal for adding new membership type -->
+<div class="modal fade" id="addMembershipModal" tabindex="-1" aria-labelledby="addMembershipModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="addMembershipModalLabel">Add New Membership Type</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<div class="form-group">
+					<label for="newMembershipType" class="form-label">Membership Type</label>
+					<input type="text" class="form-control" id="newMembershipType" required>
+					<div class="invalid-feedback" id="membershipFeedback"></div>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-primary" id="saveMembershipBtn">Save</button>
+			</div>
+		</div>
+	</div>
 </div>
 
 @section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-    <script src="~/js/multiselect.js"></script>
+	@{
+		await Html.RenderPartialAsync("_ValidationScriptsPartial");
+	}
+	<script src="~/js/multiselect.js"></script>
 
-    <script>
-        $(document).ready(function() {
-            // Auto-hide success alert after 5 seconds
-            setTimeout(function() {
-                $("#alert-container").alert('close');
-            }, 5000);
-            
-            // Add new membership type on button click
-            $("#addMembershipBtn").click(function() {
-                $("#addMembershipModal").modal("show");
-            });
+	<script>
+		$(document).ready(function () {
+			// Auto-hide success alert after 5 seconds
+			setTimeout(function () {
+				$("#alert-container").alert('close');
+			}, 5000);
 
-            // Save new membership type
-            $("#saveMembershipBtn").click(function() {
-                var membershipType = $("#newMembershipType").val();
-                if (!membershipType) {
-                    $("#membershipFeedback").text("Membership type is required");
-                    $("#newMembershipType").addClass("is-invalid");
-                    return;
-                }
+			// Add new membership type on button click
+			$("#addMembershipBtn").click(function () {
+				$("#addMembershipModal").modal("show");
+			});
 
-                $.ajax({
-                    url: '@Url.Action("AddMembershipType", "Member")',
-                    type: 'POST',
-                    data: { membershipType: membershipType },
-                    success: function(response) {
-                        if (response.success) {
-                            // Add new option to the membership dropdown
-                            $("select[name='selectedMemberships']").append(new Option(response.text, response.id, true, true));
-                            
-                            $("#addMembershipModal").modal("hide");
-                            $("#newMembershipType").val("").removeClass("is-invalid");
-                            
-                            // Show success message
-                            alert("Membership type added successfully!");
-                        } else {
-                            $("#membershipFeedback").text(response.message);
-                            $("#newMembershipType").addClass("is-invalid");
-                        }
-                    },
-                    error: function() {
-                        $("#membershipFeedback").text("An error occurred while saving the membership type");
-                        $("#newMembershipType").addClass("is-invalid");
-                    }
-                });
-            });
-            
-            $("#newMembershipType").on("input", function() {
-                $(this).removeClass("is-invalid");
-            });
-        });
-    </script>
+			// Save new membership type
+			$("#saveMembershipBtn").click(function () {
+				var membershipType = $("#newMembershipType").val();
+				if (!membershipType) {
+					$("#membershipFeedback").text("Membership type is required");
+					$("#newMembershipType").addClass("is-invalid");
+					return;
+				}
+
+				$.ajax({
+					url: '@Url.Action("AddMembershipType", "Member")',
+					type: 'POST',
+					data: { membershipType: membershipType },
+					success: function (response) {
+						if (response.success) {
+							// Add new option to the membership dropdown
+							$("select[name='selectedMembershipOptions']").append(new Option(response.text, response.id, true, true));
+
+							$("#addMembershipModal").modal("hide");
+							$("#newMembershipType").val("").removeClass("is-invalid");
+
+							// Show success message in the page instead of alert
+							var successHtml = '<div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">' +
+								response.message +
+								'<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>' +
+								'</div>';
+							
+							// Remove any existing alert first
+							$("#alert-container").remove();
+							// Add the new alert
+							$("body").append(successHtml);
+							
+							// Auto hide after 5 seconds
+							setTimeout(function () {
+								$("#alert-container").alert('close');
+							}, 5000);
+						} else {
+							$("#membershipFeedback").text(response.message);
+							$("#newMembershipType").addClass("is-invalid");
+						}
+					},
+					error: function () {
+						$("#membershipFeedback").text("An error occurred while saving the membership type");
+						$("#newMembershipType").addClass("is-invalid");
+					}
+				});
+			});
+
+			$("#newMembershipType").on("input", function () {
+				$(this).removeClass("is-invalid");
+			});
+		});
+	</script>
 }

@@ -138,8 +138,21 @@
                             $("#addStatusModal").modal("hide");
                             $("#newStatus").val("").removeClass("is-invalid");
                             
-                            // Show success message
-                            alert("Status added successfully!");
+                            // Show success message in the page instead of alert
+                            var successHtml = '<div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">' +
+                                response.message +
+                                '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>' +
+                                '</div>';
+                            
+                            // Remove any existing alert first
+                            $("#alert-container").remove();
+                            // Add the new alert
+                            $("body").append(successHtml);
+                            
+                            // Auto hide after 5 seconds
+                            setTimeout(function () {
+                                $("#alert-container").alert('close');
+                            }, 5000);
                         } else {
                             $("#statusFeedback").text(response.message);
                             $("#newStatus").addClass("is-invalid");

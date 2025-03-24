@@ -361,7 +361,36 @@ namespace NIA_4_CRM.Controllers
         {
             int activeCount = _context.Opportunities.Count(o => !o.IsArchived);
 
-            return Json(new { active = activeCount});
+            return Json(new { active = activeCount });
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AddStatus(string status)
+        {
+            if (string.IsNullOrEmpty(status))
+            {
+                return Json(new { success = false, message = "Status is required." });
+            }
+
+            // Check if status already exists
+            bool exists = await _context.OpportunityStatuses.AnyAsync(s => s.Status == status);
+            if (exists)
+            {
+                return Json(new { success = false, message = "This status already exists." });
+            }
+
+            // Create new status
+            var opportunityStatus = new OpportunityStatus { Status = status };
+            _context.OpportunityStatuses.Add(opportunityStatus);
+            await _context.SaveChangesAsync();
+
+            return Json(new
+            {
+                success = true,
+                message = "Status added successfully.",
+                id = opportunityStatus.ID,
+                text = opportunityStatus.Status
+            });
         }
 
 

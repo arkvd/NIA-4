@@ -1,23 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Numerics;
-using System.Threading.Tasks;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
+using NIA_4_CRM.CustomControllers;
 using NIA_4_CRM.Data;
 using NIA_4_CRM.Models;
-using NIA_4_CRM.ViewModels;
-using NIA_4_CRM.CustomControllers;
 using NIA_4_CRM.Utilities;
-using OfficeOpenXml.Style;
+using NIA_4_CRM.ViewModels;
 using OfficeOpenXml;
+using OfficeOpenXml.Style;
 using System.Drawing;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.VisualStudio.Web.CodeGenerators.Mvc.Templates.Blazor;
-using OfficeOpenXml.Packaging.Ionic.Zlib;
 
 namespace NIA_4_CRM.Controllers
 {
@@ -178,7 +171,7 @@ namespace NIA_4_CRM.Controllers
         }
 
         // GET: Member/Create
-        [Authorize(Roles ="Admin,Manager")]
+        [Authorize(Roles = "Admin,Manager")]
         public IActionResult Create()
         {
             Member member = new Member();
@@ -445,9 +438,9 @@ namespace NIA_4_CRM.Controllers
             TempData["SuccessMessage"] = "Member successfully recovered.";
             return RedirectToAction(nameof(Index));
         }
-        
-        
-       [HttpGet]
+
+
+        [HttpGet]
         public JsonResult GetMemberCount()
         {
             int count = _context.Members.Count(m => !m.IsArchived);
@@ -542,21 +535,18 @@ namespace NIA_4_CRM.Controllers
 
         private void PopulateAssignedMembershipData(Member member)
         {
-            //For this to work, you must have Included the MemberMembership 
-            //in the Member
-            var allOptions = _context.Memberships;
+            var allOptions = _context.Memberships.OrderBy(m => m.MembershipType);
             var currentOptionIDs = new HashSet<int>(member.MemberMemberships.Select(b => b.MembershipID));
-            var checkBoxes = new List<CheckOptionVM>();
-            foreach (var option in allOptions)
+            
+            var membershipList = allOptions.Select(m => new
             {
-                checkBoxes.Add(new CheckOptionVM
-                {
-                    ID = option.ID,
-                    DisplayText = option.MembershipType,
-                    Assigned = currentOptionIDs.Contains(option.ID)
-                });
-            }
-            ViewData["MembershipOptions"] = checkBoxes;
+                ID = m.ID,
+                DisplayText = m.MembershipType,
+                Selected = currentOptionIDs.Contains(m.ID)
+            }).ToList();
+
+            ViewData["MembershipOptions"] = new SelectList(membershipList, "ID", "DisplayText", 
+                membershipList.FirstOrDefault(m => m.Selected)?.ID);
         }
 
 
@@ -689,6 +679,35 @@ namespace NIA_4_CRM.Controllers
         public JsonResult GetContacts(string skip)
         {
             return Json(ContactSelectList(skip));
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> AddMembershipType(string membershipType)
+        {
+            if (string.IsNullOrEmpty(membershipType))
+            {
+                return Json(new { success = false, message = "Membership type is required." });
+            }
+
+            // Check if membership type already exists
+            bool exists = await _context.Memberships.AnyAsync(m => m.MembershipType == membershipType);
+            if (exists)
+            {
+                return Json(new { success = false, message = "This membership type already exists." });
+            }
+
+            // Create new membership type
+            var membership = new Membership { MembershipType = membershipType };
+            _context.Memberships.Add(membership);
+            await _context.SaveChangesAsync();
+
+            return Json(new
+            {
+                success = true,
+                message = "Membership type added successfully.",
+                id = membership.ID,
+                text = membership.MembershipType
+            });
         }
 
         [Authorize(Roles = "Admin,Manager")]
