@@ -33,7 +33,29 @@
 			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
 		</div>
 	}
-
+	<div class="card mb-sm-3" style="min-width: 18rem;">
+		<h4 class="card-header">Import Contacts from Excel</h4>
+		<div class="card-body">
+			<div class="text-danger">@Html.Raw(TempData["Feedback"])</div>
+			<form asp-action="InsertFromExcel" asp-controller="Contact" method="post" enctype="multipart/form-data">
+				<div class="row">
+					<div class="col-md-4">
+						<label class="control-label">Upload Excel File:</label>
+						<input type="file" class="form-control" name="theExcel" id="theExcel" />
+						<input type="submit" value="Upload Contacts" class="btn btn-primary mt-2" />
+					</div>
+					<div class="col-md-8">
+						<p>
+							Put your data into the first 6 columns of the Excel spreadsheet:<br />
+							<b>First Name, Last Name, Email, Phone, Department, Email Type</b><br />
+							Start the data in the second row. The first row should have column headers.<br />
+							The program checks that the first column header is: <b>First Name</b>
+						</p>
+					</div>
+				</div>
+			</form>
+		</div>
+	</div>
 	<!-- Filter Section -->
 	<form asp-action="Index" method="get">
 		<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />

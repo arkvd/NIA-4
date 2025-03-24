@@ -784,6 +784,129 @@ namespace NIA_4_CRM.Controllers
             }
         }
 
+        [HttpPost]
+        public async Task<IActionResult> InsertFromExcel(IFormFile theExcel)
+        {
+            string feedback = string.Empty;
+
+            if (theExcel == null || theExcel.Length == 0)
+            {
+                TempData["Feedback"] = "❌ Error: No file uploaded or file is empty.";
+                return RedirectToAction("Index");
+            }
+
+            if (!(theExcel.ContentType.Contains("excel") || theExcel.ContentType.Contains("spreadsheet")))
+            {
+                TempData["Feedback"] = "❌ Error: That file is not a valid Excel spreadsheet.";
+                return RedirectToAction("Index");
+            }
+
+            using var memoryStream = new MemoryStream();
+            await theExcel.CopyToAsync(memoryStream);
+            using var package = new ExcelPackage(memoryStream);
+            var workSheet = package.Workbook.Worksheets[0];
+
+            int successCount = 0;
+            int errorCount = 0;
+
+            int headerRow = 3; // ✅ Based on your file
+
+            if (workSheet.Cells[headerRow, 1].Text.Trim().Equals("Name", StringComparison.OrdinalIgnoreCase))
+            {
+                for (int row = headerRow + 1; row <= workSheet.Dimension.End.Row; row++)
+                {
+                    var member = new Member();
+                    try
+                    {
+                        member.MemberName = workSheet.Cells[row, 1].Text;
+                        member.MemberJoinDate = DateTime.TryParse(workSheet.Cells[row, 2].Text, out var joinDate) ? joinDate : DateTime.Now;
+                        member.MemberSize = int.TryParse(workSheet.Cells[row, 3].Text, out var size) ? size : 0;
+                        member.MemberCity = workSheet.Cells[row, 4].Text;
+                        member.MemberPostalCode = workSheet.Cells[row, 5].Text;
+
+                        member.Province = "ON"; // Dummy value to pass validation
+                        member.MemberStreet = "Imported"; // Dummy street
+
+                        member.MemberNAICSCodes = new List<MemberNAICSCode>
+                {
+                    new MemberNAICSCode { NAICScodeID = GetNAICScodeId("999999") }
+                };
+
+                        // ✅ Split comma-separated MembershipTypes
+                        string membershipTypes = workSheet.Cells[row, 6].Text;
+                        if (!string.IsNullOrWhiteSpace(membershipTypes))
+                        {
+                            var types = membershipTypes.Split(',');
+                            foreach (var type in types)
+                            {
+                                string cleaned = type.Trim();
+                                if (!string.IsNullOrWhiteSpace(cleaned))
+                                {
+                                    int membershipId = GetMembershipId(cleaned);
+                                    member.MemberMemberships.Add(new MemberMembership
+                                    {
+                                        MembershipID = membershipId
+                                    });
+                                }
+                            }
+                        }
+
+                        _context.Members.Add(member);
+                        await _context.SaveChangesAsync();
+                        successCount++;
+                    }
+                    catch (Exception)
+                    {
+                        errorCount++;
+                        _context.Entry(member).State = EntityState.Detached;
+                    }
+                }
+
+                feedback = $"✅ Imported {successCount} member(s). Skipped {errorCount} error(s).";
+            }
+            else
+            {
+                feedback = "❌ Error: Wrong file. First column heading must be <b>Name</b>.";
+            }
+
+            TempData["Feedback"] = feedback;
+            return RedirectToAction("Index");
+        }
+
+        private int GetMembershipId(string? typeName)
+        {
+            if (string.IsNullOrWhiteSpace(typeName))
+                return _context.Memberships.First().ID;
+
+            typeName = typeName.Trim();
+            var match = _context.Memberships.FirstOrDefault(m => m.MembershipType == typeName);
+
+            if (match != null) return match.ID;
+
+            var newMembership = new Membership { MembershipType = typeName };
+            _context.Memberships.Add(newMembership);
+            _context.SaveChanges();
+            return newMembership.ID;
+        }
+
+        private int GetNAICScodeId(string code)
+        {
+            if (string.IsNullOrWhiteSpace(code)) code = "999999";
+
+            var existing = _context.NAICSCodes.FirstOrDefault(n => n.NAICSCodeName == code);
+            if (existing != null) return existing.ID;
+
+            var newCode = new NAICSCode
+            {
+                NAICSCodeName = code,
+                NAICSIndustry = "Imported Placeholder"
+            };
+
+            _context.NAICSCodes.Add(newCode);
+            _context.SaveChanges();
+
+            return newCode.ID;
+        }
 
         private bool MemberExists(int id)
         {

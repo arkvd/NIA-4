@@ -485,6 +485,86 @@ namespace NIA_4_CRM.Controllers
             // Add the modified list to the ViewBag
             ViewBag.OpportunityStatusID = new SelectList(selectListItems, "Value", "Text");
         }
+        [HttpPost]
+        public async Task<IActionResult> InsertFromExcel(IFormFile theExcel)
+        {
+            string feedback = string.Empty;
+
+            if (theExcel == null || theExcel.Length == 0)
+            {
+                TempData["Feedback"] = "❌ Error: No file uploaded or file is empty.";
+                return RedirectToAction("Index");
+            }
+
+            if (!(theExcel.ContentType.Contains("excel") || theExcel.ContentType.Contains("spreadsheet")))
+            {
+                TempData["Feedback"] = "❌ Error: That file is not a valid Excel spreadsheet.";
+                return RedirectToAction("Index");
+            }
+
+            using var memoryStream = new MemoryStream();
+            await theExcel.CopyToAsync(memoryStream);
+            using var package = new ExcelPackage(memoryStream);
+            var workSheet = package.Workbook.Worksheets[0];
+
+            int successCount = 0;
+            int errorCount = 0;
+            int headerRow = 3;
+
+            // Check if the first header is "Name"
+            var firstHeader = workSheet.Cells[headerRow, 1].Text.Trim();
+            if (firstHeader != "Company")
+            {
+                TempData["Feedback"] = "❌ Error: First column header must be <b>Name</b>.";
+                return RedirectToAction("Index");
+            }
+
+            for (int row = headerRow + 1; row <= workSheet.Dimension.End.Row; row++)
+            {
+                var opportunity = new Opportunity();
+
+                try
+                {
+                    opportunity.OpportunityName = workSheet.Cells[row, 1].Text;
+                    opportunity.OpportunityEmail = workSheet.Cells[row, 3].Text;
+                    opportunity.OpportunityPhone = workSheet.Cells[row, 4].Text?.Replace("-", "").Replace(" ", "").Replace("(", "").Replace(")", "");
+                    opportunity.OpportunityNote = workSheet.Cells[row, 5].Text;
+
+                    // Get or create OpportunityStatus
+                    string statusText = workSheet.Cells[row, 2].Text;
+                    opportunity.OpportunityStatusID = GetOpportunityStatusId(statusText);
+
+                    _context.Opportunities.Add(opportunity);
+                    _context.SaveChanges();
+                    successCount++;
+                }
+                catch
+                {
+                    errorCount++;
+                    _context.Entry(opportunity).State = EntityState.Detached;
+                }
+            }
+
+            TempData["Feedback"] = $"✅ Imported {successCount} opportunity(ies). Skipped {errorCount} error(s).";
+            return RedirectToAction("Index");
+        }
+
+        private int GetOpportunityStatusId(string? statusText)
+        {
+            if (string.IsNullOrWhiteSpace(statusText))
+                return _context.OpportunityStatuses.First().ID;
+
+            statusText = statusText.Trim();
+            var status = _context.OpportunityStatuses.FirstOrDefault(s => s.Status == statusText);
+
+            if (status != null) return status.ID;
+
+            var newStatus = new OpportunityStatus { Status = statusText };
+            _context.OpportunityStatuses.Add(newStatus);
+            _context.SaveChanges();
+            return newStatus.ID;
+        }
+
         private bool OpportunityExists(int id)
         {
             return _context.Opportunities.Any(e => e.ID == id);

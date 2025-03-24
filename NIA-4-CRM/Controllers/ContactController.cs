@@ -557,7 +557,89 @@ namespace NIA_4_CRM.Controllers
 			return Json(ContactSelectList(skip));
 		}
 
-		private bool ContactExists(int id)
+        [HttpPost]
+        public async Task<IActionResult> InsertFromExcel(IFormFile theExcel)
+        {
+            string feedback = "";
+
+            if (theExcel == null || theExcel.Length == 0)
+            {
+                TempData["Feedback"] = "❌ Error: No file uploaded or file is empty.";
+                return RedirectToAction("Index");
+            }
+
+            if (!(theExcel.ContentType.Contains("excel") || theExcel.ContentType.Contains("spreadsheet")))
+            {
+                TempData["Feedback"] = "❌ Error: That file is not a valid Excel spreadsheet.";
+                return RedirectToAction("Index");
+            }
+
+            using var memoryStream = new MemoryStream();
+            await theExcel.CopyToAsync(memoryStream);
+
+            using var package = new OfficeOpenXml.ExcelPackage(memoryStream); // No LicenseContext
+            var workSheet = package.Workbook.Worksheets[0];
+
+            int imported = 0;
+            int skipped = 0;
+
+            // Start from row 2, assuming row 1 is column headers
+            for (int row = 2; row <= workSheet.Dimension.End.Row; row++)
+            {
+                string email = workSheet.Cells[row, 4].Text?.Trim();
+
+                if (string.IsNullOrWhiteSpace(email)) continue;
+
+                if (_context.Contacts.Any(c => c.ContactEmail == email))
+                {
+                    skipped++;
+                    continue;
+                }
+
+                Contact contact = new Contact
+                {
+                    ContactFirstName = workSheet.Cells[row, 1].Text,
+                    ContactLastName = workSheet.Cells[row, 2].Text,
+                    ContactPhone = workSheet.Cells[row, 3].Text,
+                    ContactEmail = email,
+                    ContactDepartment = workSheet.Cells[row, 5].Text,
+                    ContactEmailTypeID = GetEmailTypeId(workSheet.Cells[row, 6].Text)
+                };
+
+                _context.Contacts.Add(contact);
+                imported++;
+            }
+
+            await _context.SaveChangesAsync();
+
+            TempData["Feedback"] = $"✅ Imported {imported} contact(s). Skipped {skipped} duplicate(s).";
+            return RedirectToAction("Index");
+        }
+
+        private int GetEmailTypeId(string? typeName)
+        {
+            if (string.IsNullOrWhiteSpace(typeName))
+            {
+                // Fallback: Use first available type
+                return _context.ContactEmailTypes.First().ID;
+            }
+
+            typeName = typeName.Trim();
+
+            var type = _context.ContactEmailTypes.FirstOrDefault(t => t.ContactEmailTypeName == typeName);
+            if (type != null)
+            {
+                return type.ID;
+            }
+
+            // Optional: Auto-create a new Email Type if not found
+            var newType = new ContactEmailType { ContactEmailTypeName = typeName };
+            _context.ContactEmailTypes.Add(newType);
+            _context.SaveChanges();
+            return newType.ID;
+        }
+
+        private bool ContactExists(int id)
 		{
 			return _context.Contacts.Any(e => e.ID == id);
 		}
