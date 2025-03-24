@@ -3,7 +3,11 @@
 @{
     ViewData["Title"] = "Edit Contact";
 }
+<ol>
+    <a href="@Url.Action("Index", "Home")">Dashboard</a> >
+    <a href="@Url.Action("Index", "Contact")">Contact</a> > Edit
 
+</ol>
 <!-- Success Message -->
 @if (TempData["SuccessMessage"] != null)
 {

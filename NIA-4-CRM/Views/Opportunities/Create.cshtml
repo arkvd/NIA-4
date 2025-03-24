@@ -3,7 +3,11 @@
 @{
     ViewData["Title"] = "Create Opportunity";
 }
+<ol>
+    <a href="@Url.Action("Index", "Home")">Dashboard</a> >
+    <a href="@Url.Action("Index", "Opportunities")">Opportunity</a> > Create
 
+</ol>
 <!-- Success Message -->
 @if (TempData["SuccessMessage"] != null)
 {
