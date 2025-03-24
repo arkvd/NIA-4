@@ -486,6 +486,7 @@ namespace NIA_4_CRM.Controllers
             ViewBag.OpportunityStatusID = new SelectList(selectListItems, "Value", "Text");
         }
         [HttpPost]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> InsertFromExcel(IFormFile theExcel)
         {
             string feedback = string.Empty;
