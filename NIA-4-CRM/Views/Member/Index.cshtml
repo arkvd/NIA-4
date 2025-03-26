@@ -31,12 +31,9 @@
 				<h4 class="mb-0 fw-semibold"><i class="bi bi-file-earmark-excel me-2 text-success"></i>Import Members from Excel</h4>
 			</div>
 
-			@if (TempData["SuccessMessage"] != null)
-			{
-				<div class="alert alert-danger">@Html.Raw(TempData["SuccessMessage"])</div>
-			}
-
-			<form asp-action="InsertFromExcel" asp-controller="Member" method="post" enctype="multipart/form-data">
+		
+		
+		<form asp-action="InsertFromExcel" asp-controller="Member" method="post" enctype="multipart/form-data">
 				<div class="row">
 					<!-- Upload Input -->
 					<div class="col-md-5">
@@ -66,6 +63,13 @@
 		</div>
 	</div>
 </div>
+@if (TempData["SuccessMessage"] != null)
+{
+	<div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
+		@TempData["SuccessMessage"]
+		<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+	</div>
+}
 
 	<!-- Filter Section -->
 	<!-- Filter Section -->

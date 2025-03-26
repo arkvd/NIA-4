@@ -148,11 +148,11 @@
                             <button type="button" id="btnLeft" class="btn btn-success btn-sm ms-2">
                                 <strong>+</strong>
                             </button>
-                            <button class="btn btn-sm btn-outline-secondary" id="nowAddContact"
+                          @*   <button class="btn btn-sm btn-outline-secondary" id="nowAddContact"
                                     data-bs-toggle="modal" data-bs-target="#addContactModal"
                                     type="button">
                                 <strong>Add Contact</strong>
-                            </button>
+                            </button> *@
                             @Html.ListBox("availOptions", (MultiSelectList)ViewBag.availOpts, new { @size = 10, @class = "form-control" })
                         </div>
                     </div>
