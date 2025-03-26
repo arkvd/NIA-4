@@ -17,47 +17,6 @@
         return "";
     }
 }
-
-<div class="container mb-5">
-    <div class="row justify-content-center">
-        <div class="col-12 p-4 rounded-3 border shadow-sm" style="background-color: #ffffff;">
-            <div class="d-flex justify-content-between align-items-center mb-4">
-                <h4 class="mb-0 fw-semibold">
-                    <i class="bi bi-file-earmark-excel me-2 text-success"></i>Import Opportunities from Excel
-                </h4>
-            </div>
-
-
-            <div class="text-danger">@Html.Raw(TempData["Feedback"])</div>
-
-            <form asp-action="InsertFromExcel" asp-controller="Opportunities" method="post" enctype="multipart/form-data">
-                <div class="row">
-                    <!-- File Upload -->
-                    <div class="col-md-4">
-                        <div class="mb-3">
-                            <label class="form-label fw-semibold">Upload Excel File:</label>
-                            <input type="file" class="form-control" name="theExcel" />
-                        </div>
-                        <input type="submit" value="Upload Opportunities" class="btn btn-success px-4" />
-                    </div>
-
-                    <!-- Instructions -->
-                    <div class="col-md-8">
-                        <div class="border rounded p-3" style="background-color: #f9f9f9;">
-                            <p class="fw-semibold mb-2" style="color: black;">Required Excel Format:</p>
-                            <ul class="mb-0" style="color: black;">
-                                <li><strong>Columns:</strong> Opportunity Name, Email, Phone, Note, Status</li>
-                                <li><strong>Row 2</strong> must contain headers</li>
-                                <li><strong>Data starts</strong> from row 3</li>
-                                <li>Status must match an existing or new value in the database</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
 <div class="container mt-5">
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
         <h1 class="mb-3 mb-md-0">NIA Opportunities</h1>
@@ -65,6 +24,47 @@
             <i class="bi bi-plus fs-5"></i><span class="ms-1" style="font-size: 0.85rem;">Add New Opportunity</span>
         </a>
     </div>
+
+
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-12 p-4 rounded-3 border shadow-sm" style="background-color: #ffffff;">
+            <button class="btn btn-outline-success w-100 text-start" data-bs-toggle="collapse" data-bs-target="#importOpportunities" aria-expanded="false" aria-controls="importOpportunities">
+                <i class="bi bi-file-earmark-excel me-2"></i> Import Opportunities from Excel
+            </button>
+            <div class="collapse mt-3" id="importOpportunities">
+                <div class="text-danger">@Html.Raw(TempData["Feedback"])</div>
+                <form asp-action="InsertFromExcel" asp-controller="Opportunities" method="post" enctype="multipart/form-data">
+                    <div class="row">
+                        <!-- File Upload -->
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Upload Excel File:</label>
+                                <input type="file" class="form-control" name="theExcel" />
+                            </div>
+                            <input type="submit" value="Upload Opportunities" class="btn btn-success px-4" />
+                        </div>
+
+                        <!-- Instructions -->
+                        <div class="col-md-8">
+                            <div class="border rounded p-3" style="background-color: #f9f9f9;">
+                                <p class="fw-semibold mb-2" style="color: black;">Required Excel Format:</p>
+                                <ul class="mb-0" style="color: black;">
+                                    <li><strong>Columns:</strong> Opportunity Name, Email, Phone, Note, Status</li>
+                                    <li><strong>Row 2</strong> must contain headers</li>
+                                    <li><strong>Data starts</strong> from row 3</li>
+                                    <li>Status must match an existing or new value in the database</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
 
     <!-- Success Message -->
     @if (TempData["SuccessMessage"] != null)

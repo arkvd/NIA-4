@@ -432,86 +432,85 @@ namespace NIA_4_CRM.Controllers
 			ViewBag.ContactEmailTypeID = new SelectList(emailTypes, "ID", "ContactEmailTypeName");
 		}
 
-		/// export to excel - Navjot Kaur  <summary>
-		[Authorize(Roles = "Admin,Manager")]
+        /// export to excel - Navjot Kaur  <summary>
+        [Authorize(Roles = "Admin,Manager")]
 
-		public IActionResult Download(string? SearchString, string? ContactDepartment, int? ContactEmailTypeID)
-		{
-			var contacts = _context.Contacts
-				.Include(c => c.ContactEmailType)
-				.Include(c => c.MemberContacts)
-					.ThenInclude(mc => mc.Member)
-				.AsQueryable();
+        public IActionResult Download(string? SearchString, string? ContactDepartment, int? ContactEmailTypeID)
+        {
+            var contacts = _context.Contacts
+                .Include(c => c.ContactEmailType)
+                .Include(c => c.MemberContacts)
+                    .ThenInclude(mc => mc.Member)
+                .AsQueryable();
 
-			if (!string.IsNullOrEmpty(SearchString))
-			{
-				contacts = contacts.Where(c =>
-					c.ContactFirstName.Contains(SearchString) ||
-					c.ContactLastName.Contains(SearchString) ||
-					c.ContactPhone.Contains(SearchString) ||
-					c.ContactEmail.Contains(SearchString));
-			}
+            if (!string.IsNullOrEmpty(SearchString))
+            {
+                contacts = contacts.Where(c =>
+                    c.ContactFirstName.Contains(SearchString) ||
+                    c.ContactLastName.Contains(SearchString) ||
+                    c.ContactPhone.Contains(SearchString) ||
+                    c.ContactEmail.Contains(SearchString));
+            }
 
-			if (!string.IsNullOrEmpty(ContactDepartment))
-			{
-				contacts = contacts.Where(c => c.ContactDepartment == ContactDepartment);
-			}
+            if (!string.IsNullOrEmpty(ContactDepartment))
+            {
+                contacts = contacts.Where(c => c.ContactDepartment == ContactDepartment);
+            }
 
-			if (ContactEmailTypeID.HasValue)
-			{
-				contacts = contacts.Where(c => c.ContactEmailTypeID == ContactEmailTypeID.Value);
-			}
+            if (ContactEmailTypeID.HasValue)
+            {
+                contacts = contacts.Where(c => c.ContactEmailTypeID == ContactEmailTypeID.Value);
+            }
 
-			var filteredContacts = contacts.Select(c => new
-			{
-				FirstName = c.ContactFirstName,
-				LastName = c.ContactLastName,
-				PhoneNumber = c.ContactPhone,
-				EmailAddress = c.ContactEmail,
-				Department = c.ContactDepartment,
-				EmailType = c.ContactEmailType != null ? c.ContactEmailType.ContactEmailTypeName : "N/A",
-				Member = c.MemberContacts.Any()
-					? string.Join(", ", c.MemberContacts.Select(m => m.Member.MemberName))
-					: "None"
-			}).ToList();
+            var filteredContacts = contacts.Select(c => new
+            {
+                FirstName = c.ContactFirstName,
+                LastName = c.ContactLastName,
+                PhoneNumber = c.ContactPhone,
+                EmailAddress = c.ContactEmail,
+                Department = c.ContactDepartment,
+                EmailType = c.ContactEmailType != null ? c.ContactEmailType.ContactEmailTypeName : "N/A",
+                Member = c.MemberContacts.Any()
+                    ? string.Join(", ", c.MemberContacts.Select(m => m.Member.MemberName))
+                    : "None"
+            }).ToList();
 
-			if (filteredContacts.Count == 0)
-			{
-				return NotFound("No contacts found with the applied filters.");
-			}
+            if (filteredContacts.Count == 0)
+            {
+                return NotFound("No contacts found with the applied filters.");
+            }
 
-			using (var excel = new ExcelPackage())
-			{
-				var workSheet = excel.Workbook.Worksheets.Add("Filtered Contacts");
+            using (var excel = new ExcelPackage())
+            {
+                var workSheet = excel.Workbook.Worksheets.Add("Filtered Contacts");
 
-				workSheet.Cells[1, 1].Value = "Filtered Contacts Report";
-				using (var titleRange = workSheet.Cells[1, 1, 1, 7])
-				{
-					titleRange.Merge = true;
-					titleRange.Style.Font.Bold = true;
-					titleRange.Style.Font.Size = 18;
-					titleRange.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
-				}
+                workSheet.Cells[1, 1].Value = "Filtered Contacts Report";
+                using (var titleRange = workSheet.Cells[1, 1, 1, 7])
+                {
+                    titleRange.Merge = true;
+                    titleRange.Style.Font.Bold = true;
+                    titleRange.Style.Font.Size = 18;
+                    titleRange.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                }
 
-				workSheet.Cells[3, 1].LoadFromCollection(filteredContacts, true);
+                workSheet.Cells[3, 1].LoadFromCollection(filteredContacts, true);
 
-				using (var headings = workSheet.Cells[3, 1, 3, 7])
-				{
-					headings.Style.Font.Bold = true;
-					headings.Style.Fill.PatternType = ExcelFillStyle.Solid;
-					headings.Style.Fill.BackgroundColor.SetColor(Color.LightBlue);
-				}
+                using (var headings = workSheet.Cells[3, 1, 3, 7])
+                {
+                    headings.Style.Font.Bold = true;
+                    headings.Style.Fill.PatternType = ExcelFillStyle.Solid;
+                    headings.Style.Fill.BackgroundColor.SetColor(Color.LightBlue);
+                }
 
-				workSheet.Cells.AutoFitColumns();
+                workSheet.Cells.AutoFitColumns();
 
-				byte[] fileBytes = excel.GetAsByteArray();
-				return File(fileBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Filtered_Contacts.xlsx");
-			}
-		}
+                byte[] fileBytes = excel.GetAsByteArray();
+                return File(fileBytes, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "Filtered_Contacts.xlsx");
+            }
+        }
 
-
-		//Added by sandip to create contact in create member
-		private SelectList ContactSelectList(string skip)
+        //Added by sandip to create contact in create member
+        private SelectList ContactSelectList(string skip)
 		{
 
 			var contactsQuery = _context.Contacts.AsNoTracking();

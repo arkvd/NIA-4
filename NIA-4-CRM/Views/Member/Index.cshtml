@@ -36,31 +36,34 @@
 	}
 
 	<div class="card mb-sm-3" style="min-width: 18rem;">
-		<h4 class="card-header">Import Members from Excel</h4>
-		<div class="card-body">
-			<div class="text-danger">@Html.Raw(TempData["Feedback"])</div>
-
-			<form asp-action="InsertFromExcel" asp-controller="Member" method="post" enctype="multipart/form-data">
-				<div class="row">
-					<div class="col-md-4">
-						<label class="control-label">Upload Excel File:</label>
-						<input type="file" class="form-control" name="theExcel" />
-						<input type="submit" value="Upload Members" class="btn btn-primary mt-2" />
+		<button class="btn btn-outline-primary w-100 text-start" data-bs-toggle="collapse" data-bs-target="#importSection" aria-expanded="false" aria-controls="importSection">
+			Import Members from Excel
+		</button>
+		<div class="collapse mt-3" id="importSection">
+			<div class="card-body">
+				<div class="text-danger">@Html.Raw(TempData["Feedback"])</div>
+				<form asp-action="InsertFromExcel" asp-controller="Member" method="post" enctype="multipart/form-data">
+					<div class="row">
+						<div class="col-md-4">
+							<label class="control-label">Upload Excel File:</label>
+							<input type="file" class="form-control" name="theExcel" />
+							<input type="submit" value="Upload Members" class="btn btn-primary mt-2" />
+						</div>
+						<div class="col-md-8">
+							<p>
+								Prepare your Excel file with the following columns:<br />
+								<b>Name, JoinDate, Size, City, PostalCode, MembershipType</b><br />
+								- Data should start from <b>row 3</b><br />
+								- <b>Row 2 must contain headers</b><br />
+								- A fake NAICS code of <code>999999</code> will be added if none is provided
+							</p>
+						</div>
 					</div>
-
-					<div class="col-md-8">
-						<p>
-							Prepare your Excel file with the following columns:<br />
-							<b>Name, JoinDate, Size, City, PostalCode, MembershipType</b><br />
-							- Data should start from <b>row 3</b><br />
-							- <b>Row 2 must contain headers</b><br />
-							- A fake NAICS code of <code>999999</code> will be added if none is provided
-						</p>
-					</div>
-				</div>
-			</form>
+				</form>
+			</div>
 		</div>
 	</div>
+
 
 
 	<!-- Filter Section -->
