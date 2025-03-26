@@ -11,7 +11,7 @@ using NIA_4_CRM.Data;
 namespace NIA_4_CRM.Data.CRMMigrations
 {
     [DbContext(typeof(CrmContext))]
-    [Migration("20250323092711_Initial")]
+    [Migration("20250326014715_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -154,6 +154,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
 
                     b.HasKey("ID");
 
+                    b.HasIndex("MemberName")
+                        .IsUnique();
+
                     b.ToTable("Members");
                 });
 
@@ -265,6 +268,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .HasColumnType("INTEGER");
 
                     b.HasKey("ID");
+
+                    b.HasIndex("OpportunityName")
+                        .IsUnique();
 
                     b.HasIndex("OpportunityStatusID");
 

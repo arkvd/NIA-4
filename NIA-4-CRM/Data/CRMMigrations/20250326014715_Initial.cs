@@ -272,6 +272,18 @@ namespace NIA_4_CRM.Data.CRMMigrations
                 column: "NAICScodeID");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Members_MemberName",
+                table: "Members",
+                column: "MemberName",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Opportunities_OpportunityName",
+                table: "Opportunities",
+                column: "OpportunityName",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Opportunities_OpportunityStatusID",
                 table: "Opportunities",
                 column: "OpportunityStatusID");

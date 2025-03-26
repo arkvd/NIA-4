@@ -151,6 +151,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
 
                     b.HasKey("ID");
 
+                    b.HasIndex("MemberName")
+                        .IsUnique();
+
                     b.ToTable("Members");
                 });
 
@@ -262,6 +265,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .HasColumnType("INTEGER");
 
                     b.HasKey("ID");
+
+                    b.HasIndex("OpportunityName")
+                        .IsUnique();
 
                     b.HasIndex("OpportunityStatusID");
 

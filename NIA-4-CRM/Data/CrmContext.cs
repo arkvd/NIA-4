@@ -51,7 +51,12 @@ namespace NIA_4_CRM.Data
             //modelBuilder.Entity<Member>()
             //.HasIndex(member => member.MemberPostalCode)
             //.IsUnique();
-
+            modelBuilder.Entity<Member>()
+                .HasIndex(c => c.MemberName)
+                .IsUnique();
+            modelBuilder.Entity<Opportunity>()
+                .HasIndex(n=>n.OpportunityName)
+                .IsUnique();
 
 
 
