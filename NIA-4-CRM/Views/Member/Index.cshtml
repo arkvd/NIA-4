@@ -1,4 +1,5 @@
 ﻿@model IEnumerable<NIA_4_CRM.Models.Member>
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 
 @{
 	ViewData["Title"] = "Index";
@@ -36,8 +37,8 @@
 	}
 
 	<div class="card mb-sm-3" style="min-width: 18rem;">
-		<button class="btn btn-outline-primary w-100 text-start" data-bs-toggle="collapse" data-bs-target="#importSection" aria-expanded="false" aria-controls="importSection">
-			Import Members from Excel
+		<button class="btn btn-outline-primary btn-w-100 text-start" style="width: 120px;" data-bs-toggle="collapse" data-bs-target="#importSection" aria-expanded="false" >
+			Import Excel
 		</button>
 		<div class="collapse mt-3" id="importSection">
 			<div class="card-body">
