@@ -3,20 +3,8 @@
   "WorkspaceRootPath": "C:\\Users\\GS66\\source\\repos\\NIA-4\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\gs66\\source\\repos\\nia-4\\nia-4-crm\\views\\member\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\member\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\gs66\\source\\repos\\nia-4\\nia-4-crm\\views\\contact\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\contact\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\gs66\\source\\repos\\nia-4\\nia-4-crm\\views\\member\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\views\\member\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|c:\\users\\gs66\\source\\repos\\nia-4\\nia-4-crm\\controllers\\membercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{37C72F4E-BCA7-47BE-8831-3775CCCE7C8E}|NIA-4-CRM\\NIA-4-CRM.csproj|solutionrelative:nia-4-crm\\controllers\\membercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -26,7 +14,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 15,
+          "SelectedChildIndex": 14,
           "Children": [
             {
               "$type": "Bookmark",
@@ -86,54 +74,15 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Views\\Contact\\Index.cshtml",
               "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Contact\\Index.cshtml",
               "ToolTip": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Views\\Contact\\Index.cshtml*",
               "RelativeToolTip": "NIA-4-CRM\\Views\\Contact\\Index.cshtml*",
-              "ViewState": "AgIAAAUBAAAAAAAAAAAqwDcBAAAaAAAAAAAAAA==",
+              "ViewState": "AgIAAMkAAAAAAAAAAAAqwFAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-03-28T14:32:55.727Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Edit.cshtml",
-              "DocumentMoniker": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Views\\Member\\Edit.cshtml",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Member\\Edit.cshtml",
-              "ToolTip": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Views\\Member\\Edit.cshtml",
-              "RelativeToolTip": "NIA-4-CRM\\Views\\Member\\Edit.cshtml",
-              "ViewState": "AgIAAC0AAAAAAAAAAAAqwDQAAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-03-28T14:27:18.038Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "MemberController.cs",
-              "DocumentMoniker": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Controllers\\MemberController.cs",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Controllers\\MemberController.cs",
-              "ToolTip": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Controllers\\MemberController.cs",
-              "RelativeToolTip": "NIA-4-CRM\\Controllers\\MemberController.cs",
-              "ViewState": "AgIAAPUCAAAAAAAAAAAowCcCAAA3AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-03-28T14:16:28.417Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Create.cshtml",
-              "DocumentMoniker": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Views\\Member\\Create.cshtml",
-              "RelativeDocumentMoniker": "NIA-4-CRM\\Views\\Member\\Create.cshtml",
-              "ToolTip": "C:\\Users\\GS66\\source\\repos\\NIA-4\\NIA-4-CRM\\Views\\Member\\Create.cshtml",
-              "RelativeToolTip": "NIA-4-CRM\\Views\\Member\\Create.cshtml",
-              "ViewState": "AgIAAL4AAAAAAAAAAAAqwGgAAAAeAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2025-03-28T14:00:06.145Z",
+              "WhenOpened": "2025-03-28T14:37:56.63Z",
               "EditorCaption": ""
             }
           ]
