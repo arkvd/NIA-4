@@ -535,18 +535,21 @@ namespace NIA_4_CRM.Controllers
 
         private void PopulateAssignedMembershipData(Member member)
         {
-            var allOptions = _context.Memberships.OrderBy(m => m.MembershipType);
+            //For this to work, you must have Included the MemberMembership 
+            //in the Member
+            var allOptions = _context.Memberships;
             var currentOptionIDs = new HashSet<int>(member.MemberMemberships.Select(b => b.MembershipID));
-            
-            var membershipList = allOptions.Select(m => new
+            var checkBoxes = new List<CheckOptionVM>();
+            foreach (var option in allOptions)
             {
-                ID = m.ID,
-                DisplayText = m.MembershipType,
-                Selected = currentOptionIDs.Contains(m.ID)
-            }).ToList();
-
-            ViewData["MembershipOptions"] = new SelectList(membershipList, "ID", "DisplayText", 
-                membershipList.FirstOrDefault(m => m.Selected)?.ID);
+                checkBoxes.Add(new CheckOptionVM
+                {
+                    ID = option.ID,
+                    DisplayText = option.MembershipType,
+                    Assigned = currentOptionIDs.Contains(option.ID)
+                });
+            }
+            ViewData["MembershipOptions"] = checkBoxes;
         }
 
 
