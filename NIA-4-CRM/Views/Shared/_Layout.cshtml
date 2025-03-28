@@ -13,20 +13,20 @@
     <style>
         /* Style for dropdown hover effect */
         .dropdown:hover .dropdown-menu {
-            display: block;
-            margin-top: 0;
+        display: block;
+        margin-top: 0;
         }
 
         /* Scrollable dropdown menu */
         .dropdown-menu {
-            max-height: 200px; /* Limit dropdown height */
-            overflow-y: auto; /* Add scroll if there are too many items */
+        max-height: 200px; /* Limit dropdown height */
+        overflow-y: auto; /* Add scroll if there are too many items */
         }
 
         /* Styling for dropdowns with arrows */
         .nav-item.dropdown > a::after {
-            content: " ▼"; /* Down arrow */
-            font-size: 12px;
+        content: " ▼"; /* Down arrow */
+        font-size: 12px;
         }
     </style>
 </head>
@@ -41,7 +41,7 @@
 
                 <!-- Navbar Toggler for Mobile -->
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                        aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
@@ -61,24 +61,29 @@
                         <li class="nav-item">
                             <a class="nav-link text-dark fw-semibold" asp-controller="Opportunities" asp-action="Index">Opportunity</a>
                         </li>
-                       
+
                         <!-- Archive Dropdown -->
-                        <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle text-dark" href="#" id="archiveDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                Archive  <i class="bi bi-chevron-down"></i>
-                            </a>
-                            <ul class="dropdown-menu" aria-labelledby="archiveDropdown">
-                                <li><a class="dropdown-item" asp-controller="Contact" asp-action="Archived">Archived Contacts</a></li>
-                                <li><a class="dropdown-item" asp-controller="Member" asp-action="Archived">Archived Members</a></li>
-                                <li><a class="dropdown-item" asp-controller="Opportunities" asp-action="Archived">Archived Opportunity</a></li>
-                            </ul>
-                            
+                        @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                        {
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle text-dark" href="#" id="archiveDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    Archive  <i class="bi bi-chevron-down"></i>
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="archiveDropdown">
+                                    <li><a class="dropdown-item" asp-controller="Contact" asp-action="Archived">Archived Contacts</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Member" asp-action="Archived">Archived Members</a></li>
+                                    <li><a class="dropdown-item" asp-controller="Opportunities" asp-action="Archived">Archived Opportunity</a></li>
+                                </ul>
 
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark fw-semibold" asp-controller="UserRole" asp-action="Index">User Roles</a>
-                        </li>
 
+                            </li>
+                        }
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link text-dark fw-semibold" asp-controller="UserRole" asp-action="Index">User Roles</a>
+                            </li>
+                        }
 
                     </ul>
                     <partial name="_LoginPartial" />

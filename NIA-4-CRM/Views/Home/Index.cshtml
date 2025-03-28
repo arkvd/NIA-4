@@ -40,10 +40,11 @@
                 </div>
             </div>
         </div>
-
-        <!-- Card 3: archive -->
-        <div class="col-md-4 mb-4">
-            <div class="card shadow-sm text-center custom-card">
+        @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+        {
+            <!-- Card 3: archive -->
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm text-center custom-card">
                 <div class="card-body d-flex flex-column justify-content-center align-items-center">
                     <img src="/images/cancellation.png" class="card-img-top custom-card-img my-3" alt="Cancellations">
                     <h5 class="card-title fw-bold text-dark">Archive Members</h5>
@@ -58,6 +59,7 @@
                 </div>
             </div>
         </div>
+        }
 
     </div>
 </div>
