@@ -46,6 +46,7 @@ namespace NIA_4_CRM.Controllers
             {
                 return new BadRequestResult();
             }
+            
             var _user = await _userManager.FindByIdAsync(id);//IdentityRole
             if (_user == null)
             {
@@ -66,25 +67,45 @@ namespace NIA_4_CRM.Controllers
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(string Id, string[] selectedRoles)
         {
-            var _user = await _userManager.FindByIdAsync(Id);//IdentityRole
-            UserVM user = new UserVM
+            var _user = await _userManager.FindByIdAsync(Id);
+            if (_user == null)
             {
-                Id = _user.Id,
-                UserName = _user.UserName,
-                UserRoles = (List<string>)await _userManager.GetRolesAsync(_user)
-            };
+                return NotFound();
+            }
+
+            var currentRoles = (List<string>)await _userManager.GetRolesAsync(_user);
+
+            // Prevent Admin from removing their own Admin role
+            if (currentRoles.Contains("Admin") && !selectedRoles.Contains("Admin"))
+            {
+                ModelState.AddModelError("", "You cannot remove yourself from the Admin role.");
+                PopulateAssignedRoleData(new UserVM
+                {
+                    Id = _user.Id,
+                    UserName = _user.UserName,
+                    UserRoles = currentRoles
+                });
+                return View(new UserVM { Id = _user.Id, UserName = _user.UserName, UserRoles = currentRoles });
+            }
+
             try
             {
-                await UpdateUserRoles(selectedRoles, user);
+                await UpdateUserRoles(selectedRoles, new UserVM
+                {
+                    Id = _user.Id,
+                    UserName = _user.UserName,
+                    UserRoles = currentRoles
+                });
+
                 return RedirectToAction("Index");
             }
             catch (Exception)
             {
-                ModelState.AddModelError(string.Empty,
-                                "Unable to save changes.");
+                ModelState.AddModelError("", "Unable to save changes.");
             }
-            PopulateAssignedRoleData(user);
-            return View(user);
+
+            PopulateAssignedRoleData(new UserVM { Id = _user.Id, UserName = _user.UserName, UserRoles = currentRoles });
+            return View(new UserVM { Id = _user.Id, UserName = _user.UserName, UserRoles = currentRoles });
         }
 
         private void PopulateAssignedRoleData(UserVM user)
