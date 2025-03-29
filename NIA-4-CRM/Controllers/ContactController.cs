@@ -9,6 +9,8 @@ using NIA_4_CRM.Utilities;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using System.Drawing;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace NIA_4_CRM.Controllers
 {
@@ -434,8 +436,7 @@ namespace NIA_4_CRM.Controllers
 
         /// export to excel - Navjot Kaur  <summary>
         [Authorize(Roles = "Admin,Manager")]
-
-        public IActionResult Download(string? SearchString, string? ContactDepartment, int? ContactEmailTypeID)
+        public IActionResult Download(string? SearchString, string? ContactDepartment, int? ContactEmailTypeID, string? selectedColumns)
         {
             var contacts = _context.Contacts
                 .Include(c => c.ContactEmailType)
@@ -462,17 +463,64 @@ namespace NIA_4_CRM.Controllers
                 contacts = contacts.Where(c => c.ContactEmailTypeID == ContactEmailTypeID.Value);
             }
 
-            var filteredContacts = contacts.Select(c => new
+            // Define all available properties with their display names
+            var availableProperties = new Dictionary<string, Func<Contact, object>>
             {
-                FirstName = c.ContactFirstName,
-                LastName = c.ContactLastName,
-                PhoneNumber = c.ContactPhone,
-                EmailAddress = c.ContactEmail,
-                Department = c.ContactDepartment,
-                EmailType = c.ContactEmailType != null ? c.ContactEmailType.ContactEmailTypeName : "N/A",
-                Member = c.MemberContacts.Any()
-                    ? string.Join(", ", c.MemberContacts.Select(m => m.Member.MemberName))
-                    : "None"
+                { "First Name", c => c.ContactFirstName },
+                { "Last Name", c => c.ContactLastName },
+                { "Email Address", c => c.ContactEmail },
+                { "Phone Number", c => c.ContactPhone },
+                { "Department", c => c.ContactDepartment },
+                { "Email Type", c => c.ContactEmailType != null ? c.ContactEmailType.ContactEmailTypeName : "N/A" },
+                { "Member", c => c.MemberContacts.Any() ? string.Join(", ", c.MemberContacts.Select(m => m.Member.MemberName)) : "None" }
+            };
+
+            // Log the selected columns and available properties for debugging
+            System.Diagnostics.Debug.WriteLine($"Selected columns: {selectedColumns}");
+            System.Diagnostics.Debug.WriteLine($"Available properties: {string.Join(", ", availableProperties.Keys)}");
+
+            // If no columns selected, use all columns
+            List<string> columnsToInclude;
+            if (string.IsNullOrEmpty(selectedColumns))
+            {
+                columnsToInclude = availableProperties.Keys.ToList();
+                System.Diagnostics.Debug.WriteLine("No columns selected, using all columns");
+            }
+            else
+            {
+                columnsToInclude = selectedColumns.Split(',').ToList();
+                // Make sure columns exist in our available properties
+                var validColumns = columnsToInclude.Where(c => availableProperties.ContainsKey(c)).ToList();
+                var invalidColumns = columnsToInclude.Where(c => !availableProperties.ContainsKey(c)).ToList();
+                
+                if (invalidColumns.Any())
+                {
+                    System.Diagnostics.Debug.WriteLine($"WARNING: Invalid columns specified: {string.Join(", ", invalidColumns)}");
+                }
+                
+                columnsToInclude = validColumns;
+                
+                // If somehow no valid columns were selected, use all
+                if (columnsToInclude.Count == 0)
+                {
+                    columnsToInclude = availableProperties.Keys.ToList();
+                    System.Diagnostics.Debug.WriteLine("No valid columns selected, using all columns");
+                }
+            }
+
+            System.Diagnostics.Debug.WriteLine($"Columns to include: {string.Join(", ", columnsToInclude)}");
+
+            // Create a projection based on selected columns
+            var filteredContacts = contacts.ToList().Select(c => {
+                var contactDto = new Dictionary<string, object>();
+                foreach (var column in columnsToInclude)
+                {
+                    if (availableProperties.ContainsKey(column))
+                    {
+                        contactDto[column] = availableProperties[column](c);
+                    }
+                }
+                return contactDto;
             }).ToList();
 
             if (filteredContacts.Count == 0)
@@ -485,7 +533,7 @@ namespace NIA_4_CRM.Controllers
                 var workSheet = excel.Workbook.Worksheets.Add("Filtered Contacts");
 
                 workSheet.Cells[1, 1].Value = "Filtered Contacts Report";
-                using (var titleRange = workSheet.Cells[1, 1, 1, 7])
+                using (var titleRange = workSheet.Cells[1, 1, 1, columnsToInclude.Count])
                 {
                     titleRange.Merge = true;
                     titleRange.Style.Font.Bold = true;
@@ -493,13 +541,29 @@ namespace NIA_4_CRM.Controllers
                     titleRange.Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
                 }
 
-                workSheet.Cells[3, 1].LoadFromCollection(filteredContacts, true);
+                // Add headers
+                for (int i = 0; i < columnsToInclude.Count; i++)
+                {
+                    workSheet.Cells[3, i + 1].Value = columnsToInclude[i];
+                }
 
-                using (var headings = workSheet.Cells[3, 1, 3, 7])
+                // Style headers
+                using (var headings = workSheet.Cells[3, 1, 3, columnsToInclude.Count])
                 {
                     headings.Style.Font.Bold = true;
                     headings.Style.Fill.PatternType = ExcelFillStyle.Solid;
                     headings.Style.Fill.BackgroundColor.SetColor(Color.LightBlue);
+                }
+
+                // Add data
+                int row = 4;
+                foreach (var contact in filteredContacts)
+                {
+                    for (int i = 0; i < columnsToInclude.Count; i++)
+                    {
+                        workSheet.Cells[row, i + 1].Value = contact[columnsToInclude[i]]?.ToString();
+                    }
+                    row++;
                 }
 
                 workSheet.Cells.AutoFitColumns();

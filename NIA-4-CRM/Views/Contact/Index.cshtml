@@ -101,20 +101,15 @@
 			}
 			<ul class="dropdown-menu dropdown-menu-end shadow-sm">
 				<li>
-					<a class="dropdown-item d-flex align-items-center" href="@Url.Action("Download", "Contact", new {
-					ContactDepartment = ViewContext.HttpContext.Request.Query["ContactDepartment"],
-					ContactEmailTypeID = ViewContext.HttpContext.Request.Query["ContactEmailTypeID"],
-					SearchString = ViewContext.HttpContext.Request.Query["SearchString"]
-				})">
+					<button class="dropdown-item d-flex align-items-center" onclick="showColumnSelector('excel')" type="button">
 						<i class="bi bi-file-earmark-excel me-2 text-success fs-5"></i> Excel
-					</a>
+					</button>
 				</li>
 				<li>
 					@if (User.IsInRole("Admin") || User.IsInRole("Manager"))
 					{
-						<button id="btnPrint" class="dropdown-item d-flex align-items-center" onclick="PrintView()">
+						<button class="dropdown-item d-flex align-items-center" onclick="showColumnSelector('pdf')" type="button">
 							<i class="bi bi-file-earmark-pdf me-2 text-danger fs-5"></i> PDF
-
 						</button>
 					}
 				</li>
@@ -239,6 +234,9 @@
 	</form>
 </div>
 
+<!-- Hidden print button for PrintView function to reference -->
+<button id="btnPrint" class="d-none"></button>
+
 @section Scripts {
 	<script type="text/javascript">
 		var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
@@ -249,6 +247,15 @@
 
 	<script type="text/javascript">
 		function PrintView() {
+			// Get selected columns from the modal
+			var selectedColumns = getSelectedColumns();
+			if (selectedColumns.length === 0) {
+				alert("Please select at least one column to print.");
+				return;
+			}
+			
+			console.log("Selected columns for print:", selectedColumns);
+
 			// Referencing the Print Button.
 			var btnPrint = document.getElementById("btnPrint");
 
@@ -271,6 +278,54 @@
 			var headerCells = printContent.querySelectorAll('th:last-child');
 			headerCells.forEach(function (cell) {
 				cell.remove();
+			});
+
+			// Filter columns based on selection
+			var table = printContent.querySelector('table');
+			var headers = table.querySelectorAll('th');
+			var rows = table.querySelectorAll('tbody tr');
+			
+			console.log("Headers count:", headers.length);
+
+			// Create a mapping of clean column names to column indexes
+			var columnMap = {};
+			headers.forEach(function(header, index) {
+				if (index < headers.length) { // Include all remaining headers after actions removed
+					var colName = header.textContent.trim();
+					if (colName.includes('▲') || colName.includes('▼')) {
+						colName = colName.replace(/[▲▼]/g, '').trim();
+					}
+					columnMap[colName] = index;
+					console.log(`Mapped "${colName}" to index ${index}`);
+				}
+			});
+			
+			// Determine which columns to hide based on selection
+			var columnsToHide = [];
+			Object.keys(columnMap).forEach(function(colName) {
+				if (!selectedColumns.includes(colName)) {
+					columnsToHide.push(columnMap[colName]);
+					console.log(`Hiding column "${colName}" at index ${columnMap[colName]}`);
+				}
+			});
+
+			// Hide unselected header columns
+			columnsToHide.forEach(function(colIndex) {
+				if (headers[colIndex]) {
+					headers[colIndex].style.display = 'none';
+					console.log(`Hiding header at index ${colIndex}`);
+				}
+			});
+
+			// Hide unselected data columns
+			rows.forEach(function(row, rowIndex) {
+				var cells = row.querySelectorAll('td');
+				columnsToHide.forEach(function(colIndex) {
+					if (cells[colIndex]) {
+						cells[colIndex].style.display = 'none';
+						console.log(`Hiding cell at row ${rowIndex}, col ${colIndex}`);
+					}
+				});
 			});
 
 			// Creating a new window.
@@ -316,5 +371,130 @@
 			// Close the new window after printing
 			printWindow.close();
 		}
+
+		function showColumnSelector(exportType) {
+			// Populate column selector with all table headers except the action column
+			var headers = document.querySelectorAll('#printArea table th');
+			var columnList = document.getElementById('columnList');
+			columnList.innerHTML = '';
+			
+			for (var i = 0; i < headers.length - 1; i++) { // Skip last column (Actions)
+				var header = headers[i];
+				var colName = header.textContent.trim();
+				
+				// Extract just the column name if it contains sorting indicators
+				if (colName.includes('▲') || colName.includes('▼')) {
+					colName = colName.replace(/[▲▼]/g, '').trim();
+				}
+				
+				// Use debug to verify column names
+				console.log("Column found: " + colName);
+				
+				var item = document.createElement('div');
+				item.className = 'form-check mb-2';
+				item.innerHTML = `
+					<input class="form-check-input" type="checkbox" value="${colName}" id="col_${i}" checked>
+					<label class="form-check-label" for="col_${i}">
+						${colName}
+					</label>
+				`;
+				columnList.appendChild(item);
+			}
+
+			// Set the action for the confirm button
+			document.getElementById('confirmColumnSelection').onclick = function() {
+				if (exportType === 'excel') {
+					exportToExcel();
+				} else if (exportType === 'pdf') {
+					PrintView();
+				}
+				var columnModal = bootstrap.Modal.getInstance(document.getElementById('columnSelectorModal'));
+				columnModal.hide();
+			};
+			
+			// Show the modal 
+			try {
+				var columnModal = new bootstrap.Modal(document.getElementById('columnSelectorModal'));
+				columnModal.show();
+			} catch (e) {
+				console.error("Error showing modal:", e);
+				alert("There was an error showing the column selector. Please try again.");
+			}
+		}
+		
+		// Debug function to help troubleshoot
+		function dumpTableStructure() {
+			var headers = document.querySelectorAll('#printArea table th');
+			console.log("Table Headers:", headers.length);
+			headers.forEach(function(th, i) {
+				console.log(i + ": " + th.textContent.trim());
+			});
+		}
+
+		function getSelectedColumns() {
+			var checkboxes = document.querySelectorAll('#columnList input[type="checkbox"]:checked');
+			return Array.from(checkboxes).map(cb => cb.value);
+		}
+
+		function exportToExcel() {
+			var selectedColumns = getSelectedColumns();
+			if (selectedColumns.length === 0) {
+				alert("Please select at least one column to export.");
+				return;
+			}
+
+			// Build the URL with query parameters
+			var url = "@Url.Action("Download", "Contact")";
+			
+			// Add existing filter parameters
+			var searchString = "@ViewContext.HttpContext.Request.Query["SearchString"]";
+			var contactDepartment = "@ViewContext.HttpContext.Request.Query["ContactDepartment"]";
+			var contactEmailTypeID = "@ViewContext.HttpContext.Request.Query["ContactEmailTypeID"]";
+			
+			if (searchString) url += (url.includes('?') ? '&' : '?') + "SearchString=" + encodeURIComponent(searchString);
+			if (contactDepartment) url += (url.includes('?') ? '&' : '?') + "ContactDepartment=" + encodeURIComponent(contactDepartment);
+			if (contactEmailTypeID) url += (url.includes('?') ? '&' : '?') + "ContactEmailTypeID=" + encodeURIComponent(contactEmailTypeID);
+			
+			// Add selected columns
+			url += (url.includes('?') ? '&' : '?') + "selectedColumns=" + encodeURIComponent(selectedColumns.join(','));
+			
+			// Navigate to the download URL
+			window.location.href = url;
+		}
 	</script>
 }
+
+<!-- Column Selector Modal -->
+<div class="modal fade" id="columnSelectorModal" tabindex="-1" aria-labelledby="columnSelectorModalLabel" aria-hidden="true">
+	<div class="modal-dialog">
+		<div class="modal-content">
+			<div class="modal-header">
+				<h5 class="modal-title" id="columnSelectorModalLabel">Select Columns</h5>
+				<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+			</div>
+			<div class="modal-body">
+				<p>Choose the columns you want to include:</p>
+				<div id="columnList" class="mt-3">
+					<!-- Column checkboxes will be added here dynamically -->
+				</div>
+				<div class="d-flex justify-content-between mt-3">
+					<button type="button" class="btn btn-sm btn-outline-secondary" onclick="selectAllColumns(true)">Select All</button>
+					<button type="button" class="btn btn-sm btn-outline-secondary" onclick="selectAllColumns(false)">Deselect All</button>
+				</div>
+			</div>
+			<div class="modal-footer">
+				<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+				<button type="button" class="btn btn-primary" id="confirmColumnSelection">Confirm</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script>
+	function selectAllColumns(select) {
+		var checkboxes = document.querySelectorAll('#columnList input[type="checkbox"]');
+		checkboxes.forEach(function(checkbox) {
+			checkbox.checked = select;
+		});
+	}
+</script>

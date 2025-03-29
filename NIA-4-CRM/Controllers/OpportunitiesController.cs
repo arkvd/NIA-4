@@ -9,6 +9,8 @@ using NIA_4_CRM.Utilities;
 using OfficeOpenXml;
 using OfficeOpenXml.Style;
 using System.Drawing;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace NIA_4_CRM.Controllers
 {
@@ -397,7 +399,7 @@ namespace NIA_4_CRM.Controllers
         // Download opportunites 
         [HttpGet]
         [Authorize(Roles = "Admin,Manager")]
-        public IActionResult Download(string? SearchString, int? OpportunityStatusID)
+        public IActionResult Download(string? SearchString, int? OpportunityStatusID, string? selectedColumns)
         {
             var opportunities = _context.Opportunities
                 .Include(o => o.OpportunityStatus)
@@ -416,13 +418,62 @@ namespace NIA_4_CRM.Controllers
                 opportunities = opportunities.Where(o => o.OpportunityStatusID == OpportunityStatusID);
             }
 
-            var filtered = opportunities.Select(o => new
+            // Define all available properties with their display names
+            var availableProperties = new Dictionary<string, Func<Opportunity, object>>
             {
-                Company = o.OpportunityName,
-                Email = o.OpportunityEmail ?? "N/A",
-                Phone = o.PhoneFormat,
+                { "Name", o => o.OpportunityName },
+                { "Email Address", o => o.OpportunityEmail ?? "N/A" },
+                { "Phone Number", o => o.PhoneFormat },
+                { "Status", o => o.OpportunityStatus?.Status ?? "Unknown" },
+                { "Notes", o => o.OpportunityNote ?? "None" }
+            };
 
-                Notes = o.OpportunityNote ?? "None"
+            // Log the selected columns and available properties for debugging
+            System.Diagnostics.Debug.WriteLine($"Selected columns: {selectedColumns}");
+            System.Diagnostics.Debug.WriteLine($"Available properties: {string.Join(", ", availableProperties.Keys)}");
+
+            // If no columns selected, use all columns
+            List<string> columnsToInclude;
+            if (string.IsNullOrEmpty(selectedColumns))
+            {
+                columnsToInclude = availableProperties.Keys.ToList();
+                System.Diagnostics.Debug.WriteLine("No columns selected, using all columns");
+            }
+            else
+            {
+                columnsToInclude = selectedColumns.Split(',').ToList();
+                // Make sure columns exist in our available properties
+                var validColumns = columnsToInclude.Where(c => availableProperties.ContainsKey(c)).ToList();
+                var invalidColumns = columnsToInclude.Where(c => !availableProperties.ContainsKey(c)).ToList();
+                
+                if (invalidColumns.Any())
+                {
+                    System.Diagnostics.Debug.WriteLine($"WARNING: Invalid columns specified: {string.Join(", ", invalidColumns)}");
+                }
+                
+                columnsToInclude = validColumns;
+                
+                // If somehow no valid columns were selected, use all
+                if (columnsToInclude.Count == 0)
+                {
+                    columnsToInclude = availableProperties.Keys.ToList();
+                    System.Diagnostics.Debug.WriteLine("No valid columns selected, using all columns");
+                }
+            }
+
+            System.Diagnostics.Debug.WriteLine($"Columns to include: {string.Join(", ", columnsToInclude)}");
+
+            // Create a projection based on selected columns
+            var filtered = opportunities.ToList().Select(o => {
+                var opportunityDto = new Dictionary<string, object>();
+                foreach (var column in columnsToInclude)
+                {
+                    if (availableProperties.ContainsKey(column))
+                    {
+                        opportunityDto[column] = availableProperties[column](o);
+                    }
+                }
+                return opportunityDto;
             }).ToList();
 
             if (filtered.Count == 0)
@@ -434,19 +485,35 @@ namespace NIA_4_CRM.Controllers
             {
                 var ws = excel.Workbook.Worksheets.Add("Filtered Opportunities");
 
-                ws.Cells[3, 1].LoadFromCollection(filtered, true);
+                // Add headers
+                for (int i = 0; i < columnsToInclude.Count; i++)
+                {
+                    ws.Cells[3, i + 1].Value = columnsToInclude[i];
+                }
 
-                using (var header = ws.Cells[3, 1, 3, 5])
+                // Style headers
+                using (var header = ws.Cells[3, 1, 3, columnsToInclude.Count])
                 {
                     header.Style.Font.Bold = true;
                     header.Style.Fill.PatternType = ExcelFillStyle.Solid;
                     header.Style.Fill.BackgroundColor.SetColor(Color.LightBlue);
                 }
 
+                // Add data
+                int row = 4;
+                foreach (var opportunity in filtered)
+                {
+                    for (int i = 0; i < columnsToInclude.Count; i++)
+                    {
+                        ws.Cells[row, i + 1].Value = opportunity[columnsToInclude[i]]?.ToString();
+                    }
+                    row++;
+                }
+
                 ws.Cells.AutoFitColumns();
                 ws.Cells[1, 1].Value = "Filtered Opportunity Report";
 
-                using (var title = ws.Cells[1, 1, 1, 5])
+                using (var title = ws.Cells[1, 1, 1, columnsToInclude.Count])
                 {
                     title.Merge = true;
                     title.Style.Font.Size = 18;
@@ -455,10 +522,10 @@ namespace NIA_4_CRM.Controllers
                 }
 
                 var now = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time"));
-                ws.Cells[2, 5].Value = "Generated: " + now.ToString("yyyy-MM-dd HH:mm");
-                ws.Cells[2, 5].Style.Font.Size = 12;
-                ws.Cells[2, 5].Style.Font.Bold = true;
-                ws.Cells[2, 5].Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
+                ws.Cells[2, columnsToInclude.Count].Value = "Generated: " + now.ToString("yyyy-MM-dd HH:mm");
+                ws.Cells[2, columnsToInclude.Count].Style.Font.Size = 12;
+                ws.Cells[2, columnsToInclude.Count].Style.Font.Bold = true;
+                ws.Cells[2, columnsToInclude.Count].Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
 
                 return File(excel.GetAsByteArray(),
                     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",

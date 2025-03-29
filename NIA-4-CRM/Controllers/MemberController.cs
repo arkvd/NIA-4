@@ -557,7 +557,7 @@ namespace NIA_4_CRM.Controllers
 
         [HttpGet]
         [Authorize(Roles = "Admin,Manager")]
-        public IActionResult Download(string? SearchString, string? MemberCity, string? MembershipType)
+        public IActionResult Download(string? SearchString, string? MemberCity, string? MembershipType, string? selectedColumns)
         {
             var members = _context.Members
                 .Include(m => m.MemberMemberships)
@@ -573,15 +573,64 @@ namespace NIA_4_CRM.Controllers
             if (!string.IsNullOrWhiteSpace(MembershipType))
                 members = members.Where(m => m.MemberMemberships.Any(mm => mm.Membership.MembershipType == MembershipType));
 
-            var filtered = members.Select(m => new
+            // Define all available properties with their display names
+            var availableProperties = new Dictionary<string, Func<Member, object>>
             {
-                Name = m.MemberName,
-                JoinDate = m.MemberJoinDate.ToString("yyyy-MM-dd"),
-                Size = m.MemberSize,
-                City = m.MemberCity,
-                Province = m.Province,
-                PostalCode = m.MemberPostalCode,
-                MembershipType = string.Join(", ", m.MemberMemberships.Select(mm => mm.Membership.MembershipType))
+                { "Member Name", m => m.MemberName },
+                { "Join Date", m => m.MemberJoinDate.ToString("yyyy-MM-dd") },
+                { "Size", m => m.MemberSize },
+                { "City", m => m.MemberCity },
+                { "Province", m => m.Province },
+                { "Postal Code", m => m.MemberPostalCode },
+                { "Membership Type", m => string.Join(", ", m.MemberMemberships.Select(mm => mm.Membership.MembershipType)) }
+            };
+
+            // Log the selected columns and available properties for debugging
+            System.Diagnostics.Debug.WriteLine($"Selected columns: {selectedColumns}");
+            System.Diagnostics.Debug.WriteLine($"Available properties: {string.Join(", ", availableProperties.Keys)}");
+
+            // If no columns selected, use all columns
+            List<string> columnsToInclude;
+            if (string.IsNullOrEmpty(selectedColumns))
+            {
+                columnsToInclude = availableProperties.Keys.ToList();
+                System.Diagnostics.Debug.WriteLine("No columns selected, using all columns");
+            }
+            else
+            {
+                columnsToInclude = selectedColumns.Split(',').ToList();
+                // Make sure columns exist in our available properties
+                var validColumns = columnsToInclude.Where(c => availableProperties.ContainsKey(c)).ToList();
+                var invalidColumns = columnsToInclude.Where(c => !availableProperties.ContainsKey(c)).ToList();
+                
+                if (invalidColumns.Any())
+                {
+                    System.Diagnostics.Debug.WriteLine($"WARNING: Invalid columns specified: {string.Join(", ", invalidColumns)}");
+                }
+                
+                columnsToInclude = validColumns;
+                
+                // If somehow no valid columns were selected, use all
+                if (columnsToInclude.Count == 0)
+                {
+                    columnsToInclude = availableProperties.Keys.ToList();
+                    System.Diagnostics.Debug.WriteLine("No valid columns selected, using all columns");
+                }
+            }
+
+            System.Diagnostics.Debug.WriteLine($"Columns to include: {string.Join(", ", columnsToInclude)}");
+
+            // Create a projection based on selected columns
+            var filtered = members.ToList().Select(m => {
+                var memberDto = new Dictionary<string, object>();
+                foreach (var column in columnsToInclude)
+                {
+                    if (availableProperties.ContainsKey(column))
+                    {
+                        memberDto[column] = availableProperties[column](m);
+                    }
+                }
+                return memberDto;
             }).ToList();
 
             if (filtered.Count == 0)
@@ -591,20 +640,46 @@ namespace NIA_4_CRM.Controllers
             {
                 var ws = excel.Workbook.Worksheets.Add("Filtered Members");
 
-                ws.Cells[3, 1].LoadFromCollection(filtered, true);
-                ws.Column(2).Style.Numberformat.Format = "yyyy-mm-dd";
-                ws.Column(3).Style.Numberformat.Format = "#,##0";
+                // Add headers
+                for (int i = 0; i < columnsToInclude.Count; i++)
+                {
+                    ws.Cells[3, i + 1].Value = columnsToInclude[i];
+                }
 
-                using (var headings = ws.Cells[3, 1, 3, 6])
+                // Style headers
+                using (var headings = ws.Cells[3, 1, 3, columnsToInclude.Count])
                 {
                     headings.Style.Font.Bold = true;
                     headings.Style.Fill.PatternType = ExcelFillStyle.Solid;
                     headings.Style.Fill.BackgroundColor.SetColor(Color.LightBlue);
                 }
 
+                // Add data
+                int row = 4;
+                foreach (var member in filtered)
+                {
+                    for (int i = 0; i < columnsToInclude.Count; i++)
+                    {
+                        ws.Cells[row, i + 1].Value = member[columnsToInclude[i]]?.ToString();
+                        
+                        // Apply date formatting if this is the Join Date column
+                        if (columnsToInclude[i] == "Join Date")
+                        {
+                            ws.Cells[row, i + 1].Style.Numberformat.Format = "yyyy-mm-dd";
+                        }
+                        
+                        // Apply number formatting if this is the Size column
+                        if (columnsToInclude[i] == "Size")
+                        {
+                            ws.Cells[row, i + 1].Style.Numberformat.Format = "#,##0";
+                        }
+                    }
+                    row++;
+                }
+
                 ws.Cells.AutoFitColumns();
                 ws.Cells[1, 1].Value = "NIA Filtered Members Report";
-                using (var rng = ws.Cells[1, 1, 1, 6])
+                using (var rng = ws.Cells[1, 1, 1, columnsToInclude.Count])
                 {
                     rng.Merge = true;
                     rng.Style.Font.Bold = true;
@@ -613,10 +688,10 @@ namespace NIA_4_CRM.Controllers
                 }
 
                 var now = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, TimeZoneInfo.FindSystemTimeZoneById("Eastern Standard Time"));
-                ws.Cells[2, 6].Value = "Generated: " + now.ToString("yyyy-MM-dd HH:mm");
-                ws.Cells[2, 6].Style.Font.Bold = true;
-                ws.Cells[2, 6].Style.Font.Size = 12;
-                ws.Cells[2, 6].Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
+                ws.Cells[2, columnsToInclude.Count].Value = "Generated: " + now.ToString("yyyy-MM-dd HH:mm");
+                ws.Cells[2, columnsToInclude.Count].Style.Font.Bold = true;
+                ws.Cells[2, columnsToInclude.Count].Style.Font.Size = 12;
+                ws.Cells[2, columnsToInclude.Count].Style.HorizontalAlignment = ExcelHorizontalAlignment.Right;
 
                 return File(excel.GetAsByteArray(),
                     "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
