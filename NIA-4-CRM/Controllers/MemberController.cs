@@ -374,6 +374,7 @@ namespace NIA_4_CRM.Controllers
             {
                 return NotFound();
             }
+           
 
             return View(member);
         }
@@ -384,22 +385,32 @@ namespace NIA_4_CRM.Controllers
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin,Manager")]
-        public async Task<IActionResult> DeleteConfirmed(int id)
+        public async Task<IActionResult> DeleteConfirmed(int id, string CancellationReason, DateTime CancellationDate)
         {
-            var member = await _context.Members.FindAsync(id);
-            if (member != null)
+            var member = await _context.Members
+                .Include(m => m.CancelledMembers)
+                .FirstOrDefaultAsync(m => m.ID == id);
+
+            if (member == null)
             {
-                member.IsArchived = true;  // Change to remove to archive 
-                _context.Members.Update(member);
+                return NotFound();
             }
 
-            await _context.SaveChangesAsync();
-            TempData["SuccessMessage"] = "Member successfully archived!";
+            var cancelledMember = new CancelledMember
+            {
+                MemberID = member.ID,
+                CancellationReason = CancellationReason,
+                CancellationDate = CancellationDate // This comes from Delete.cshtml, defaulting to DateTime.Now
+            };
 
-            // Redirect to the dashboard to refresh the count
+            member.IsArchived = true;
+            member.CancelledMembers.Add(cancelledMember);
+            _context.Members.Update(member);
+            await _context.SaveChangesAsync();
+
+            TempData["SuccessMessage"] = "Member successfully archived with cancellation details!";
             return RedirectToAction(nameof(Index));
         }
-
         //Added by Sandip Acharya
         // GET: Member/Archived
         [Authorize(Roles = "Admin,Manager")]
@@ -412,7 +423,6 @@ namespace NIA_4_CRM.Controllers
                 .ToListAsync();
             return View(archivedMembers);
         }
-
         //Added by Sandip Acharya
         // GET: Member/Recover/5
         [Authorize(Roles = "Admin,Manager")]
@@ -424,12 +434,21 @@ namespace NIA_4_CRM.Controllers
             }
 
             var member = await _context.Members
-                .Include(mn => mn.MemberMemberships)
-                    .ThenInclude(mn => mn.Membership)
+                .Include(m => m.MemberMemberships)
+                    .ThenInclude(m => m.Membership)
+                .Include(m => m.CancelledMembers) // Added to load cancellation details
                 .FirstOrDefaultAsync(m => m.ID == id);
+
             if (member == null)
             {
                 return NotFound();
+            }
+
+            // Optional: Debugging to confirm data is loaded
+            System.Diagnostics.Debug.WriteLine($"Member ID: {member.ID}, CancelledMembers Count: {member.CancelledMembers.Count}");
+            foreach (var cm in member.CancelledMembers)
+            {
+                System.Diagnostics.Debug.WriteLine($"Cancellation Reason: {cm.CancellationReason}, Date: {cm.CancellationDate}");
             }
 
             return View(member);

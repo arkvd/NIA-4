@@ -3,15 +3,16 @@
 @{
     ViewData["Title"] = "Archive Member";
 }
+
 <ol>
     <a href="@Url.Action("Index", "Home")">Dashboard</a> >
     <a href="@Url.Action("Index", "Member")">NIA Member</a> > Archive
-
 </ol>
+
 <h3 class="my-4 text-center">Are you sure you want to archive this member?</h3>
 
 <div class="container my-4">
-    <!-- Smaller Grey Box with Properly Aligned Labels -->
+    <!-- Member Details -->
     <div class="row mb-3 p-3 rounded-3 shadow-sm" style="background-color: #F6F7F9; max-width: 75%; margin: auto;">
         <div class="col-md-6">
             <dl class="row mb-0">
@@ -92,16 +93,37 @@
         </div>
     </div>
 
-    <!-- Action Buttons -->
-    <div class="text-center mt-3">
-        <form asp-action="Delete">
-            <input type="hidden" asp-for="ID" />
-            <button type="submit" id="save" class="btn btn-danger px-3 py-2">
-                <i class="bi bi-archive-fill"></i> Archive Member
-            </button>
-            <a asp-action="Index" class="btn btn-outline-dark ms-2">
-                <i class="bi bi-arrow-left"></i> Back to Members
-            </a>
-        </form>
+    <!-- Cancellation Details Section -->
+    <div class="row mb-3 p-3 rounded-3 shadow-sm" style="background-color: #F6F7F9; max-width: 75%; margin: auto;">
+        <div class="col-md-12">
+            <form asp-action="Delete" method="post">
+                <input type="hidden" asp-for="ID" />
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Cancellation Reason</label>
+                    <textarea name="CancellationReason" class="form-control" rows="3" placeholder="Enter reason for cancellation" required></textarea>
+                    <span class="text-danger" id="cancellationReasonValidation"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Cancellation Date</label>
+                    <input type="date" name="CancellationDate" class="form-control form-control-sm w-50" value="@DateTime.Now.ToString("yyyy-MM-dd")" readonly />
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="text-center mt-3">
+                    <button type="submit" id="save" class="btn btn-danger px-3 py-2">
+                        <i class="bi bi-archive-fill"></i> Archive Member
+                    </button>
+                    <a asp-action="Index" class="btn btn-outline-dark ms-2">
+                        <i class="bi bi-arrow-left"></i> Back to Members
+                    </a>
+                </div>
+            </form>
+        </div>
     </div>
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

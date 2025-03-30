@@ -1,122 +1,137 @@
 ﻿@* 
  - Created by Sandip Acharya
- - No restriction for desiging and chnaging fields
- - i have used fields of delete/archive
+ - No restriction for designing and changing fields
+ - I have used fields of delete/archive
 *@
 @model NIA_4_CRM.Models.Member
 
 @{
     ViewData["Title"] = "Recover Member";
 }
-<ol>
-    <a href="@Url.Action("Index", "Home")">Dashboard</a> >
-    <a href="@Url.Action("Archived", "Member")">Archive Member</a> > Recover
 
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Dashboard</a></li>
+    <li class="breadcrumb-item"><a href="@Url.Action("Archived", "Member")">Archive Member</a></li>
+    <li class="breadcrumb-item active">Recover</li>
 </ol>
-<h2>Recover Member</h2>
 
-<h3>Are you sure you want to recover this member?</h3>
-<div>
-    <h4>Member Details</h4>
-    <hr />
-    <dl class="row">
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MemberName)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MemberName)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MemberJoinDate)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MemberJoinDate)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MemberSize)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MemberSize)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MemberLogo)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MemberLogo)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MemberWebsite)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MemberWebsite)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MemberCity)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MemberCity)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.Province)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.Province)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MemberStreet)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MemberStreet)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MemberPostalCode)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MemberPostalCode)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MemberNote)
-        </dt>
-        <dd class="col-sm-10">
-            @Html.DisplayFor(model => model.MemberNote)
-        </dd>
-        <dt class="col-sm-2">
-            @Html.DisplayNameFor(model => model.MemberMemberships)
-        </dt>
-        <dd class="col-sm-10">
-            @{
-                int specCount = Model.MemberMemberships.Count;
-                if (specCount > 0)
-                {
-                    string firstSpec = Model.MemberMemberships.FirstOrDefault().Membership.MembershipType;
-                    if (specCount > 1)
+<div class="container">
+    <h2 class="my-3">Recover Member</h2>
+    <h3 class="mb-4">Are you sure you want to recover this member?</h3>
+
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h4 class="mb-0">Member Details</h4>
+        </div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3 fw-semibold">@Html.DisplayNameFor(model => model.MemberName)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.MemberName)</dd>
+
+                <dt class="col-sm-3 fw-semibold">@Html.DisplayNameFor(model => model.MemberJoinDate)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.MemberJoinDate)</dd>
+
+                <dt class="col-sm-3 fw-semibold">@Html.DisplayNameFor(model => model.MemberSize)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.MemberSize)</dd>
+
+                <dt class="col-sm-3 fw-semibold">@Html.DisplayNameFor(model => model.MemberLogo)</dt>
+                <dd class="col-sm-9">
+                    @if (!string.IsNullOrEmpty(Model.MemberLogo))
                     {
-                        string specList = "";//Html string of specialty names separated by <br /> tags
-                        var s = Model.MemberMemberships.ToList();
-                        for (int i = 1; i < specCount; i++)//Skip the first because we have it already
-                        {
-                            specList += s[i].Membership.MembershipType + " <br />";
-                        }
-                        <a class="" role="button" data-bs-toggle="collapse" href="#collapseSpecalty@(Model.ID)"
-                           aria-expanded="false" aria-controls="collapseSpecalty@(Model.ID)">
-                            @firstSpec <span class="badge bg-info">@specCount</span>
-                        </a>
-                        <div class="collapse" id="collapseSpecalty@(Model.ID)">
-                            @Html.Raw(specList)
-                        </div>
+                        <img src="@Model.MemberLogo" alt="Member Logo" class="img-fluid rounded" style="max-width: 100px;" />
                     }
                     else
                     {
-                        @firstSpec
+                        <span class="text-muted">No logo available</span>
                     }
-                }
-            }
-        </dd>
-    </dl>
+                </dd>
 
-    <form asp-action="Recover" method="post">
+                <dt class="col-sm-3 fw-semibold">@Html.DisplayNameFor(model => model.MemberWebsite)</dt>
+                <dd class="col-sm-9">
+                    @if (!string.IsNullOrEmpty(Model.MemberWebsite))
+                    {
+                        <a href="@Model.MemberWebsite" target="_blank" class="text-primary">@Model.MemberWebsite</a>
+                    }
+                    else
+                    {
+                        <span class="text-muted">No website available</span>
+                    }
+                </dd>
+
+                <dt class="col-sm-3 fw-semibold">@Html.DisplayNameFor(model => model.MemberCity)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.MemberCity)</dd>
+
+                <dt class="col-sm-3 fw-semibold">@Html.DisplayNameFor(model => model.Province)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.Province)</dd>
+
+                <dt class="col-sm-3 fw-semibold">@Html.DisplayNameFor(model => model.MemberStreet)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.MemberStreet)</dd>
+
+                <dt class="col-sm-3 fw-semibold">@Html.DisplayNameFor(model => model.MemberPostalCode)</dt>
+                <dd class="col-sm-9">@Html.DisplayFor(model => model.MemberPostalCode)</dd>
+
+                <dt class="col-sm-3 fw-semibold">@Html.DisplayNameFor(model => model.MemberNote)</dt>
+                <dd class="col-sm-9">@(Model.MemberNote ?? "No notes")</dd>
+
+                <dt class="col-sm-3 fw-semibold">@Html.DisplayNameFor(model => model.MemberMemberships)</dt>
+                <dd class="col-sm-9">
+                    @{
+                        int specCount = Model.MemberMemberships.Count;
+                        if (specCount > 0)
+                        {
+                            string firstSpec = Model.MemberMemberships.FirstOrDefault()?.Membership.MembershipType ?? "Unknown";
+                            if (specCount > 1)
+                            {
+                                string specList = "";
+                                var memberships = Model.MemberMemberships.ToList();
+                                for (int i = 1; i < specCount; i++)
+                                {
+                                    specList += memberships[i].Membership.MembershipType + "<br />";
+                                }
+                                <a class="text-decoration-none" role="button" data-bs-toggle="collapse" href="#collapseMembership@(Model.ID)"
+                                   aria-expanded="false" aria-controls="collapseMembership@(Model.ID)">
+                                    @firstSpec <span class="badge bg-info">@specCount</span>
+                                </a>
+                                <div class="collapse" id="collapseMembership@(Model.ID)">
+                                    @Html.Raw(specList)
+                                </div>
+                            }
+                            else
+                            {
+                                @firstSpec
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted">No memberships</span>
+                        }
+                    }
+                </dd>
+
+                <!-- Cancellation Details -->
+                <dt class="col-sm-3 fw-semibold">Cancellation Reason</dt>
+                <dd class="col-sm-9">
+                    @{
+                        var latestCancellation = Model.CancelledMembers.OrderByDescending(cm => cm.CancellationDate).FirstOrDefault();
+                        @(latestCancellation?.CancellationReason ?? "N/A")
+                    }
+                </dd>
+
+                <dt class="col-sm-3 fw-semibold">Cancellation Date</dt>
+                <dd class="col-sm-9">
+                    @(latestCancellation?.CancellationDate.ToString("yyyy-MM-dd") ?? "N/A")
+                </dd>
+            </dl>
+        </div>
+    </div>
+
+    <form asp-action="Recover" method="post" class="mt-4">
         <input type="hidden" asp-for="ID" />
-        <button type="submit" class="btn btn-danger">Confirm Recovery</button>
-        <a asp-action="Archived" class="btn btn-secondary">Back to List</a>
+        <button type="submit" class="btn btn-danger me-2">
+            <i class="bi bi-arrow-counterclockwise"></i> Confirm Recovery
+        </button>
+        <a asp-action="Archived" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Back to List
+        </a>
     </form>
 </div>
