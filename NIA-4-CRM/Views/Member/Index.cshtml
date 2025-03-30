@@ -19,7 +19,7 @@
 	}
 }
 
-<div class="container mt-5">
+<div class="container">
 	<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
 		<h1 class="mb-3 mb-md-0">NIA Members</h1>
 		@if (User.IsInRole("Admin") || User.IsInRole("Manager"))
@@ -31,18 +31,7 @@
 	</div>
 
 
-
-
-	<!-- Success Message -->
-	@if (TempData["SuccessMessage"] != null)
-	{
-		<div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
-			@TempData["SuccessMessage"]
-			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-		</div>
-	}
-
-	<div class="card mb-sm-3" style="min-width: 18rem;">
+	<div>
 		@if (User.IsInRole("Admin") || User.IsInRole("Manager"))
 		{
 			<button class="btn btn-outline-primary btn-w-100 text-start" style="width: 120px;" data-bs-toggle="collapse" data-bs-target="#importSection" aria-expanded="false" >
@@ -74,6 +63,15 @@
 		</div>
 	</div>
 
+	<br />
+	<!-- Success Message -->
+	@if (TempData["SuccessMessage"] != null)
+	{
+		<div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
+			@TempData["SuccessMessage"]
+			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+		</div>
+	}
 
 
 	<!-- Filter Section -->
@@ -81,24 +79,35 @@
 		<input type="hidden" name="sortDirection" value="@ViewData["sortDirection"]" />
 		<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
 		<div class="form-horizontal">
-			<div class="d-flex gap-2 mb-4">
-				<button class="btn @ViewData["Filtering"]" type="button" data-bs-toggle="collapse" id="filterToggle" data-bs-target="#collapseFilter" aria-expanded="false" aria-controls="collapseFilter">
-					Filter/Search @ViewData["numberFilters"]
-				</button>
+			<div class="d-flex justify-content-between flex-wrap mb-4">
+				<div class="mb-2 mb-sm-0">
+					<button class="btn @ViewData["Filtering"]" type="button" data-bs-toggle="collapse" id="filterToggle" data-bs-target="#collapseFilter" aria-expanded="false" aria-controls="collapseFilter">
+						Filter/Search @ViewData["numberFilters"]
+					</button>
+				</div>
+
 				@if (User.IsInRole("Admin") || User.IsInRole("Manager"))
 				{
-					<button class="btn btn-outline-dark btn-sm d-flex align-items-center px-2 py-1" onclick="showColumnSelector('excel')" type="button">
-						<i class="bi bi-file-earmark-excel fs-5"></i>
-						<span class="ms-1" style="font-size: 0.85rem;">Excel</span>
-					</button>
-				}
-				@if (User.IsInRole("Admin") || User.IsInRole("Manager"))
-				{
-					<button class="btn btn-outline-dark btn-sm d-flex align-items-center px-2 py-1" onclick="showColumnSelector('pdf')" type="button">
-						<i class="bi bi-file-earmark-pdf fs-5"></i><span class="ms-1" style="font-size: 0.85rem;">PDF</span>
-					</button>
+					<div class="btn-group">
+						<button type="button" class="btn btn-outline-dark btn-sm dropdown-toggle d-flex align-items-center px-2 py-1" data-bs-toggle="dropdown" aria-expanded="false">
+							<i class="bi bi-download me-1"></i> Export
+						</button>
+						<ul class="dropdown-menu dropdown-menu-end shadow-sm">
+							<li>
+								<button class="dropdown-item d-flex align-items-center" onclick="showColumnSelector('excel')" type="button">
+									<i class="bi bi-file-earmark-excel me-2 text-success fs-5"></i> Excel
+								</button>
+							</li>
+							<li>
+								<button class="dropdown-item d-flex align-items-center" onclick="showColumnSelector('pdf')" type="button">
+									<i class="bi bi-file-earmark-pdf me-2 text-danger fs-5"></i> PDF
+								</button>
+							</li>
+						</ul>
+					</div>
 				}
 			</div>
+
 
 			<div class="collapse" id="collapseFilter">
 				<div class="card card-body bg-light">

@@ -17,7 +17,7 @@
         return "";
     }
 }
-<div class="container mt-5">
+<div class="container">
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
         <h1 class="mb-3 mb-md-0">NIA Opportunities</h1>
         @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
@@ -29,9 +29,9 @@
     </div>
 
 
-    <div class="container mb-5">
+    <div class="container">
         <div class="row justify-content-center">
-            <div class="col-12 p-4 rounded-3 border shadow-sm" style="background-color: #ffffff;">
+            <div class="col-12 p-4 rounded-3">
                 @if (User.IsInRole("Admin") || User.IsInRole("Manager")){
                     <button class="btn btn-outline-primary btn-w-100 text-start" style="width: 120px;" data-bs-toggle="collapse" data-bs-target="#importOpportunities" aria-expanded="false" aria-controls="importOpportunities">
                         Import Excel
@@ -83,40 +83,37 @@
 
 
     <!-- Filter Section -->
-    <!-- Filter Section -->
-    <div class="d-flex gap-2 mb-4">
-        <button class="btn @ViewData["Filtering"]" type="button" data-bs-toggle="collapse" id="filterToggle"
-        data-bs-target="#collapseFilter" aria-expanded="false" aria-controls="collapseFilter">
-            Filter/Search @ViewData["numberFilters"]
-        </button>
+    <div class="d-flex flex-wrap justify-content-between mb-4">
+        <div class="mb-2 mb-sm-0">
+            <button class="btn @ViewData["Filtering"]" type="button" data-bs-toggle="collapse" id="filterToggle"
+                    data-bs-target="#collapseFilter" aria-expanded="false" aria-controls="collapseFilter">
+                Filter/Search @ViewData["numberFilters"]
+            </button>
+        </div>
 
-        <!--  Export Dropdown -->
-        <div class="btn-group">
-            @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
-            {
+        @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+        {
+            <div class="btn-group">
                 <button type="button" class="btn btn-outline-dark btn-sm dropdown-toggle d-flex align-items-center px-2 py-1"
-                data-bs-toggle="dropdown" aria-expanded="false">
+                        data-bs-toggle="dropdown" aria-expanded="false">
                     <i class="bi bi-download me-1"></i> Export
                 </button>
-            }
-            <ul class="dropdown-menu shadow-sm">
-                <li>
-                    <button class="dropdown-item d-flex align-items-center" onclick="showColumnSelector('excel')">
-                        <i class="bi bi-file-earmark-excel text-success fs-5 me-2"></i>
-                        <span style="font-size: 0.85rem;">Excel</span>
-                    </button>
-                </li>
-                <li>
-                    @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
-                    {
+                <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                    <li>
+                        <button class="dropdown-item d-flex align-items-center" onclick="showColumnSelector('excel')">
+                            <i class="bi bi-file-earmark-excel text-success fs-5 me-2"></i>
+                            <span style="font-size: 0.85rem;">Excel</span>
+                        </button>
+                    </li>
+                    <li>
                         <button class="dropdown-item d-flex align-items-center" onclick="showColumnSelector('pdf')">
                             <i class="bi bi-file-earmark-pdf text-danger fs-5 me-2"></i>
                             <span style="font-size: 0.85rem;">PDF</span>
                         </button>
-                    }
-                </li>
-            </ul>
-        </div>
+                    </li>
+                </ul>
+            </div>
+        }
     </div>
 
     <!--  Properly wrapped filter form -->
