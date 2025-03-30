@@ -1,68 +1,215 @@
 ﻿@model NIA_4_CRM.Models.Contact
 
-<form asp-controller="Contact" asp-action="Create" method="post" id="createContactForm">
-    <div class="row">
+@{
+    ViewData["Title"] = "Create Contact";
+}
+
+<!-- Include Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<!-- Success/Error Message Container -->
+<div id="contactFeedback" class="alert d-none mt-3 text-center" role="alert" style="max-width: 60%; margin: auto;"></div>
+
+<h3 class="my-4 text-center">Create a New Contact</h3>
+
+<div class="container my-4">
+    <div class="row mb-3 p-4 rounded-3 shadow-sm" style="background-color: #F6F7F9; max-width: 60%; margin: auto;">
         <div class="col-md-12">
-            <!-- Validation Errors Display -->
-            <div class="text-danger validation-summary-errors">
-                <ul id="ErrorList"></ul>
-            </div>
+            <form asp-controller="Member" asp-action="CreateContact" id="createContactForm" method="post">
+                @Html.AntiForgeryToken()
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
-            <!-- First Name -->
-            <div class="form-group">
-                <label asp-for="ContactFirstName" class="control-label">First Name</label>
-                <input asp-for="ContactFirstName" class="form-control" />
-                <span asp-validation-for="ContactFirstName" class="text-danger"></span>
-            </div>
+                <div class="row">
+                    <p class="required text-muted small mb-3">* indicates required fields</p>
+                    <!-- Left Column -->
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label asp-for="ContactFirstName" class="fw-semibold">First Name <span class="required text-danger">*</span></label>
+                            <input asp-for="ContactFirstName" class="form-control" placeholder="Enter first name" required aria-required="true" />
+                            <span asp-validation-for="ContactFirstName" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label asp-for="ContactLastName" class="fw-semibold">Last Name <span class="required text-danger">*</span></label>
+                            <input asp-for="ContactLastName" class="form-control" placeholder="Enter last name" required aria-required="true" />
+                            <span asp-validation-for="ContactLastName" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label asp-for="ContactPhone" class="fw-semibold">Phone Number <span class="required text-danger">*</span></label>
+                            <input asp-for="ContactPhone" class="form-control" placeholder="e.g., 905-714-6899" required pattern="^\d{3}-\d{3}-\d{4}$" aria-describedby="phoneHelp" />
+                            <small id="phoneHelp" class="form-text text-muted">Format: 123-456-7890</small>
+                            <span asp-validation-for="ContactPhone" class="text-danger"></span>
+                        </div>
+                    </div>
 
-            <!-- Last Name -->
-            <div class="form-group">
-                <label asp-for="ContactLastName" class="control-label">Last Name</label>
-                <input asp-for="ContactLastName" class="form-control" />
-                <span asp-validation-for="ContactLastName" class="text-danger"></span>
-            </div>
-
-            <!-- Phone -->
-            <div class="form-group">
-                <label asp-for="ContactPhone" class="control-label">Phone</label>
-                <input asp-for="ContactPhone" class="form-control" />
-                <span asp-validation-for="ContactPhone" class="text-danger"></span>
-            </div>
-
-            <!-- Email -->
-            <div class="form-group">
-                <label asp-for="ContactEmail" class="control-label">Email</label>
-                <input asp-for="ContactEmail" class="form-control" />
-                <span asp-validation-for="ContactEmail" class="text-danger"></span>
-            </div>
-
-            <!-- Department -->
-            <div class="form-group mb-3">
-                <label asp-for="ContactDepartment" class="fw-semibold">Department</label>
-                <div class="input-group">
-                    <select asp-for="ContactDepartment" class="form-control" asp-items="@(ViewData["Departments"] as SelectList)">
-                        <option value="">Select Department</option> <!-- Optional default option -->
-                    </select>
-                    <button type="button" class="btn btn-outline-secondary" id="addDepartmentBtn">
-                        <i class="bi bi-plus"></i> <!-- Icon for adding -->
-                    </button>
+                    <!-- Right Column -->
+                    <div class="col-md-6">
+                        <div class="form-group mb-3">
+                            <label asp-for="ContactEmail" class="fw-semibold">Email Address <span class="required text-danger">*</span></label>
+                            <input asp-for="ContactEmail" class="form-control" placeholder="e.g., example@outlook.com" required type="email" aria-required="true" />
+                            <span asp-validation-for="ContactEmail" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label asp-for="ContactDepartment" class="fw-semibold">Department</label>
+                            <div class="input-group">
+                                <select asp-for="ContactDepartment" class="form-control" id="ContactDepartment" asp-items="ViewBag.Departments">
+                                    <option value="">Select Department</option>
+                                </select>
+                                <button type="button" class="btn btn-outline-secondary" id="addDepartmentBtn" aria-label="Add Department">
+                                    <i class="bi bi-plus"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="ContactDepartment" class="text-danger"></span>
+                        </div>
+                        <div class="form-group mb-3">
+                            <label asp-for="ContactEmailTypeID" class="fw-semibold">Email Type</label>
+                            <select asp-for="ContactEmailTypeID" class="form-control" asp-items="ViewBag.ContactEmailTypeID">
+                                <option value="">Select Email Type</option>
+                            </select>
+                            <span asp-validation-for="ContactEmailTypeID" class="text-danger"></span>
+                        </div>
+                    </div>
                 </div>
-                <span asp-validation-for="ContactDepartment" class="text-danger"></span>
-            </div>
 
-            <!-- Email Type -->
-            <div class="form-group">
-                <label asp-for="ContactEmailTypeID" class="fw-semibold">Email Type</label>
-                <select asp-for="ContactEmailTypeID" class="form-control" asp-items="@(ViewBag.ContactEmailTypeID as SelectList)">
-                    <option value="">Select Email Type</option>
-                </select>
-                <span asp-validation-for="ContactEmailTypeID" class="text-danger"></span>
-            </div>
+                <!-- Submit Buttons -->
+                <div class="text-center mt-4">
+                    <button type="button" id="saveContactBtn" class="btn px-4 py-2" style="background-color: #ad1414; color: white; border: none;">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 
-            <!-- Submit Button -->
-            <div class="form-group">
-                <input type="submit" id="submitContactCreate" value="Save" class="btn btn-outline-dark" />
+<!-- Modal for adding new department -->
+<div class="modal fade" id="addDepartmentModal" tabindex="-1" aria-labelledby="addDepartmentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addDepartmentModalLabel">Add New Department</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="newDepartment" class="form-label">Department Name</label>
+                    <input type="text" class="form-control" id="newDepartment" required aria-required="true" />
+                    <div class="invalid-feedback" id="departmentFeedback"></div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveDepartmentBtn">Save</button>
             </div>
         </div>
     </div>
-</form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(document).ready(function () {
+            // Form submission via AJAX
+            $("#saveContactBtn").click(function () {
+                var $form = $("#createContactForm");
+                if (!$form.valid()) {
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("CreateContact", "Member")',
+                    type: "POST",
+                    data: $form.serialize(),
+                    success: function (response) {
+                        var $feedback = $("#contactFeedback");
+                        $feedback.removeClass("d-none");
+                        if (response.success) {
+                            $feedback.removeClass("alert-danger").addClass("alert-success").text(response.message);
+                            $form[0].reset();
+
+                            // Update parent form's contact list if applicable
+                            if ($("#selectedOptions").length) {
+                                $("#selectedOptions").append(new Option(response.text, response.id, true, true));
+                            }
+
+                            // Handle modal or redirect
+                            if ($("#addContactModal").length) {
+                                $("#addContactModal").modal("hide");
+                            } else {
+                                setTimeout(function () {
+                                    window.location.href = '@Url.Action("Index", "Member")';
+                                }, 2000);
+                            }
+                        } else {
+                            $feedback.removeClass("alert-success").addClass("alert-danger")
+                                .text(response.message || "An error occurred while saving the contact.");
+                        }
+                    },
+                    error: function (xhr) {
+                        $("#contactFeedback")
+                            .removeClass("d-none alert-success")
+                            .addClass("alert-danger")
+                            .text("An error occurred: " + (xhr.statusText || "Unknown error"));
+                    }
+                });
+            });
+
+            // Department creation
+            $("#addDepartmentBtn").click(function () {
+                $("#addDepartmentModal").modal("show");
+            });
+
+            $("#saveDepartmentBtn").click(function () {
+                var department = $("#newDepartment").val().trim();
+                if (!department) {
+                    $("#departmentFeedback").text("Department name is required");
+                    $("#newDepartment").addClass("is-invalid");
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("AddDepartment", "Member")',
+                    type: "POST",
+                    data: { department: department },
+                    success: function (response) {
+                        if (response.success) {
+                            $("#ContactDepartment").append(new Option(response.text, response.text, true, true));
+                            $("#addDepartmentModal").modal("hide");
+                            $("#newDepartment").val("").removeClass("is-invalid");
+
+                            $("#contactFeedback")
+                                .removeClass("d-none alert-danger")
+                                .addClass("alert-success")
+                                .text(response.message);
+                            setTimeout(() => $("#contactFeedback").addClass("d-none"), 3000);
+                        } else {
+                            $("#departmentFeedback").text(response.message);
+                            $("#newDepartment").addClass("is-invalid");
+                        }
+                    },
+                    error: function (xhr) {
+                        $("#departmentFeedback").text("Error: " + (xhr.statusText || "Unknown error"));
+                        $("#newDepartment").addClass("is-invalid");
+                    }
+                });
+            });
+
+            $("#newDepartment").on("input", function () {
+                $(this).removeClass("is-invalid");
+                $("#departmentFeedback").text("");
+            });
+
+            // Phone number formatting
+            $("#ContactPhone").on("input", function () {
+                var value = $(this).val().replace(/\D/g, "").substring(0, 10);
+                if (value.length > 6) {
+                    $(this).val(value.replace(/(\d{3})(\d{3})(\d{4})/, "$1-$2-$3"));
+                } else if (value.length > 3) {
+                    $(this).val(value.replace(/(\d{3})(\d+)/, "$1-$2"));
+                } else {
+                    $(this).val(value);
+                }
+            });
+        });
+    </script>
+}

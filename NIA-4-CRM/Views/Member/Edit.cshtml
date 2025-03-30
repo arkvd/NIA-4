@@ -19,6 +19,8 @@
 	</div>
 }
 
+<partial name="_addContactModal" />
+
 <div class="container my-4">
 	<div class="row mb-3 p-4 rounded-3 shadow-sm" style="background-color: #F6F7F9; max-width: 85%; margin: auto;">
 		<div class="col-md-12">
@@ -159,6 +161,11 @@
 							<button type="button" id="btnLeft" class="btn btn-success btn-sm ms-2">
 								<strong>+</strong>
 							</button>
+							 <button class="btn btn-sm btn-outline-secondary" id="nowAddContact"
+                                    data-bs-toggle="modal" data-bs-target="#addContactModal"
+                                    type="button">
+                                <strong>Add Contact</strong>
+                            </button> 
 							@Html.ListBox("availOptions", (MultiSelectList)ViewBag.availOpts, new { @size = 10, @class = "form-control" })
 						</div>
 					</div>
@@ -182,6 +189,8 @@
 							<button type="button" id="btnLeftNAICS" class="btn btn-success btn-sm ms-2">
 								<strong>+</strong>
 							</button>
+
+							 
 							@Html.ListBox("availNAICSOptions", (MultiSelectList)ViewBag.availNAICSOpts, new { @size = 10, @class = "form-control" })
 						</div>
 					</div>
@@ -263,6 +272,141 @@
 </div>
 
 @section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script src="~/js/multiselect.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            // Check Bootstrap dependencies
+            if (typeof $.fn.modal === 'undefined' || typeof $.fn.alert === 'undefined') {
+                console.error('Bootstrap JS is not loaded properly');
+                return;
+            }
+
+            // Add new membership type on button click
+            $("#addMembershipBtn").click(function () {
+                $("#addMembershipModal").modal("show");
+            });
+
+            // Save new membership type
+            $("#saveMembershipBtn").click(function () {
+                var membershipType = $("#newMembershipType").val().trim();
+                var $feedback = $("#membershipFeedback");
+
+                if (!membershipType) {
+                    $feedback.text("Membership type is required").show();
+                    $("#newMembershipType").addClass("is-invalid");
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("AddMembershipType", "Member")',
+                    type: 'POST',
+                    data: { membershipType: membershipType },
+                    success: function (response) {
+                        if (response.success) {
+                            // Add new option to the membership dropdown
+                            $("select[name='selectedMembershipOptions']")
+                                .append(new Option(response.text, response.id, true, true))
+                                .trigger("change"); // Trigger change for listeners
+
+                            // Reset and hide modal
+                            $("#addMembershipModal").modal("hide");
+                            $("#newMembershipType").val("").removeClass("is-invalid");
+                            $feedback.hide();
+
+                            // Show success message
+                            showAlert("success", response.message);
+                        } else {
+                            $feedback.text(response.message || "Failed to add membership type").show();
+                            $("#newMembershipType").addClass("is-invalid");
+                        }
+                    },
+                    error: function (xhr) {
+                        $feedback.text("Error: " + (xhr.responseJSON?.message || xhr.statusText || "Unknown error")).show();
+                        $("#newMembershipType").addClass("is-invalid");
+                    }
+                });
+            });
+
+            // Clear validation on membership input
+            $("#newMembershipType").on("input", function () {
+                $(this).removeClass("is-invalid");
+                $("#membershipFeedback").hide();
+            });
+
+            // Add new contact on button click
+            $("#addContactBtn").click(function () {
+                $("#addContactModal").modal("show");
+            });
+
+            // Save new contact
+            $("#saveContactBtn").click(function (event) {
+                event.preventDefault();
+                var $form = $("#createContactForm");
+                var $feedback = $("#contactFeedback");
+
+                if (!$form.valid()) {
+                    $feedback.text("Please fill in all required fields").show();
+                    return;
+                }
+
+                $.ajax({
+                    url: '@Url.Action("CreateContact", "Member")',
+                    type: 'POST',
+                    data: $form.serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            // Add new option to the contact dropdown
+                            $("#selectedOptions")
+                                .append(new Option(response.text, response.id, true, true))
+                                .trigger("change"); // Trigger change for listeners
+
+                            // Reset and hide modal
+                            $("#addContactModal").modal("hide");
+                            $form[0].reset();
+                            $feedback.hide();
+
+                            // Show success message
+                            showAlert("success", response.message);
+                        } else {
+                            var errorMessage = response.message || "Failed to create contact";
+                            if (response.errors && response.errors.length > 0) {
+                                errorMessage += ": " + response.errors.join(", ");
+                            }
+                            $feedback.text(errorMessage).show();
+                        }
+                    },
+                    error: function (xhr) {
+                        $feedback.text("Error: " + (xhr.responseJSON?.message || xhr.statusText || "Unknown error")).show();
+                    }
+                });
+            });
+
+            // Clear validation on contact form inputs
+            $("#createContactForm input, #createContactForm select").on("input change", function () {
+                $("#contactFeedback").hide();
+            });
+
+            // Helper function to show alerts
+            function showAlert(type, message) {
+                $("#alert-container").remove();
+                var alertClass = type === "success" ? "alert-success" : "alert-danger";
+                var alertHtml = `<div id="alert-container" class="alert ${alertClass} alert-dismissible fade show position-fixed start-50 translate-middle-x mt-3" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>`;
+                $("body").append(alertHtml);
+
+                // Auto-hide after 5 seconds
+                setTimeout(() => $("#alert-container").alert("close"), 5000);
+            }
+        });
+    </script>
+}
+
+
+@* @section Scripts {
 	@{
 		await Html.RenderPartialAsync("_ValidationScriptsPartial");
 	}
@@ -334,3 +478,4 @@
 		});
 	</script>
 }
+ *@

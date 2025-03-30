@@ -148,11 +148,11 @@
                             <button type="button" id="btnLeft" class="btn btn-success btn-sm ms-2">
                                 <strong>+</strong>
                             </button>
-                          @*   <button class="btn btn-sm btn-outline-secondary" id="nowAddContact"
+                            <button class="btn btn-sm btn-outline-secondary" id="nowAddContact"
                                     data-bs-toggle="modal" data-bs-target="#addContactModal"
                                     type="button">
                                 <strong>Add Contact</strong>
-                            </button> *@
+                            </button> 
                             @Html.ListBox("availOptions", (MultiSelectList)ViewBag.availOpts, new { @size = 10, @class = "form-control" })
                         </div>
                     </div>
@@ -254,152 +254,178 @@
     </div>
 </div>
 
-    @section Scripts {
+ @section Scripts {
     @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
     <script src="~/js/multiselect.js"></script>
 
     <script>
-    $(document).ready(function () {
-        // Auto-hide success alert after 5 seconds
-        setTimeout(function () {
-            $("#alert-container").alert('close');
-        }, 5000);
-
-        // Show Membership Modal
-        $("#addMembershipBtn").click(function () {
-            $("#addMembershipModal").modal("show");
-        });
-
-        // Save new membership type
-        $("#saveMembershipBtn").click(function () {
-            console.log("Save button clicked!"); // Debugging log
-            var membershipType = $("#newMembershipType").val().trim();
-
-            if (!membershipType) {
-                $("#membershipFeedback").text("Membership type is required").show();
-                $("#newMembershipType").addClass("is-invalid");
+        $(document).ready(function () {
+            // Check Bootstrap dependencies
+            if (typeof $.fn.modal === 'undefined' || typeof $.fn.alert === 'undefined') {
+                console.error('Bootstrap JS is not loaded properly');
                 return;
             }
 
-            $.ajax({
-                url: '@Url.Action("AddMembershipType", "Member")',
-                type: 'POST',
-                data: { membershipType: membershipType },
-                success: function (response) {
-                    console.log("AJAX success:", response); // Debugging log
+            // Membership Modal Handling
+            $("#addMembershipBtn").click(function () {
+                $("#addMembershipModal").modal("show");
+            });
 
-                    if (response.success) {
-                        $("select[name='selectedMembershipOptions']").append(
-                            new Option(response.text, response.id, true, true)
-                        );
+            // Save new membership type
+            $("#saveMembershipBtn").click(function () {
+                var membershipType = $("#newMembershipType").val().trim();
+                var $feedback = $("#membershipFeedback");
 
-                        $("#addMembershipModal").modal("hide");
-                        $("#newMembershipType").val("").removeClass("is-invalid");
-                        $("#membershipFeedback").hide();
+                if (!membershipType) {
+                    $feedback.text("Membership type is required").show();
+                    $("#newMembershipType").addClass("is-invalid");
+                    return;
+                }
 
-                        // Show success message in the page instead of alert
-                        var successHtml = '<div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">' +
-                            response.message +
-                            '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>' +
-                            '</div>';
-                        
-                        // Remove any existing alert first
-                        $("#alert-container").remove();
-                        // Add the new alert
-                        $("body").append(successHtml);
-                        
-                        // Auto hide after 5 seconds
-                        setTimeout(function () {
-                            $("#alert-container").alert('close');
-                        }, 5000);
-                    } else {
-                        $("#membershipFeedback").text(response.message).show();
+                $.ajax({
+                    url: '@Url.Action("AddMembershipType", "Member")',
+                    type: 'POST',
+                    data: { membershipType: membershipType },
+                    success: function (response) {
+                        if (response.success) {
+                            // Add new option to membership select
+                            $("select[name='selectedMembershipOptions']").append(
+                                new Option(response.text, response.id, true, true)
+                            ).trigger("change"); // Trigger change for listeners
+
+                            // Reset and hide modal
+                            $("#addMembershipModal").modal("hide");
+                            $("#newMembershipType").val("").removeClass("is-invalid");
+                            $feedback.hide();
+
+                            // Show success alert
+                            showSuccessAlert(response.message);
+                        } else {
+                            $feedback.text(response.message || "Failed to add membership type").show();
+                            $("#newMembershipType").addClass("is-invalid");
+                        }
+                    },
+                    error: function (xhr) {
+                        $feedback.text("Error: " + (xhr.responseJSON?.message || xhr.statusText || "Unknown error")).show();
                         $("#newMembershipType").addClass("is-invalid");
                     }
-                },
-                error: function (xhr) {
-                    console.log("AJAX error:", xhr); // Debugging log
-                    $("#membershipFeedback").text("An error occurred while saving the membership type").show();
-                    $("#newMembershipType").addClass("is-invalid");
-                }
+                });
             });
-        });
 
-        $("#newMembershipType").on("input", function () {
-            $(this).removeClass("is-invalid");
-            $("#membershipFeedback").hide();
-        });
+            // Clear validation on membership input
+            $("#newMembershipType").on("input", function () {
+                $(this).removeClass("is-invalid");
+                $("#membershipFeedback").hide();
+            });
 
-        // Submit Contact Form
-        $("#submitContactCreate").click(function (event) {
-            event.preventDefault();
-            ClearErrors();
-            var form = $('#createContactForm');
+            // Submit Contact Form (aligned with _ContactCreate.cshtml)
+            $("#saveContactBtn").click(function (event) {
+                event.preventDefault();
+                ClearErrors();
+                var $form = $("#createContactForm");
 
-            if (form.valid()) {
+                if (!$form.valid()) {
+                    showErrorAlert("Please correct the errors in the form.");
+                    return;
+                }
+
                 $.ajax({
                     type: "POST",
-                    url: form.attr('action'),
-                    data: form.serialize(),
+                    url: '@Url.Action("CreateContact", "Member")',
+                    data: $form.serialize(),
                     success: function (response) {
-                        $('#addContactModal').modal('hide');
-                        $("#createContactForm")[0].reset();
-                        var newOption = new Option(response.text, response.id, true, true);
-                        $("#selectedOptions").append(newOption);
-                        refreshAvailableOptions();
+                        if (response.success) {
+                            $form[0].reset();
+                            // Update parent form's contact list if applicable
+                            if ($("#selectedOptions").length) {
+                                $("#selectedOptions").append(
+                                    new Option(response.text, response.id, true, true)
+                                ).trigger("change");
+                                refreshAvailableOptions();
+                            }
+
+                            // Handle modal or redirect
+                            if ($("#addContactModal").length) {
+                                $("#addContactModal").modal("hide");
+                            } else {
+                                showSuccessAlert(response.message);
+                                setTimeout(function () {
+                                    window.location.href = '@Url.Action("Index", "Member")';
+                                }, 2000);
+                            }
+                        } else {
+                            var errorMessage = response.message || "Failed to create contact";
+                            if (response.errors && response.errors.length > 0) {
+                                errorMessage += ": " + response.errors.join(", ");
+                            }
+                            showErrorAlert(errorMessage);
+                        }
                     },
                     error: function (xhr) {
                         handleAjaxError(xhr);
                     }
                 });
+            });
+
+            // Reset form on modal close
+            $("#addContactModal").on("hidden.bs.modal", function () {
+                $("#createContactForm")[0].reset();
+                ClearErrors();
+                $("#contactFeedback").addClass("d-none");
+            });
+
+            // Helper Functions
+            function showSuccessAlert(message) {
+                $("#alert-container").remove();
+                var alertHtml = `<div id="alert-container" class="alert alert-success alert-dismissible fade show position-fixed start-50 translate-middle-x mt-3" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>`;
+                $("body").append(alertHtml);
+                setTimeout(() => $("#alert-container").alert("close"), 5000);
+            }
+
+            function showErrorAlert(message) {
+                $("#alert-container").remove();
+                var alertHtml = `<div id="alert-container" class="alert alert-danger alert-dismissible fade show position-fixed start-50 translate-middle-x mt-3" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>`;
+                $("body").append(alertHtml);
+            }
+
+            function refreshAvailableOptions() {
+                var selectedValues = $("#selectedOptions option")
+                    .map(function () { return $(this).val(); })
+                    .get()
+                    .join("|");
+
+                var uri = "/Member/GetContacts?skip=" + encodeURIComponent(selectedValues);
+                refreshDDL("availOptions", uri, true, "No Data Available", false, null, false);
+            }
+
+            function ClearErrors() {
+                $("#ErrorList").empty();
+                $("#contactFeedback").addClass("d-none").removeClass("alert-success alert-danger");
+            }
+
+            function handleAjaxError(xhr) {
+                var errorMessages = [];
+                switch (xhr.status) {
+                    case 401:
+                        errorMessages.push("You must be logged in first.");
+                        break;
+                    case 403:
+                        errorMessages.push("You are not authorized for this action.");
+                        break;
+                    default:
+                        errorMessages = (xhr.responseJSON?.message || xhr.statusText || "Error: Unable to complete operation")
+                            .split("|")
+                            .filter(m => m);
+                }
+                showErrorAlert(errorMessages.join(", "));
             }
         });
-
-        // Handle modal close
-        $('#addContactModal').on('hidden.bs.modal', function () {
-            $("#createContactForm")[0].reset();
-            ClearErrors();
-            refreshAvailableOptions();
-        });
-
-        function refreshAvailableOptions() {
-            var selectedValues = $("#selectedOptions option").map(function () {
-                return $(this).val();
-            }).get().join("|");
-
-            var URI = "/Member/GetContacts?skip=" + selectedValues;
-            refreshDDL("availOptions", URI, true, "No Data Available", false, null, false);
-        }
-
-        function ClearErrors() {
-            $("#ErrorList").empty();
-        }
-
-        function handleAjaxError(xhr) {
-            var errorMessages = [];
-            switch (xhr.status) {
-                case 401:
-                    errorMessages.push("You must be logged in first.");
-                    break;
-                case 403:
-                    errorMessages.push("You are not authorized for this action.");
-                    break;
-                default:
-                    errorMessages = xhr.responseText.split("|").slice(0, -1);
-            }
-
-            if (!errorMessages.some((str) => str !== "")) {
-                errorMessages.push("Error: Unable to complete operation");
-            }
-
-            var ul = $("#ErrorList");
-            errorMessages.forEach(msg => ul.append("<li>" + msg + "</li>"));
-        }
-    });
-</script>
-
-
-    
-
-   
+    </script>
+}
 }

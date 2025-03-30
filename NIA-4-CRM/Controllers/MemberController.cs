@@ -179,6 +179,14 @@ namespace NIA_4_CRM.Controllers
             PopulateAssignedNAICSCODEData(member);
             PopulateAssignedMembershipData(member);
 
+            // Ensure dropdowns are populated if the partial is rendered separately
+            ViewBag.ContactEmailTypeID = new SelectList(_context.ContactEmailTypes, "ID", "ContactEmailTypeName");
+            ViewBag.Departments = new SelectList(_context.Contacts
+                .Where(c => !string.IsNullOrEmpty(c.ContactDepartment))
+                .Select(c => c.ContactDepartment)
+                .Distinct()
+                .OrderBy(d => d));
+
             return View(member);
         }
 
@@ -263,6 +271,15 @@ namespace NIA_4_CRM.Controllers
             PopulateAssignedContactData(member);
             PopulateAssignedNAICSCODEData(member);
             PopulateAssignedMembershipData(member);
+
+            // Populate for partial view
+            ViewBag.ContactEmailTypeID = new SelectList(_context.ContactEmailTypes, "ID", "ContactEmailTypeName");
+            ViewBag.Departments = new SelectList(_context.Contacts
+                .Where(c => !string.IsNullOrEmpty(c.ContactDepartment))
+                .Select(c => c.ContactDepartment)
+                .Distinct()
+                .OrderBy(d => d));
+
             return View(member);
         }
 
@@ -738,26 +755,105 @@ namespace NIA_4_CRM.Controllers
             }
         }
 
-        //added by sandip to create contacts on member create page
-        private SelectList ContactSelectList(string skip)
+        [HttpGet]
+        public IActionResult CreateContact(int? memberId = null)
         {
-            var contactsQuery = _context.Contacts.AsNoTracking();
+            ViewBag.ContactEmailTypeID = new SelectList(
+                _context.ContactEmailTypes.OrderBy(t => t.ContactEmailTypeName),
+                "ID",
+                "ContactEmailTypeName"
+            );
 
-            if (!string.IsNullOrEmpty(skip))
+            var departments = _context.Contacts
+                .Where(c => !string.IsNullOrEmpty(c.ContactDepartment))
+                .Select(c => c.ContactDepartment)
+                .Distinct()
+                .OrderBy(d => d)
+                .ToList();
+            ViewBag.Departments = new SelectList(departments); // Matches ViewData["Departments"]
+
+            if (memberId.HasValue && memberId != 0)
             {
-                string[] avoidStrings = skip.Split('|');
-                int[] skipKeys = Array.ConvertAll(avoidStrings, s => int.Parse(s));
-                contactsQuery = contactsQuery.Where(c => !skipKeys.Contains(c.ID));
+                ViewBag.MemberId = memberId.Value;
             }
 
-            return new SelectList(contactsQuery.OrderBy(c => c.FullFormalName), "ID", "FullFormalName");
+            return PartialView("_ContactCreate", new Contact());
         }
 
-        [HttpGet]
-        public JsonResult GetContacts(string skip)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateContact([Bind("ContactFirstName,ContactLastName,ContactPhone,ContactEmail,ContactDepartment,ContactEmailTypeID")] Contact contact, int? memberId = null)
         {
-            return Json(ContactSelectList(skip));
+            if (ModelState.IsValid)
+            {
+                _context.Add(contact);
+                await _context.SaveChangesAsync();
+
+                if (memberId.HasValue && memberId != 0)
+                {
+                    var member = await _context.Members.FindAsync(memberId.Value);
+                    if (member != null)
+                    {
+                        member.MemberContacts.Add(new MemberContact { MemberID = memberId.Value, ContactID = contact.ID });
+                        await _context.SaveChangesAsync();
+                    }
+                }
+
+                return Json(new { success = true, message = "Contact created successfully", id = contact.ID, text = $"{contact.ContactFirstName} {contact.ContactLastName}" });
+            }
+            return Json(new { success = false, message = "Invalid contact data" });
         }
+
+
+        [HttpPost]
+        public async Task<IActionResult> AddDepartment(string department)
+        {
+            if (string.IsNullOrEmpty(department))
+            {
+                return Json(new { success = false, message = "Department name is required." });
+            }
+
+            // Check if department already exists in any contact
+            bool exists = await _context.Contacts.AnyAsync(c => c.ContactDepartment == department);
+            if (exists)
+            {
+                return Json(new { success = false, message = "This department already exists." });
+            }
+
+            // No need to create a record since departments are stored as strings directly on Contact objects,
+            // but return success response with the department name
+            return Json(new
+            {
+                success = true,
+                message = "Department added successfully.",
+                text = department
+            });
+        }
+
+         //added to create a drop[ dwon list for email type in   in member
+        private int GetEmailTypeId(string? typeName)
+        {
+            if (string.IsNullOrWhiteSpace(typeName))
+            {
+                // Fallback: Use first available type
+                return _context.ContactEmailTypes.First().ID;
+            }
+
+            typeName = typeName.Trim();
+
+            var type = _context.ContactEmailTypes.FirstOrDefault(t => t.ContactEmailTypeName == typeName);
+            if (type != null)
+            {
+                return type.ID;
+            }
+
+            // Optional: Auto-create a new Email Type if not found
+            var newType = new ContactEmailType { ContactEmailTypeName = typeName };
+            _context.ContactEmailTypes.Add(newType);
+            _context.SaveChanges();
+            return newType.ID;
+        }
+
 
         [HttpPost]
         public async Task<IActionResult> AddMembershipType(string membershipType)
@@ -986,6 +1082,8 @@ namespace NIA_4_CRM.Controllers
 
             return newCode.ID;
         }
+
+       
 
         private bool MemberExists(int id)
         {
