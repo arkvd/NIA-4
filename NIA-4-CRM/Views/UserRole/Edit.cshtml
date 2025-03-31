@@ -4,14 +4,10 @@
     ViewBag.Title = "Edit Roles";
 }
 
-<ol class="breadcrumb my-3">
-    <li class="breadcrumb-item">
-        <a class="text-decoration-none" href="@Url.Action("Index", "Home")">Dashboard</a>
-    </li>
-    <li class="breadcrumb-item">
-        <a class="text-decoration-none" href="@Url.Action("Index", "UserRole")">User Roles</a>
-    </li>
-    <li class="breadcrumb-item active" aria-current="page">Edit</li>
+<ol>
+    <a href="@Url.Action("Index", "Home")">Dashboard</a> >
+    <a href="@Url.Action("Index", "UserRole")">User Role</a> > Edit
+
 </ol>
 
 <h3 class="my-4">Edit Role Assignments</h3>
