@@ -76,7 +76,7 @@
 			<div class="col-md-4">
 				<label class="form-label fw-semibold">Upload Excel File:</label>
 				<input type="file" class="form-control" name="theExcel" id="theExcel" />
-				<input type="submit" value="Upload Contacts" class="btn btn-success mt-2 px-4" />
+				<input type="submit" value="Upload Contacts" id="new" class="btn btn-success mt-2 px-4" />
 			</div>
 
 			<!-- Instructions -->
@@ -133,7 +133,7 @@
 					@Html.TextBox("SearchString", null, new { @class = "form-control" })
 				</div>
 				<div class="form-group col-md-4 align-self-end">
-					<input type="submit" name="actionButton" id="new" value="Filter" class="btn btn-outline-primary" />
+					<input type="submit" name="actionButton" id="new" value="Filter" class="btn" />
 					<a asp-action="Index" class="btn btn-outline-dark">Clear</a>
 				</div>
 			</div>
