@@ -52,7 +52,7 @@
 <div class="text-center mt-4">
     @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
     {
-        <a asp-action="Edit" asp-route-id="@Model?.ID" id="save" class="btn btn-primary px-4 py-2">
+        <a asp-action="Edit" asp-route-id="@Model?.ID" id="save" class="btn px-4 py-2">
             <i class="bi bi-pencil-square"></i> Edit Contact
         </a>
     }

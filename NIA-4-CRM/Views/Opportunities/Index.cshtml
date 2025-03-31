@@ -28,48 +28,76 @@
         }
     </div>
 
+    <!-- Buttons: Filter + Import + Export -->
+    <div class="d-flex justify-content-between flex-wrap mb-4">
+        <!-- Left side: Filter + Import -->
+        <div class="d-flex gap-2">
+            <button class="btn @ViewData["Filtering"]" type="button" data-bs-toggle="collapse" id="filterToggle" data-bs-target="#collapseFilter" aria-expanded="false" aria-controls="collapseFilter">
+                Filter/Search @ViewData["numberFilters"]
+            </button>
 
-    <div class="container">
-        <div class="row justify-content-center">
-            <div class="col-12 p-4 rounded-3">
-                @if (User.IsInRole("Admin") || User.IsInRole("Manager")){
-                    <button class="btn btn-outline-primary btn-w-100 text-start" style="width: 120px;" data-bs-toggle="collapse" data-bs-target="#importOpportunities" aria-expanded="false" aria-controls="importOpportunities">
-                        Import Excel
+            @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+            {
+                <button class="btn  btn-sm d-flex align-items-center px-2 py-1" data-bs-toggle="collapse" data-bs-target="#importOpportunities" id="new" aria-expanded="false" aria-controls="importOpportunities">
+                    <i ></i><span style="font-size: 0.85rem;">Import</span>
+                </button>
+            }
+        </div>
+
+        <!-- Right side: Export Dropdown -->
+        <div class="btn-group">
+            @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+            {
+                <button type="button" class="btn btn-outline-dark btn-sm dropdown-toggle d-flex align-items-center px-2 py-1" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-download me-1"></i> Export
+                </button>
+            }
+            <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                <li>
+                    <button class="dropdown-item d-flex align-items-center" onclick="showColumnSelector('excel')">
+                        <i class="bi bi-file-earmark-excel text-success fs-5 me-2"></i>
+                        <span style="font-size: 0.85rem;">Excel</span>
                     </button>
-                }
-                <div class="collapse mt-3" id="importOpportunities">
-                    <div class="text-danger">@Html.Raw(TempData["Feedback"])</div>
-                    <form asp-action="InsertFromExcel" asp-controller="Opportunities" method="post" enctype="multipart/form-data">
-                        <div class="row">
-                            <!-- File Upload -->
-                            <div class="col-md-4">
-                                <div class="mb-3">
-                                    <label class="form-label fw-semibold">Upload Excel File:</label>
-                                    <input type="file" class="form-control" name="theExcel" />
-                                </div>
-                                <input type="submit" value="Upload Opportunities" class="btn btn-success px-4" />
-                            </div>
-
-                            <!-- Instructions -->
-                            <div class="col-md-8">
-                                <div class="border rounded p-3" style="background-color: #f9f9f9;">
-                                    <p class="fw-semibold mb-2" style="color: black;">Required Excel Format:</p>
-                                    <ul class="mb-0" style="color: black;">
-                                        <li><strong>Columns:</strong> Opportunity Name, Email, Phone, Note, Status</li>
-                                        <li><strong>Row 2</strong> must contain headers</li>
-                                        <li><strong>Data starts</strong> from row 3</li>
-                                        <li>Status must match an existing or new value in the database</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
+                </li>
+                <li>
+                    <button class="dropdown-item d-flex align-items-center" onclick="showColumnSelector('pdf')">
+                        <i class="bi bi-file-earmark-pdf text-danger fs-5 me-2"></i>
+                        <span style="font-size: 0.85rem;">PDF</span>
+                    </button>
+                </li>
+            </ul>
         </div>
     </div>
 
+    <!-- Collapsible Import Section -->
+    <div class="collapse mt-3" id="importOpportunities">
+        <div class="text-danger">@Html.Raw(TempData["Feedback"])</div>
+        <form asp-action="InsertFromExcel" asp-controller="Opportunities" method="post" enctype="multipart/form-data">
+            <div class="row">
+                <!-- File Upload -->
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Upload Excel File:</label>
+                        <input type="file" class="form-control" name="theExcel" />
+                    </div>
+                    <input type="submit" value="Upload Opportunities" class="btn btn-success px-4" />
+                </div>
 
+                <!-- Instructions -->
+                <div class="col-md-8">
+                    <div class="border rounded p-3" style="background-color: #f9f9f9;">
+                        <p class="fw-semibold mb-2" style="color: black;">Required Excel Format:</p>
+                        <ul class="mb-0" style="color: black;">
+                            <li><strong>Columns:</strong> Opportunity Name, Email, Phone, Note, Status</li>
+                            <li><strong>Row 2</strong> must contain headers</li>
+                            <li><strong>Data starts</strong> from row 3</li>
+                            <li>Status must match an existing or new value in the database</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
 
     <!-- Success Message -->
     @if (TempData["SuccessMessage"] != null)
@@ -82,22 +110,17 @@
 
 
 
+
     <!-- Filter Section -->
     <div class="d-flex flex-wrap justify-content-between mb-4">
         <div class="mb-2 mb-sm-0">
-            <button class="btn @ViewData["Filtering"]" type="button" data-bs-toggle="collapse" id="filterToggle"
-                    data-bs-target="#collapseFilter" aria-expanded="false" aria-controls="collapseFilter">
-                Filter/Search @ViewData["numberFilters"]
-            </button>
+        
         </div>
 
         @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
         {
             <div class="btn-group">
-                <button type="button" class="btn btn-outline-dark btn-sm dropdown-toggle d-flex align-items-center px-2 py-1"
-                        data-bs-toggle="dropdown" aria-expanded="false">
-                    <i class="bi bi-download me-1"></i> Export
-                </button>
+               
                 <ul class="dropdown-menu dropdown-menu-end shadow-sm">
                     <li>
                         <button class="dropdown-item d-flex align-items-center" onclick="showColumnSelector('excel')">

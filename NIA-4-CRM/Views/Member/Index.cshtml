@@ -19,25 +19,63 @@
 	}
 }
 
-<div class="container">
-	<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
-		<h1 class="mb-3 mb-md-0">NIA Members</h1>
-		@if (User.IsInRole("Admin") || User.IsInRole("Manager"))
-		{
-			<a asp-action="Create" id="new" class="btn btn-danger btn-sm d-flex align-items-center px-2 py-1">
-				<i class="bi bi-plus fs-5"></i><span class="ms-1" style="font-size: 0.85rem;">Add New Member</span>
-			</a>
-		}
-	</div>
 
 
-	<div>
-		@if (User.IsInRole("Admin") || User.IsInRole("Manager"))
-		{
-			<button class="btn btn-outline-primary btn-w-100 text-start" style="width: 120px;" data-bs-toggle="collapse" data-bs-target="#importSection" aria-expanded="false" >
-				Import Excel
-			</button>
-		}
+
+	<div class="container">
+		<div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+			<h1 class="mb-3 mb-md-0">NIA Members</h1>
+			@if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+			{
+				<a asp-action="Create" id="new" class="btn btn-danger btn-sm d-flex align-items-center px-2 py-1">
+					<i class="bi bi-plus fs-5"></i><span class="ms-1" style="font-size: 0.85rem;">Add New Member</span>
+				</a>
+			}
+		</div>
+
+		<!-- Filter + Import + Export buttons -->
+		<div class="d-flex justify-content-between flex-wrap mb-4">
+			<!-- Left side -->
+			<div class="d-flex gap-2">
+				<button class="btn @ViewData["Filtering"]" type="button" data-bs-toggle="collapse" id="filterToggle" data-bs-target="#collapseFilter" aria-expanded="false" aria-controls="collapseFilter">
+					Filter/Search @ViewData["numberFilters"]
+				</button>
+
+				@if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+				{
+					<button class="btn btn-sm d-flex align-items-center px-2 py-1" data-bs-toggle="collapse" id="new" data-bs-target="#importSection" aria-expanded="false">
+						<i ></i><span style="font-size: 0.85rem;">Import</span>
+					</button>
+				}
+			</div>
+
+			<!-- Right side: Export Dropdown -->
+			<div class="btn-group">
+				@if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+				{
+					<button type="button" class="btn btn-outline-dark btn-sm dropdown-toggle d-flex align-items-center px-2 py-1" data-bs-toggle="dropdown" aria-expanded="false">
+						<i class="bi bi-download me-1"></i> Export
+					</button>
+				}
+				<ul class="dropdown-menu dropdown-menu-end shadow-sm">
+					<li>
+						<button class="dropdown-item d-flex align-items-center" onclick="showColumnSelector('excel')" type="button">
+							<i class="bi bi-file-earmark-excel me-2 text-success fs-5"></i> Excel
+						</button>
+					</li>
+					<li>
+						@if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+						{
+							<button class="dropdown-item d-flex align-items-center" onclick="showColumnSelector('pdf')" type="button">
+								<i class="bi bi-file-earmark-pdf me-2 text-danger fs-5"></i> PDF
+							</button>
+						}
+					</li>
+				</ul>
+			</div>
+		</div>
+
+		<!-- Collapsible Import Section -->
 		<div class="collapse mt-3" id="importSection">
 			<div class="card-body">
 				<div class="text-danger">@Html.Raw(TempData["Feedback"])</div>
@@ -54,24 +92,22 @@
 								<b>Name, JoinDate, Size, City, PostalCode, MembershipType</b><br />
 								- Data should start from <b>row 3</b><br />
 								- <b>Row 2 must contain headers</b><br />
-								- A fake NAICS code of <code>999999</code> will be added if none is provided
+								- Default for NAICS CODE is null
 							</p>
 						</div>
 					</div>
 				</form>
 			</div>
 		</div>
-	</div>
 
-	<br />
-	<!-- Success Message -->
-	@if (TempData["SuccessMessage"] != null)
-	{
-		<div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
-			@TempData["SuccessMessage"]
-			<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-		</div>
-	}
+		<!-- Success Message -->
+		@if (TempData["SuccessMessage"] != null)
+		{
+			<div id="alert-container" class="alert alert-success alert-dismissible fade show position-absolute start-50 translate-middle-x mt-2" role="alert" style="z-index: 1050; width: 50%; top: 75px;">
+				@TempData["SuccessMessage"]
+				<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+			</div>
+		}
 
 
 	<!-- Filter Section -->
@@ -80,18 +116,12 @@
 		<input type="hidden" name="sortField" value="@ViewData["sortField"]" />
 		<div class="form-horizontal">
 			<div class="d-flex justify-content-between flex-wrap mb-4">
-				<div class="mb-2 mb-sm-0">
-					<button class="btn @ViewData["Filtering"]" type="button" data-bs-toggle="collapse" id="filterToggle" data-bs-target="#collapseFilter" aria-expanded="false" aria-controls="collapseFilter">
-						Filter/Search @ViewData["numberFilters"]
-					</button>
-				</div>
+
 
 				@if (User.IsInRole("Admin") || User.IsInRole("Manager"))
 				{
 					<div class="btn-group">
-						<button type="button" class="btn btn-outline-dark btn-sm dropdown-toggle d-flex align-items-center px-2 py-1" data-bs-toggle="dropdown" aria-expanded="false">
-							<i class="bi bi-download me-1"></i> Export
-						</button>
+					
 						<ul class="dropdown-menu dropdown-menu-end shadow-sm">
 							<li>
 								<button class="dropdown-item d-flex align-items-center" onclick="showColumnSelector('excel')" type="button">
