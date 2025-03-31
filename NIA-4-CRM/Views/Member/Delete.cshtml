@@ -98,15 +98,15 @@
         <div class="col-md-12">
             <form asp-action="Delete" method="post">
                 <input type="hidden" asp-for="ID" />
-
+                <p class="required">* indicates required fields</p>
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">Cancellation Reason</label>
+                    <label class="form-label fw-semibold">Cancellation Reason <span class="required">*</span></label>
                     <textarea name="CancellationReason" class="form-control" rows="3" placeholder="Enter reason for cancellation" required></textarea>
                     <span class="text-danger" id="cancellationReasonValidation"></span>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label fw-semibold">Cancellation Date</label>
+                    <label class="form-label fw-semibold">Cancellation Date <span class="required">*</span><</label>
                     <input type="date" name="CancellationDate" class="form-control form-control-sm w-50" value="@DateTime.Now.ToString("yyyy-MM-dd")" readonly />
                 </div>
 
