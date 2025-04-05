@@ -14,7 +14,7 @@ namespace NIA_4_CRM.Models
         {
             get
             {
-                return ContactLastName + " " + ContactFirstName;
+                return ContactFirstName + " " + ContactLastName;
             }
         }
 
