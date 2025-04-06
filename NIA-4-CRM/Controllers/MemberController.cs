@@ -374,7 +374,7 @@ namespace NIA_4_CRM.Controllers
             {
                 return NotFound();
             }
-           
+
 
             return View(member);
         }
@@ -591,13 +591,16 @@ namespace NIA_4_CRM.Controllers
 
         //Download the members list 
 
-        [HttpGet]
         [Authorize(Roles = "Admin,Manager")]
         public IActionResult Download(string? SearchString, string? MemberCity, string? MembershipType, string? selectedColumns)
         {
             var members = _context.Members
                 .Include(m => m.MemberMemberships)
                 .ThenInclude(mm => mm.Membership)
+                .Include(m => m.MemberContacts)
+                .ThenInclude(mc => mc.Contact)
+                .Include(m => m.MemberNAICSCodes)
+                .ThenInclude(mnc => mnc.NAICSCode)
                 .AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(SearchString))
@@ -615,10 +618,16 @@ namespace NIA_4_CRM.Controllers
                 { "Member Name", m => m.MemberName },
                 { "Join Date", m => m.MemberJoinDate.ToString("yyyy-MM-dd") },
                 { "Size", m => m.MemberSize },
+                { "Website", m => m.MemberWebsite },
+                { "Street", m => m.MemberStreet },
                 { "City", m => m.MemberCity },
                 { "Province", m => m.Province },
                 { "Postal Code", m => m.MemberPostalCode },
-                { "Membership Type", m => string.Join(", ", m.MemberMemberships.Select(mm => mm.Membership.MembershipType)) }
+                { "Notes", m => m.MemberNote },
+                { "Contacts", m => string.Join(", ", m.MemberContacts.Select(mc => mc.Contact.FullFormalName)) },
+                { "NAICS Codes", m => string.Join(", ", m.MemberNAICSCodes.Select(mnc => mnc.NAICSCode.FullNAICSCode)) },
+                { "Membership Type", m => string.Join(", ", m.MemberMemberships.Select(mm => mm.Membership.MembershipType)) },
+                { "Archived", m => m.IsArchived ? "Yes" : "No" }
             };
 
             // Log the selected columns and available properties for debugging
@@ -638,14 +647,14 @@ namespace NIA_4_CRM.Controllers
                 // Make sure columns exist in our available properties
                 var validColumns = columnsToInclude.Where(c => availableProperties.ContainsKey(c)).ToList();
                 var invalidColumns = columnsToInclude.Where(c => !availableProperties.ContainsKey(c)).ToList();
-                
+
                 if (invalidColumns.Any())
                 {
                     System.Diagnostics.Debug.WriteLine($"WARNING: Invalid columns specified: {string.Join(", ", invalidColumns)}");
                 }
-                
+
                 columnsToInclude = validColumns;
-                
+
                 // If somehow no valid columns were selected, use all
                 if (columnsToInclude.Count == 0)
                 {
@@ -657,7 +666,8 @@ namespace NIA_4_CRM.Controllers
             System.Diagnostics.Debug.WriteLine($"Columns to include: {string.Join(", ", columnsToInclude)}");
 
             // Create a projection based on selected columns
-            var filtered = members.ToList().Select(m => {
+            var filtered = members.ToList().Select(m =>
+            {
                 var memberDto = new Dictionary<string, object>();
                 foreach (var column in columnsToInclude)
                 {
@@ -697,13 +707,13 @@ namespace NIA_4_CRM.Controllers
                     for (int i = 0; i < columnsToInclude.Count; i++)
                     {
                         ws.Cells[row, i + 1].Value = member[columnsToInclude[i]]?.ToString();
-                        
+
                         // Apply date formatting if this is the Join Date column
                         if (columnsToInclude[i] == "Join Date")
                         {
                             ws.Cells[row, i + 1].Style.Numberformat.Format = "yyyy-mm-dd";
                         }
-                        
+
                         // Apply number formatting if this is the Size column
                         if (columnsToInclude[i] == "Size")
                         {
@@ -849,7 +859,7 @@ namespace NIA_4_CRM.Controllers
             });
         }
 
-         //added to create a drop[ dwon list for email type in   in member
+        //added to create a drop[ dwon list for email type in   in member
         private int GetEmailTypeId(string? typeName)
         {
             if (string.IsNullOrWhiteSpace(typeName))
