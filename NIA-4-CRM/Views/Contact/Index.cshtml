@@ -299,6 +299,15 @@
 				}
 			});
 			
+			// Get additional columns that aren't in the table
+			var additionalColumns = [];
+			selectedColumns.forEach(function(colName) {
+				if (!Object.keys(columnMap).includes(colName)) {
+					additionalColumns.push(colName);
+					console.log(`Additional column for PDF: ${colName}`);
+				}
+			});
+			
 			// Determine which columns to hide based on selection
 			var columnsToHide = [];
 			Object.keys(columnMap).forEach(function(colName) {
@@ -354,6 +363,19 @@
 
 			// Write the modified table content
 			printWindow.document.write(printContent.innerHTML);
+			
+			// Add note about additional columns if any
+			if (additionalColumns.length > 0) {
+				printWindow.document.write('<div style="margin-top: 20px; padding: 10px; background-color: #f8f9fa; border-radius: 5px;">');
+				printWindow.document.write('<p style="font-weight: bold; margin-bottom: 5px;">Note: The following additional columns were selected but cannot be displayed in the PDF:</p>');
+				printWindow.document.write('<ul>');
+				additionalColumns.forEach(function(col) {
+					printWindow.document.write('<li>' + col + '</li>');
+				});
+				printWindow.document.write('</ul>');
+				printWindow.document.write('<p>Please use Excel export to include these fields.</p>');
+				printWindow.document.write('</div>');
+			}
 
 			// Add a footer
 			printWindow.document.write('<div class="footer">');
@@ -400,6 +422,46 @@
 				columnList.appendChild(item);
 			}
 
+			// Get the container for additional fields
+			var additionalFieldsContainer = document.getElementById('additionalFieldsContainer');
+			additionalFieldsContainer.innerHTML = '';
+			
+			// Only add additional fields if exporting to Excel
+			if (exportType === 'excel') {
+				// Create the additional fields section
+				var additionalFieldsSection = document.createElement('div');
+				additionalFieldsSection.id = 'additionalFieldsSection';
+				additionalFieldsSection.className = 'd-flex flex-column';
+				
+				// Add header
+				var sectionHeader = document.createElement('strong');
+				sectionHeader.className = 'mt-3 mb-2';
+				sectionHeader.textContent = 'Additional Fields (from Details view):';
+				additionalFieldsSection.appendChild(sectionHeader);
+				
+				// Add the fields
+				var additionalFields = [
+					{ id: 'col_fullname', value: 'Full Name', label: 'Full Name' },
+					{ id: 'col_phoneformatted', value: 'Phone Formatted', label: 'Phone Formatted' },
+					{ id: 'col_archived', value: 'Archived', label: 'Archived' }
+				];
+				
+				additionalFields.forEach(function(field) {
+					var fieldDiv = document.createElement('div');
+					fieldDiv.className = 'form-check mb-2';
+					fieldDiv.innerHTML = `
+						<input class="form-check-input" type="checkbox" value="${field.value}" id="${field.id}" checked>
+						<label class="form-check-label" for="${field.id}">
+							${field.label}
+						</label>
+					`;
+					additionalFieldsSection.appendChild(fieldDiv);
+				});
+				
+				// Add the section to the container
+				additionalFieldsContainer.appendChild(additionalFieldsSection);
+			}
+
 			// Set the action for the confirm button
 			document.getElementById('confirmColumnSelection').onclick = function() {
 				if (exportType === 'excel') {
@@ -431,8 +493,18 @@
 		}
 
 		function getSelectedColumns() {
-			var checkboxes = document.querySelectorAll('#columnList input[type="checkbox"]:checked');
-			return Array.from(checkboxes).map(cb => cb.value);
+			// Get checked columns from the table headers
+			var tableCheckboxes = document.querySelectorAll('#columnList input[type="checkbox"]:checked');
+			var selectedColumns = Array.from(tableCheckboxes).map(cb => cb.value);
+			
+			// Only include additional fields if they are present (when exporting to Excel)
+			var additionalFieldsSection = document.getElementById('additionalFieldsSection');
+			if (additionalFieldsSection) {
+				var additionalCheckboxes = document.querySelectorAll('#additionalFieldsSection input[type="checkbox"]:checked');
+				selectedColumns = selectedColumns.concat(Array.from(additionalCheckboxes).map(cb => cb.value));
+			}
+			
+			return selectedColumns;
 		}
 
 		function exportToExcel() {
@@ -476,6 +548,9 @@
 				<div id="columnList" class="mt-3">
 					<!-- Column checkboxes will be added here dynamically -->
 				</div>
+				<div id="additionalFieldsContainer" class="d-flex flex-column">
+					<!-- Additional fields section will be dynamically added here -->
+				</div>
 				<div class="d-flex justify-content-between mt-3">
 					<button type="button" class="btn btn-sm btn-outline-secondary" onclick="selectAllColumns(true)">Select All</button>
 					<button type="button" class="btn btn-sm btn-outline-secondary" onclick="selectAllColumns(false)">Deselect All</button>
@@ -491,9 +566,19 @@
 
 <script>
 	function selectAllColumns(select) {
-		var checkboxes = document.querySelectorAll('#columnList input[type="checkbox"]');
-		checkboxes.forEach(function(checkbox) {
+		// Select/deselect checkboxes in the main column list
+		var tableCheckboxes = document.querySelectorAll('#columnList input[type="checkbox"]');
+		tableCheckboxes.forEach(function(checkbox) {
 			checkbox.checked = select;
 		});
+		
+		// Only select/deselect additional fields if they are present
+		var additionalFieldsSection = document.getElementById('additionalFieldsSection');
+		if (additionalFieldsSection) {
+			var additionalCheckboxes = document.querySelectorAll('#additionalFieldsSection input[type="checkbox"]');
+			additionalCheckboxes.forEach(function(checkbox) {
+				checkbox.checked = select;
+			});
+		}
 	}
 </script>

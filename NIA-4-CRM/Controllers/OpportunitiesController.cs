@@ -397,7 +397,6 @@ namespace NIA_4_CRM.Controllers
 
 
         // Download opportunites 
-        [HttpGet]
         [Authorize(Roles = "Admin,Manager")]
         public IActionResult Download(string? SearchString, int? OpportunityStatusID, string? selectedColumns)
         {
@@ -423,9 +422,11 @@ namespace NIA_4_CRM.Controllers
             {
                 { "Name", o => o.OpportunityName },
                 { "Email Address", o => o.OpportunityEmail ?? "N/A" },
-                { "Phone Number", o => o.PhoneFormat },
+                { "Phone Number", o => o.OpportunityPhone ?? "N/A" },
+                { "Phone Formatted", o => o.PhoneFormat },
                 { "Status", o => o.OpportunityStatus?.Status ?? "Unknown" },
-                { "Notes", o => o.OpportunityNote ?? "None" }
+                { "Notes", o => o.OpportunityNote ?? "None" },
+                { "Archived", o => o.IsArchived ? "Yes" : "No" }
             };
 
             // Log the selected columns and available properties for debugging

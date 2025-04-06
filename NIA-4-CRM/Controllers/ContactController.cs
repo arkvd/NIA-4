@@ -468,11 +468,14 @@ namespace NIA_4_CRM.Controllers
             {
                 { "First Name", c => c.ContactFirstName },
                 { "Last Name", c => c.ContactLastName },
+                { "Full Name", c => c.FullFormalName },
                 { "Email Address", c => c.ContactEmail },
                 { "Phone Number", c => c.ContactPhone },
+                { "Phone Formatted", c => c.PhoneFormatted },
                 { "Department", c => c.ContactDepartment },
                 { "Email Type", c => c.ContactEmailType != null ? c.ContactEmailType.ContactEmailTypeName : "N/A" },
-                { "Member", c => c.MemberContacts.Any() ? string.Join(", ", c.MemberContacts.Select(m => m.Member.MemberName)) : "None" }
+                { "Member", c => c.MemberContacts.Any() ? string.Join(", ", c.MemberContacts.Select(m => m.Member.MemberName)) : "None" },
+                { "Archived", c => c.IsArchived ? "Yes" : "No" }
             };
 
             // Log the selected columns and available properties for debugging
