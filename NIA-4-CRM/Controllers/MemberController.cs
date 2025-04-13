@@ -1128,6 +1128,36 @@ namespace NIA_4_CRM.Controllers
         }
 
 
+        //Added by Sandip to get member by city to generate a pie chart
+        [HttpGet]
+        public IActionResult GetMembersByCity()
+        {
+            var membersByCity = _context.Members
+                .GroupBy(m => m.MemberCity)
+                .Select(g => new { City = g.Key, Count = g.Count() })
+                .ToList();
+            return Json(membersByCity);
+        }
+
+        //Added by sandip to get membership type to create bar graph for member by membership type
+        [HttpGet]
+        public IActionResult GetMembersByMembershipType()
+        {
+            var membersByMembership = _context.MemberMemberships
+                .Join(_context.Members,
+                      mm => mm.MemberID,
+                      m => m.ID,
+                      (mm, m) => new { mm.MembershipID, m.IsArchived })
+                .Where(x => !x.IsArchived)
+                .Join(_context.Memberships,
+                      mm => mm.MembershipID,
+                      m => m.ID,
+                      (mm, m) => new { MembershipType = m.MembershipType })
+                .GroupBy(x => x.MembershipType)
+                .Select(g => new { MembershipType = g.Key, Count = g.Count() })
+                .ToList();
+            return Json(membersByMembership);
+        }
 
         private int GetMembershipId(string? typeName)
         {
