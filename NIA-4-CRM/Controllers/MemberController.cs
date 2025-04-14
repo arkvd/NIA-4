@@ -1133,6 +1133,7 @@ namespace NIA_4_CRM.Controllers
         public IActionResult GetMembersByCity()
         {
             var membersByCity = _context.Members
+                .Where(m => !m.IsArchived) // Filter out archived members
                 .GroupBy(m => m.MemberCity)
                 .Select(g => new { City = g.Key, Count = g.Count() })
                 .ToList();
