@@ -257,6 +257,12 @@ namespace NIA_4_CRM.Data.CRMMigrations
                 column: "ContactEmailTypeID");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Contacts_ContactPhone",
+                table: "Contacts",
+                column: "ContactPhone",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
                 name: "IX_MemberContacts_ContactID",
                 table: "MemberContacts",
                 column: "ContactID");

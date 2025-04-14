@@ -26,6 +26,7 @@ namespace NIA_4_CRM.Areas.Identity.Pages.Account
         {
             _signInManager = signInManager;
             _logger = logger;
+            
         }
 
         /// <summary>

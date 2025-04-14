@@ -85,6 +85,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
 
                     b.HasIndex("ContactEmailTypeID");
 
+                    b.HasIndex("ContactPhone")
+                        .IsUnique();
+
                     b.ToTable("Contacts");
                 });
 

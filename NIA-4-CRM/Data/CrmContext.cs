@@ -47,6 +47,9 @@ namespace NIA_4_CRM.Data
             .HasIndex(contact => contact.ContactEmail)
             .IsUnique();
 
+            modelBuilder.Entity<Contact>()
+       .HasIndex(contact => contact.ContactPhone)
+       .IsUnique();
             ////Postal Code uniue
             //modelBuilder.Entity<Member>()
             //.HasIndex(member => member.MemberPostalCode)

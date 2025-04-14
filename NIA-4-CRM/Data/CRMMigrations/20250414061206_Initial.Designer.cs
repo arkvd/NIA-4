@@ -11,7 +11,7 @@ using NIA_4_CRM.Data;
 namespace NIA_4_CRM.Data.CRMMigrations
 {
     [DbContext(typeof(CrmContext))]
-    [Migration("20250326014715_Initial")]
+    [Migration("20250414061206_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -87,6 +87,9 @@ namespace NIA_4_CRM.Data.CRMMigrations
                         .IsUnique();
 
                     b.HasIndex("ContactEmailTypeID");
+
+                    b.HasIndex("ContactPhone")
+                        .IsUnique();
 
                     b.ToTable("Contacts");
                 });

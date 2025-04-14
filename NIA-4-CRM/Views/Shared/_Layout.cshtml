@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
@@ -32,64 +33,67 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
-            <div class="container d-flex align-items-center justify-content-between">
-                <!-- Logo -->
-                <a class="navbar-brand" href="/">
-                    <img src="/images/FinalLogo.jpg" alt="NIA Logo" style="height: 50px;">
-                </a>
+        @if (!(ViewData["HideNavBar"] as bool? ?? false))
+        {
+            <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
+                <div class="container d-flex align-items-center justify-content-between">
+                    <!-- Logo -->
+                    <a class="navbar-brand" href="/">
+                        <img src="/images/FinalLogo.jpg" alt="NIA Logo" style="height: 50px;">
+                    </a>
 
-                <!-- Navbar Toggler for Mobile -->
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+                    <!-- Navbar Toggler for Mobile -->
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
 
-                <!-- Navigation Links -->
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav mx-auto">
-                        <!-- Centering menu items -->
-                        <li class="nav-item">
-                            <a class="nav-link text-dark fw-semibold" asp-area="" asp-controller="" asp-action="Index">Dashboard</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark fw-semibold" asp-controller="Member" asp-action="Index">Members</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark fw-semibold" asp-controller="Contact" asp-action="Index">Contact</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link text-dark fw-semibold" asp-controller="Opportunities" asp-action="Index">Opportunity</a>
-                        </li>
-
-                        <!-- Archive Dropdown -->
-                        @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
-                        {
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle text-dark" href="#" id="archiveDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    Archive  <i class="bi bi-chevron-down"></i>
-                                </a>
-                                <ul class="dropdown-menu" aria-labelledby="archiveDropdown">
-                                    <li><a class="dropdown-item" asp-controller="Contact" asp-action="Archived">Archived Contacts</a></li>
-                                    <li><a class="dropdown-item" asp-controller="Member" asp-action="Archived">Archived Members</a></li>
-                                    <li><a class="dropdown-item" asp-controller="Opportunities" asp-action="Archived">Archived Opportunity</a></li>
-                                </ul>
-
-
-                            </li>
-                        }
-                        @if (User.IsInRole("Admin"))
-                        {
+                    <!-- Navigation Links -->
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav mx-auto">
+                            <!-- Centering menu items -->
                             <li class="nav-item">
-                                <a class="nav-link text-dark fw-semibold" asp-controller="UserRole" asp-action="Index">User Roles</a>
+                                <a class="nav-link text-dark fw-semibold" asp-area="" asp-controller="" asp-action="Index">Dashboard</a>
                             </li>
-                        }
+                            <li class="nav-item">
+                                <a class="nav-link text-dark fw-semibold" asp-controller="Member" asp-action="Index">Members</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark fw-semibold" asp-controller="Contact" asp-action="Index">Contact</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-dark fw-semibold" asp-controller="Opportunities" asp-action="Index">Opportunity</a>
+                            </li>
+
+                            <!-- Archive Dropdown -->
+                            @if (User.IsInRole("Admin") || User.IsInRole("Manager"))
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle text-dark" href="#" id="archiveDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Archive  <i class="bi bi-chevron-down"></i>
+                                    </a>
+                                    <ul class="dropdown-menu" aria-labelledby="archiveDropdown">
+                                        <li><a class="dropdown-item" asp-controller="Contact" asp-action="Archived">Archived Contacts</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Member" asp-action="Archived">Archived Members</a></li>
+                                        <li><a class="dropdown-item" asp-controller="Opportunities" asp-action="Archived">Archived Opportunity</a></li>
+                                    </ul>
+
+
+                                </li>
+                            }
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link text-dark fw-semibold" asp-controller="UserRole" asp-action="Index">User Roles</a>
+                                </li>
+                            }
 
                     </ul>
                     <partial name="_LoginPartial" />
                 </div>
             </div>
         </nav>
+        }
     </header>
 
     <div class="container">

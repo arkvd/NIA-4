@@ -12,8 +12,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>gj3amrgf99</Fingerprint>
-      <Integrity>bBIelxd+fH5OzDY0b9WGnkKpHnbfW+naVu0gH4XxFmg=</Integrity>
+      <Fingerprint>lzzj01q4eh</Fingerprint>
+      <Integrity>8YCb/ahp+KIWjif6ENuuNbkJTXni/rZn8K6Gou4b9qg=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</OriginalItemSpec>

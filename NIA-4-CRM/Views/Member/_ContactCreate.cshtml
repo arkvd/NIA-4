@@ -54,9 +54,9 @@
                                 <select asp-for="ContactDepartment" class="form-control" id="ContactDepartment" asp-items="ViewBag.Departments">
                                     <option value="">Select Department</option>
                                 </select>
-                                <button type="button" class="btn btn-outline-secondary" id="addDepartmentBtn" aria-label="Add Department">
+                               @*  <button type="button" class="btn btn-outline-secondary" id="addDepartmentBtn" aria-label="Add Department">
                                     <i class="bi bi-plus"></i>
-                                </button>
+                                </button> *@
                             </div>
                             <span asp-validation-for="ContactDepartment" class="text-danger"></span>
                         </div>

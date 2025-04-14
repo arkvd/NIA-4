@@ -989,6 +989,7 @@ namespace NIA_4_CRM.Controllers
 
         [HttpPost]
         [Authorize(Roles = "Admin,Manager")]
+       
         public async Task<IActionResult> InsertFromExcel(IFormFile theExcel)
         {
             if (theExcel == null || theExcel.Length == 0)
@@ -1009,121 +1010,81 @@ namespace NIA_4_CRM.Controllers
             var workSheet = package.Workbook.Worksheets[0];
 
             int successCount = 0;
+            int skipCount = 0;
             int errorCount = 0;
             int headerRow = 3;
+            int dataStartRow = headerRow + 1;
+
+            var rawHeader = workSheet.Cells[headerRow, 1].Text?.Trim();
+            var normalizedHeader = new string(rawHeader.Where(c => !char.IsWhiteSpace(c) && c != '\u00A0').ToArray()).ToLowerInvariant();
 
             if (!workSheet.Cells[headerRow, 1].Text.Trim().Equals("Member Name", StringComparison.OrdinalIgnoreCase))
             {
-                TempData["Feedback"] = "❌ Error: First column heading must be <b>Member Name</b>.";
+                TempData["Feedback"] = $"❌ Error: First column heading must be <b>Member Name</b>. (Found: '{rawHeader}')";
                 return RedirectToAction("Index");
             }
 
-            for (int row = headerRow + 1; row <= workSheet.Dimension.End.Row; row++)
+            for (int row = dataStartRow; row <= workSheet.Dimension.End.Row; row++)
             {
                 if (string.IsNullOrWhiteSpace(workSheet.Cells[row, 1].Text))
                     continue;
-
-                Member member = null;
 
                 try
                 {
                     string name = workSheet.Cells[row, 1].Text.Trim();
 
-                    member = _context.Members
-                        .Include(m => m.MemberNAICSCodes)
-                        .Include(m => m.MemberMemberships)
-                        .FirstOrDefault(m => m.MemberName == name);
-
-                    bool isNew = false;
-
-                    if (member == null)
+                    // Skip if member already exists
+                    bool exists = _context.Members.Any(m => m.MemberName.ToLower() == name.ToLower());
+                    if (exists)
                     {
-                        member = new Member
-                        {
-                            MemberName = name,
-                            MemberNAICSCodes = new List<MemberNAICSCode>(),
-                            MemberMemberships = new List<MemberMembership>()
-                        };
-                        isNew = true;
-                    }
-                    else
-                    {
-                        member.MemberNAICSCodes.Clear();
-                        member.MemberMemberships.Clear();
+                        skipCount++;
+                        continue;
                     }
 
-                    member.MemberJoinDate = DateTime.TryParse(workSheet.Cells[row, 2].Text, out var joinDate) ? joinDate : DateTime.Now;
-                    member.MemberSize = int.TryParse(workSheet.Cells[row, 3].Text, out var size) ? size : 0;
-                    member.MemberCity = workSheet.Cells[row, 4].Text;
-                    member.MemberPostalCode = workSheet.Cells[row, 5].Text;
-                    member.Province = "ON";
-                    member.MemberStreet = "Imported";
+                    var member = new Member
+                    {
+                        MemberName = name,
+                        MemberNAICSCodes = new List<MemberNAICSCode>(),
+                        MemberMemberships = new List<MemberMembership>(),
+                        MemberJoinDate = DateTime.TryParse(workSheet.Cells[row, 2].Text, out var joinDate) ? joinDate : DateTime.Now,
+                        MemberSize = int.TryParse(workSheet.Cells[row, 3].Text, out var size) ? size : 0,
+                        MemberCity = workSheet.Cells[row, 4].Text,
+                        MemberPostalCode = workSheet.Cells[row, 5].Text,
+                        Province = "ON",
+                        MemberStreet = "Imported"
+                    };
 
-                    // ✅ Membership types
                     string membershipTypes = workSheet.Cells[row, 6].Text;
                     if (!string.IsNullOrWhiteSpace(membershipTypes))
                     {
                         var types = membershipTypes.Split(',');
                         foreach (var type in types)
                         {
-                            string cleaned = type.Trim();
-                            if (!string.IsNullOrWhiteSpace(cleaned))
-                            {
-                                int membershipId = GetMembershipId(cleaned);
-                                if (membershipId != 0)
-                                {
-                                    member.MemberMemberships.Add(new MemberMembership
-                                    {
-                                        MembershipID = membershipId
-                                    });
-                                }
-                            }
+                            int membershipId = GetMembershipId(type.Trim());
+                            if (membershipId != 0)
+                                member.MemberMemberships.Add(new MemberMembership { MembershipID = membershipId });
                         }
                     }
 
-                    // ✅ NAICS from column 7
                     string naicsCode = workSheet.Cells[row, 7].Text.Trim();
                     if (!string.IsNullOrWhiteSpace(naicsCode))
                     {
                         int? naicsId = GetNAICScodeId(naicsCode);
                         if (naicsId.HasValue)
-                        {
-                            member.MemberNAICSCodes.Add(new MemberNAICSCode
-                            {
-                                NAICScodeID = naicsId.Value
-                            });
-                        }
+                            member.MemberNAICSCodes.Add(new MemberNAICSCode { NAICScodeID = naicsId.Value });
                     }
 
-                    if (isNew)
-                        _context.Members.Add(member);
-                    else
-                        _context.Members.Update(member);
-
+                    _context.Members.Add(member);
                     await _context.SaveChangesAsync();
                     successCount++;
                 }
-                catch (Exception ex)
+                catch
                 {
                     errorCount++;
-                    if (member != null)
-                        _context.Entry(member).State = EntityState.Detached;
-
-                    var errorMessage = ex.InnerException?.Message ?? ex.Message;
-                    TempData["Feedback"] = $"❌ Error on row {row}: {errorMessage}";
-                    break;
                 }
             }
 
-            if (successCount == 0 && errorCount > 0 && TempData["Feedback"] == null)
-            {
-                TempData["Feedback"] = $"❌ Skipped {errorCount} row(s) due to errors. Check the Excel data.";
-            }
-            else if (TempData["Feedback"] == null)
-            {
-                TempData["Feedback"] = $"✅ Imported/Updated {successCount} member(s). ❌ Skipped {errorCount} due to errors.";
-            }
-
+            TempData["Feedback"] = $"✅ Imported  new member(s). ❌ Skipped {skipCount} already existed. ⛔ Errors: {errorCount}.";
             return RedirectToAction("Index");
         }
 

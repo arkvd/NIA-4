@@ -625,10 +625,11 @@ namespace NIA_4_CRM.Controllers
 
         [HttpPost]
         [Authorize(Roles = "Admin,Manager")]
+
+        [HttpPost]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> InsertFromExcel(IFormFile theExcel)
         {
-            string feedback = "";
-
             if (theExcel == null || theExcel.Length == 0)
             {
                 TempData["Feedback"] = "❌ Error: No file uploaded or file is empty.";
@@ -644,45 +645,81 @@ namespace NIA_4_CRM.Controllers
             using var memoryStream = new MemoryStream();
             await theExcel.CopyToAsync(memoryStream);
 
-            using var package = new OfficeOpenXml.ExcelPackage(memoryStream); // No LicenseContext
+            using var package = new ExcelPackage(memoryStream);
             var workSheet = package.Workbook.Worksheets[0];
 
-            int imported = 0;
-            int skipped = 0;
+            int headerRow = 3;
+            int dataStartRow = headerRow + 1;
 
-            // Start from row 2, assuming row 1 is column headers
-            for (int row = 2; row <= workSheet.Dimension.End.Row; row++)
+            var firstHeader = workSheet.Cells[headerRow, 1].Text?.Trim();
+            if (!string.Equals(firstHeader, "First Name", StringComparison.OrdinalIgnoreCase))
             {
-                string email = workSheet.Cells[row, 4].Text?.Trim();
+                TempData["Feedback"] = $"❌ Error: First column header must be <b>First Name</b>. (Found: '{firstHeader}')";
+                return RedirectToAction("Index");
+            }
 
-                if (string.IsNullOrWhiteSpace(email)) continue;
+            for (int row = dataStartRow; row <= workSheet.Dimension.End.Row; row++)
+            {
+                var email = workSheet.Cells[row, 4].Text?.Trim().ToLower();
+                var firstName = workSheet.Cells[row, 1].Text?.Trim();
+                var lastName = workSheet.Cells[row, 2].Text?.Trim();
 
-                if (_context.Contacts.Any(c => c.ContactEmail == email))
+                if (string.IsNullOrWhiteSpace(email))
+                    continue;
+
+                // Check if contact already exists by Email
+                bool exists = _context.Contacts
+                    .AsNoTracking()
+                    .Any(c => c.ContactEmail.ToLower().Trim() == email);
+
+                if (exists)
                 {
-                    skipped++;
+                    // Skip existing contact — don't update
                     continue;
                 }
 
-                Contact contact = new Contact
+                try
                 {
-                    ContactFirstName = workSheet.Cells[row, 1].Text,
-                    ContactLastName = workSheet.Cells[row, 2].Text,
-                    ContactPhone = workSheet.Cells[row, 3].Text,
-                    ContactEmail = email,
-                    ContactDepartment = workSheet.Cells[row, 5].Text,
-                    ContactEmailTypeID = GetEmailTypeId(workSheet.Cells[row, 6].Text)
-                };
+                    var contact = new Contact
+                    {
+                        ContactFirstName = firstName,
+                        ContactLastName = lastName,
+                        ContactPhone = workSheet.Cells[row, 3].Text?.Trim(),
+                        ContactEmail = email,
+                        ContactDepartment = workSheet.Cells[row, 5].Text?.Trim(),
+                        ContactEmailTypeID = GetEmailTypeId(workSheet.Cells[row, 6].Text?.Trim())
+                    };
 
-                _context.Contacts.Add(contact);
-                imported++;
+                    // Optional: Link Member if exists in column 7
+                    string memberName = workSheet.Cells[row, 7].Text?.Trim();
+                    if (!string.IsNullOrWhiteSpace(memberName))
+                    {
+                        var member = _context.Members
+                            .AsNoTracking()
+                            .FirstOrDefault(m => m.MemberName.ToLower() == memberName.ToLower());
+
+                        if (member != null)
+                        {
+                            contact.MemberContacts.Add(new MemberContact
+                            {
+                                MemberID = member.ID
+                            });
+                        }
+                    }
+
+                    _context.Contacts.Add(contact);
+                }
+                catch
+                {
+                    continue;
+                }
             }
 
             await _context.SaveChangesAsync();
 
-            TempData["Feedback"] = $"✅ Imported {imported} contact(s). Skipped {skipped} duplicate(s).";
+            TempData["Feedback"] = "✅ Contacts have been imported successfully.";
             return RedirectToAction("Index");
         }
-
         private int GetEmailTypeId(string? typeName)
         {
             if (string.IsNullOrWhiteSpace(typeName))

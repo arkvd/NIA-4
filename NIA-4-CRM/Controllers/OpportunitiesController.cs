@@ -555,10 +555,10 @@ namespace NIA_4_CRM.Controllers
         }
         [HttpPost]
         [Authorize(Roles = "Admin,Manager")]
+        [HttpPost]
+        [Authorize(Roles = "Admin,Manager")]
         public async Task<IActionResult> InsertFromExcel(IFormFile theExcel)
         {
-            string feedback = string.Empty;
-
             if (theExcel == null || theExcel.Length == 0)
             {
                 TempData["Feedback"] = "❌ Error: No file uploaded or file is empty.";
@@ -573,48 +573,83 @@ namespace NIA_4_CRM.Controllers
 
             using var memoryStream = new MemoryStream();
             await theExcel.CopyToAsync(memoryStream);
+
             using var package = new ExcelPackage(memoryStream);
             var workSheet = package.Workbook.Worksheets[0];
 
-            int successCount = 0;
-            int errorCount = 0;
             int headerRow = 3;
+            int dataStartRow = headerRow + 1;
 
-            // Check if the first header is "Name"
-            var firstHeader = workSheet.Cells[headerRow, 1].Text.Trim();
-            if (firstHeader != "Company")
+            int imported = 0;
+            int skipped = 0;
+
+            // ✅ Check for 'Company' as first column
+            var firstHeader = workSheet.Cells[headerRow, 1].Text?.Trim();
+            if (!string.Equals(firstHeader, "Name", StringComparison.OrdinalIgnoreCase))
             {
-                TempData["Feedback"] = "❌ Error: First column header must be <b>Name</b>.";
+                TempData["Feedback"] = $"❌ Error: First column heading must be <b>Name</b>. (Found: '{firstHeader}')";
                 return RedirectToAction("Index");
             }
 
-            for (int row = headerRow + 1; row <= workSheet.Dimension.End.Row; row++)
+            for (int row = dataStartRow; row <= workSheet.Dimension.End.Row; row++)
             {
-                var opportunity = new Opportunity();
-
                 try
                 {
-                    opportunity.OpportunityName = workSheet.Cells[row, 1].Text;
-                    opportunity.OpportunityEmail = workSheet.Cells[row, 3].Text;
-                    opportunity.OpportunityPhone = workSheet.Cells[row, 4].Text?.Replace("-", "").Replace(" ", "").Replace("(", "").Replace(")", "");
-                    opportunity.OpportunityNote = workSheet.Cells[row, 5].Text;
+                    string name = workSheet.Cells[row, 1].Text?.Trim();   // Company
+                    string email = workSheet.Cells[row, 2].Text?.Trim();  // Email
+                    string phone = workSheet.Cells[row, 3].Text?.Trim()?.Replace("(", "").Replace(")", "").Replace("-", "").Replace(" ", "");
+                    string note = workSheet.Cells[row, 4].Text?.Trim();   // Notes
+                    string statusText = workSheet.Cells[row, 5].Text?.Trim(); // Status (must match DB)
 
-                    // Get or create OpportunityStatus
-                    string statusText = workSheet.Cells[row, 2].Text;
-                    opportunity.OpportunityStatusID = GetOpportunityStatusId(statusText);
+                    if (string.IsNullOrWhiteSpace(name) || string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(statusText))
+                    {
+                        skipped++;
+                        continue;
+                    }
+
+                    // ✅ Skip duplicate
+                    bool exists = _context.Opportunities
+                        .AsNoTracking()
+                        .Any(o => o.OpportunityName.ToLower() == name.ToLower() &&
+                                  o.OpportunityEmail.ToLower() == email.ToLower());
+
+                    if (exists)
+                    {
+                        skipped++;
+                        continue;
+                    }
+
+                    // ✅ Get status ID
+                    var status = _context.OpportunityStatuses
+                        .FirstOrDefault(s => s.Status.ToLower() == statusText.ToLower());
+
+                    if (status == null)
+                    {
+                        skipped++;
+                        continue;
+                    }
+
+                    var opportunity = new Opportunity
+                    {
+                        OpportunityName = name,
+                        OpportunityEmail = email,
+                        OpportunityPhone = phone,
+                        OpportunityNote = note,
+                        OpportunityStatusID = status.ID
+                    };
 
                     _context.Opportunities.Add(opportunity);
-                    _context.SaveChanges();
-                    successCount++;
+                    imported++;
                 }
                 catch
                 {
-                    errorCount++;
-                    _context.Entry(opportunity).State = EntityState.Detached;
+                    skipped++;
                 }
             }
 
-            TempData["Feedback"] = $"✅ Imported {successCount} opportunity(ies). Skipped {errorCount} error(s).";
+            await _context.SaveChangesAsync();
+
+            TempData["Feedback"] = $"✅ Imported {imported} new opportunity(ies). ❌ Skipped {skipped} due to duplicates or errors.";
             return RedirectToAction("Index");
         }
 
