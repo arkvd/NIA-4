@@ -1,5 +1,5 @@
 ﻿@{
-    if (ViewData.TryGetValue("ParentLayout", out var parentLayout) && parentLayout !=  null)
+    if (ViewData.TryGetValue("ParentLayout", out var parentLayout) && parentLayout != null)
     {
         Layout = parentLayout.ToString();
     }
@@ -9,17 +9,28 @@
     }
 }
 
-<h1>Manage your account</h1>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-12">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-header text-center rounded-top-4" style="background-color: #f8f9fa;">
+                    <h2 class="mb-0 fw-bold" style="color: #AD1414;">Manage Your Account</h2>
+                </div>
 
-<div>
-    <h2>Change your account settings</h2>
-    <hr />
-    <div class="row">
-        <div class="col-md-3">
-            <partial name="_ManageNav" />
-        </div>
-        <div class="col-md-9">
-            @RenderBody()
+                <div class="card-body p-4">
+                    <h5 class="mb-4 text-secondary">Change your account settings</h5>
+
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <partial name="_ManageNav" />
+                        </div>
+
+                        <div class="col-md-9">
+                            @RenderBody()
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>

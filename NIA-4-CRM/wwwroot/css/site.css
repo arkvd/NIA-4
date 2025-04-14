@@ -219,3 +219,6 @@ h3, h2 {
         outline: none !important;
         box-shadow: none !important;
     }
+.custom-active-bg {
+    background-color: #AD1414 !important;
+}

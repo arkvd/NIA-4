@@ -5,20 +5,29 @@
     ViewData["ActivePage"] = ManageNavPages.PersonalData;
 }
 
-<h3>@ViewData["Title"]</h3>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow border-0 rounded-4">
+                <div class="card-header text-center rounded-top-4" style="background-color: #f8f9fa;">
+                    <h3 class="mb-0 fw-bold" style="color: #AD1414;">Personal Data</h3>
+                </div>
 
-<div class="row">
-    <div class="col-md-6">
-        <p>Your account contains personal data that you have given us. This page allows you to download or delete that data.</p>
-        <p>
-            <strong>Deleting this data will permanently remove your account, and this cannot be recovered.</strong>
-        </p>
-        <form id="download-data" asp-page="DownloadPersonalData" method="post">
-            <button class="btn btn-primary" type="submit">Download</button>
-        </form>
-        <p>
-            <a id="delete" asp-page="DeletePersonalData" class="btn btn-danger">Delete</a>
-        </p>
+                <div class="card-body p-4">
+                    <p>Your account contains personal data that you have given us. This page allows you to download or delete that data.</p>
+
+                    <p class="text-danger fw-semibold">
+                        Deleting this data will permanently remove your account, and this cannot be recovered.
+                    </p>
+
+                    <form id="download-data" asp-page="DownloadPersonalData" method="post" class="mb-3">
+                        <button class="btn w-100" type="submit" style="background-color: #AD1414; color: white;">Download Data</button>
+                    </form>
+
+                    <a id="delete" asp-page="DeletePersonalData" class="btn btn-danger w-100">Delete Account</a>
+                </div>
+            </div>
+        </div>
     </div>
 </div>
 
